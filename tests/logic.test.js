@@ -43,10 +43,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the Focus Timer release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.3.0');
+  assert.equal(CACHE_VERSION, 'v0.3.1');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.3.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Focus Timer/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.3.1');
+  assert.ok(Changelog.list[0].items.some((item) => /Ready to use offline/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.items.some((item) => /Focus Timer/.test(item))));
   assert.ok(Changelog.cmp('v0.10.0', 'v0.9.0') > 0);
   assert.equal(Changelog.cmp('v0.1.0', 'v0.1.0'), 0);
 });

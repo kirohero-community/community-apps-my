@@ -14,7 +14,7 @@
     try { return L.normalize(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return L.create(); }
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep playing */ }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep going */ }
   }
   function draw() {
     countEl.textContent = String(state.count);

@@ -19,7 +19,7 @@
   var MINE_KEY = 'ca.myapps.v1';
   var DEFAULT_MINE = [];
   // Continue rows hidden with their x: { <game id>: <stamp of the save when hidden> }.
-  // The row comes back by itself once that game's save changes (you play it again).
+  // The row comes back by itself once that game's save changes (you use it again).
   var HIDE_KEY = 'ca.continue.hidden.v1';
 
   var GROUPS = [
@@ -109,7 +109,7 @@
       function read(key) {
         var v = null;
         try { v = s ? s.getItem(key) : null; } catch (e) { v = null; }
-        // Opening an app marks it paused; that is not playing, so it does not count as a change.
+        // Opening an app marks it paused; that is not the app being used, so it does not count as a change.
         raw.push(key + '=' + String(v).replace(/"paused":(true|false),?/g, ''));
         try { return JSON.parse(v); } catch (e) { return null; }
       }
@@ -152,7 +152,7 @@
     var used = GAMES.filter(function (g) {
       if (+recent[g.id] > 0) return true;
       if (keys.some(function (k) { return k && k.indexOf('ca.' + g.id + '.') === 0; })) return true;
-      return !!S && g.stats.some(function (id) { try { return S.summary(id).played > 0; } catch (e) { return false; } });
+      return !!S && g.stats.some(function (id) { try { return S.summary(id).used > 0; } catch (e) { return false; } });
     }).map(function (g, i) { return { id: g.id, t: +recent[g.id] || 0, i: i }; });
     used.sort(function (a, b) { return b.t - a.t || a.i - b.i; });
     return clean(used.map(function (x) { return x.id; }).concat(DEFAULT_MINE));
