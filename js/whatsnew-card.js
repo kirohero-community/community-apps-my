@@ -10,11 +10,11 @@
   try { seen = localStorage.getItem(KEY); } catch (e) { return; }
   function remember() { try { localStorage.setItem(KEY, C.current); } catch (e) { /* blocked */ } }
   if (!seen) {
-    // Someone who played before v1.13.0 has ca.* keys but no seen version: show it.
+    // Someone who used the site before v1.13.0 has ca.* keys but no seen version: show it.
     // ca.myapps.v1 does not count: the menu writes it on a first visit.
-    var played = false;
-    try { for (var i = 0; i < localStorage.length; i++) if (/^ca\.(?!myapps\.)/.test(localStorage.key(i))) { played = true; break; } } catch (e) { /* ignore */ }
-    if (!played) { remember(); return; }
+    var used = false;
+    try { for (var i = 0; i < localStorage.length; i++) if (/^ca\.(?!myapps\.)/.test(localStorage.key(i))) { used = true; break; } } catch (e) { /* ignore */ }
+    if (!used) { remember(); return; }
   } else if (C.cmp(seen, C.current) >= 0) return;
   if (!C.list.length) return;
   var v = C.list[0], intro = document.querySelector('main .intro');

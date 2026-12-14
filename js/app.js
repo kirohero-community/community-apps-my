@@ -172,7 +172,7 @@
       return sw.ready;
     }).then(function () {
       var el = document.getElementById('offline-status');
-      if (el) el.textContent = 'Ready to play offline';
+      if (el) el.textContent = 'Ready to use offline';
       showVersion(regd);
       setupCheck(regd);
     }).catch(function (err) {
