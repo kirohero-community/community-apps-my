@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.13.0';
+const CACHE_VERSION = 'v0.14.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -55,7 +55,12 @@ const PRECACHE = [
   './apps/brick-ideas/index.html',
   './apps/brick-ideas/template.css',
   './apps/brick-ideas/logic.js',
-  './apps/brick-ideas/app.js'
+  './apps/brick-ideas/app.js',
+  './apps/caffeinated-kiro/',
+  './apps/caffeinated-kiro/index.html',
+  './apps/caffeinated-kiro/template.css',
+  './apps/caffeinated-kiro/logic.js',
+  './apps/caffeinated-kiro/app.js'
 ];
 
 self.addEventListener('install', (event) => {
