@@ -14,9 +14,8 @@
     ],
     // School holidays, copied from the official KPM academic calendars
     // (Lampiran A and B). checked: the date the MOE page and PDFs were read.
-    // The 2026 and 2027 KPM tables put Kedah, Kelantan and Terengganu in
-    // Kumpulan A and Johor in Kumpulan B. The app's switch follows the
-    // approved request: A = Johor, Kedah, Kelantan, Terengganu; B = the rest.
+    // Kumpulan A: Kedah, Kelantan and Terengganu. Kumpulan B: Johor and
+    // every other state and federal territory.
     school: {
       source: 'https://www.moe.gov.my/kalendar-akademik-semasa',
       checked: '2026-12-15',
@@ -25,8 +24,8 @@
         { year: 2027, url: 'https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf' }
       ],
       groups: {
-        A: ['jhr', 'kdh', 'ktn', 'trg'],
-        B: ['mlk', 'nsn', 'phg', 'png', 'prk', 'pls', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']
+        A: ['kdh', 'ktn', 'trg'],
+        B: ['jhr', 'mlk', 'nsn', 'phg', 'prk', 'pls', 'png', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']
       },
       // 2028: no KPM calendar on the source page when checked.
       years: {

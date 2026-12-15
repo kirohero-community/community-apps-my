@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.10.1', date: '2026-12-15', items: ['Fix: Johor now uses school Group B, as in the official KPM calendar.'] },
   { version: 'v0.10.0', date: '2026-12-15', items: ['Malaysia Holidays: school holidays for 2026-2028 with state groups, Chinese lunar dates on every day, and lunar festival marks.'] },
   { version: 'v0.9.0', date: '2026-12-15', items: ['Kiro Glide: flap, gap and crash sound effects, with a mute button saved on this device.'] },
   { version: 'v0.8.1', date: '2026-12-15', items: ['New app icon.'] },
@@ -21,7 +22,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.10.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.10.1', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);
