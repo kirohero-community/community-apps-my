@@ -96,6 +96,33 @@ function check(ok, msg) {
   await page.waitForFunction((x) => window.RewindRunner.getState().x > x + 20, startX, { timeout: 5000 });
   await page.keyboard.up('ArrowRight');
   check(true, 'keyboard right moves the runner');
+  const scenery = await page.evaluate(() => window.RewindRunner.getScenery());
+  check(scenery.layers.length >= 3 && scenery.reducedMotion &&
+    scenery.layers.every((layer) => layer.offset === 0),
+  'reduced motion: every low-poly backdrop layer stays still');
+  const paint = await page.evaluate(() => {
+    const c = document.getElementById('game');
+    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const colours = new Set();
+    for (let i = 0; i < data.length; i += 4 * 17) colours.add(data[i] + ',' + data[i + 1] + ',' + data[i + 2]);
+    return colours.size;
+  });
+  check(paint > 20, `canvas renders the faceted scene (${paint} sampled colours)`);
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.keyboard.down('ArrowRight');
+  await page.waitForFunction(() => window.RewindRunner.getState().x > 300, null, { timeout: 10000 });
+  await page.keyboard.up('ArrowRight');
+  const drift = await page.evaluate(() => window.RewindRunner.getScenery());
+  check(!drift.reducedMotion && drift.layers.every((layer) => layer.offset < 0) &&
+    new Set(drift.layers.map((layer) => layer.offset)).size === drift.layers.length,
+  'moving camera drifts each mountain layer at its own depth');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const held = await page.evaluate(() => window.RewindRunner.getScenery());
+  check(held.reducedMotion && held.layers.every((layer) => layer.offset === 0),
+    'reduced motion again pins the layers after the camera moved');
+  await page.click('#reset');
+  await page.waitForFunction(() => window.RewindRunner.getState().x === 24);
 
   const rightBox = await page.locator('#right').boundingBox();
   const heldX = await page.evaluate(() => window.RewindRunner.getState().x);

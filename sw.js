@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.11.0';
+const CACHE_VERSION = 'v0.12.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -38,6 +38,7 @@ const PRECACHE = [
   './apps/rewind-runner/index.html',
   './apps/rewind-runner/template.css',
   './apps/rewind-runner/logic.js',
+  './apps/rewind-runner/scenery.js',
   './apps/rewind-runner/app.js',
   './apps/kiro-glide/',
   './apps/kiro-glide/index.html',

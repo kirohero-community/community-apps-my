@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.12.0', date: '2026-12-15', items: ['Rewind Runner: a dreamy low-poly look with layered mountain ridges that drift at different depths, plus clearer spikes. Reduced motion keeps the skyline still.'] },
   { version: 'v0.11.0', date: '2026-12-15', items: ['Rewind Runner: spike traps rise and pull back on a steady beat. A warning glint shows before each rise, and Rewind restores the spike timing exactly.'] },
   { version: 'v0.10.1', date: '2026-12-15', items: ['Fix: Johor now uses school Group B, as in the official KPM calendar.'] },
   { version: 'v0.10.0', date: '2026-12-15', items: ['Malaysia Holidays: school holidays for 2026-2028 with state groups, Chinese lunar dates on every day, and lunar festival marks.'] },
@@ -17,13 +18,13 @@
   { version: 'v0.3.0', date: '2026-12-14', items: ['Focus Timer: choose work (15, 25, 45 or 60) and break (5, 10 or 15) minutes. Your choice is saved on this device.'] },
   { version: 'v0.2.0', date: '2026-12-14', items: ['New: Focus Timer, a repeating 25/5 focus and break timer.'] }
 ];
-  // 'v0.11.0' > 'v0.10.0': compare the numbers, not the text.
+  // 'v0.12.0' > 'v0.11.0': compare the numbers, not the text.
   function cmp(a, b) {
     var x = String(a).replace(/^v/, '').split('.').map(Number), y = String(b).replace(/^v/, '').split('.').map(Number);
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.11.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.12.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);

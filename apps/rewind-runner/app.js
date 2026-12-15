@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var L = window.AppLogic;
+  var S = window.AppScenery;
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
   var timeEl = document.getElementById('time');
@@ -32,6 +33,152 @@
   var accumulator = 0;
   var last = performance.now();
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Dreamy low-poly palette. Hazards stay dark and warm so they read clearly
+  // against the pale sky and mint ground.
+  var PAL = {
+    ink: '#4a3a63',
+    skyTop: '#f6e8f1',
+    skyMid: '#ded8f2',
+    skyLow: '#c9d9ee',
+    sun: '#fff7e0',
+    groundTop: '#a8d5ba',
+    groundTopAlt: '#c3e2c8',
+    groundSide: '#7fb89a',
+    groundSideAlt: '#93c6a5',
+    ledgeTop: '#b8dcc3',
+    ledgeSide: '#83b899',
+    platform: '#6d78b3',
+    platformTop: '#a9b6e8',
+    platformEdge: '#4c558c',
+    platformStripe: '#eef1fd',
+    danger: '#a8324f',
+    dangerDark: '#5c1f3c',
+    glint: '#fff3b0',
+    runner: '#ffd166',
+    runnerEdge: '#5b3a5e',
+    beacon: '#e76f8a',
+    gate: '#5b4a7d'
+  };
+  var sceneCache = null;
+
+  function cameraX() {
+    return Math.max(0, Math.min(L.LEVEL.width - canvas.width,
+      state.x + L.RUNNER_W / 2 - canvas.width * 0.42));
+  }
+
+  function triangle(g, ax, ay, bx, by, cx, cy, fill) {
+    g.fillStyle = fill;
+    g.beginPath();
+    g.moveTo(ax, ay);
+    g.lineTo(bx, by);
+    g.lineTo(cx, cy);
+    g.closePath();
+    g.fill();
+  }
+
+  function buildMountainTile(layer) {
+    var tile = document.createElement('canvas');
+    tile.width = layer.span;
+    tile.height = canvas.height;
+    var g = tile.getContext('2d');
+    var ridge = layer.ridge;
+    var base = layer.base;
+    var i;
+    g.fillStyle = layer.colors[2];
+    g.beginPath();
+    g.moveTo(0, base);
+    for (i = 0; i < ridge.length; i++) g.lineTo(ridge[i].x, ridge[i].y);
+    g.lineTo(layer.span, base);
+    g.closePath();
+    g.fill();
+    // Two flat triangles per ridge segment give the faceted low-poly face.
+    for (i = 0; i < ridge.length - 1; i++) {
+      var p = ridge[i];
+      var q = ridge[i + 1];
+      triangle(g, p.x, p.y, q.x, q.y, q.x, base, layer.colors[i % 3]);
+      triangle(g, p.x, p.y, q.x, base, p.x, base, layer.colors[(i + 1) % 3]);
+    }
+    // Pale caps on the tallest peaks.
+    if (layer.snow) {
+      for (i = 1; i < ridge.length - 1; i++) {
+        var peak = ridge[i];
+        if (peak.y > 150) continue;
+        var a = ridge[i - 1];
+        var b = ridge[i + 1];
+        triangle(g, peak.x, peak.y,
+          peak.x + (a.x - peak.x) * 0.28, peak.y + (a.y - peak.y) * 0.28,
+          peak.x + (b.x - peak.x) * 0.28, peak.y + (b.y - peak.y) * 0.28,
+          layer.snow);
+      }
+    }
+    return tile;
+  }
+
+  // Sky and mountain tiles are static, so they render once and get reused.
+  function buildSceneCache() {
+    var sky = document.createElement('canvas');
+    sky.width = canvas.width;
+    sky.height = canvas.height;
+    var g = sky.getContext('2d');
+    var gradient = g.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, PAL.skyTop);
+    gradient.addColorStop(0.55, PAL.skyMid);
+    gradient.addColorStop(1, PAL.skyLow);
+    g.fillStyle = gradient;
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    var halo = g.createRadialGradient(384, 60, 4, 384, 60, 48);
+    halo.addColorStop(0, 'rgba(255, 247, 224, 0.95)');
+    halo.addColorStop(1, 'rgba(255, 247, 224, 0)');
+    g.fillStyle = halo;
+    g.fillRect(336, 12, 96, 96);
+    g.fillStyle = PAL.sun;
+    g.beginPath();
+    g.arc(384, 60, 20, 0, Math.PI * 2);
+    g.fill();
+    sceneCache = {
+      sky: sky,
+      mountains: S.LAYERS.map(function (layer) { return buildMountainTile(layer); })
+    };
+  }
+
+  function drawBackground(cam) {
+    if (!sceneCache) buildSceneCache();
+    ctx.drawImage(sceneCache.sky, 0, 0);
+    S.LAYERS.forEach(function (layer, i) {
+      var offset = S.layerOffset(cam, layer, reduceMotion.matches);
+      var tile = sceneCache.mountains[i];
+      for (var x = offset - layer.span; x < canvas.width + layer.span; x += layer.span) {
+        ctx.drawImage(tile, Math.round(x), 0);
+      }
+    });
+  }
+
+  function drawGround(r, cam) {
+    var x = Math.round(r.x - cam);
+    if (x + r.w < 0 || x > canvas.width) return;
+    var ledge = r.h <= 16;
+    var top = ledge ? PAL.ledgeTop : PAL.groundTop;
+    var side = ledge ? PAL.ledgeSide : PAL.groundSide;
+    var step = 24;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, r.y, r.w, r.h);
+    ctx.clip();
+    ctx.fillStyle = side;
+    ctx.fillRect(x, r.y, r.w, r.h);
+    for (var wx = Math.floor(r.x / step) * step; wx < r.x + r.w; wx += step) {
+      var lx = Math.round(wx - cam);
+      var even = Math.round(wx / step) % 2 === 0;
+      triangle(ctx, lx, r.y, lx + step, r.y, lx + step / 2, r.y + 8,
+        even ? PAL.groundTopAlt : top);
+      triangle(ctx, lx, r.y + 8, lx + step, r.y + 8, lx + step / 2,
+        Math.min(r.y + r.h, r.y + 26), even ? PAL.groundSideAlt : side);
+    }
+    ctx.restore();
+    ctx.fillStyle = top;
+    ctx.fillRect(x, r.y, r.w, 2);
+  }
 
   L.record(history, state);
 
@@ -140,81 +287,59 @@
     requestAnimationFrame(frame);
   }
 
-  function color(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  }
-
   function draw() {
     var w = canvas.width;
-    var h = canvas.height;
-    var cam = Math.max(0, Math.min(L.LEVEL.width - w, state.x + L.RUNNER_W / 2 - w * 0.42));
-    var bg = color('--bg');
-    var fg = color('--fg');
-    var muted = color('--muted');
-    var card = color('--card-2');
-    var pencil = color('--pencil');
-    var spot = color('--spot');
-    var ok = color('--ok');
-    var danger = color('--danger');
+    var cam = cameraX();
 
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
+    drawBackground(cam);
 
-    // Quiet hills give the course depth without outside art.
-    ctx.fillStyle = card;
-    var offset = -((cam * 0.18) % 240);
-    for (var hx = offset - 240; hx < w + 240; hx += 240) {
-      ctx.beginPath();
-      ctx.moveTo(hx, 260);
-      ctx.lineTo(hx + 120, 100);
-      ctx.lineTo(hx + 240, 260);
-      ctx.closePath();
-      ctx.fill();
-    }
+    L.LEVEL.solids.forEach(function (r) { drawGround(r, cam); });
 
-    L.LEVEL.solids.forEach(function (r) {
-      ctx.fillStyle = card;
-      ctx.fillRect(Math.round(r.x - cam), r.y, r.w, r.h);
-      ctx.fillStyle = fg;
-      ctx.fillRect(Math.round(r.x - cam), r.y, r.w, 2);
-    });
-
-    // Moving platforms: blue decks with a pale stripe. Their positions come
+    // Moving platforms: indigo decks with a pale stripe. Their positions come
     // from the rewound state, so Rewind carries them back exactly.
     state.platforms.forEach(function (p, i) {
       var def = L.LEVEL.platforms[i];
       var px = Math.round(p.x - cam);
       var py = Math.round(p.y);
-      ctx.fillStyle = pencil;
+      if (px + def.w < 0 || px > w) return;
+      ctx.fillStyle = PAL.platform;
       ctx.fillRect(px, py, def.w, def.h);
-      ctx.fillStyle = bg;
+      triangle(ctx, px, py, px + def.w, py, px + def.w / 2, py + 4, PAL.platformTop);
+      ctx.fillStyle = PAL.platformStripe;
       ctx.fillRect(px + 4, py + 3, def.w - 8, 2);
-      ctx.fillStyle = pencil;
-      ctx.fillRect(px + 4, py + def.h - 3, def.w - 8, 2);
+      ctx.strokeStyle = PAL.platformEdge;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 0.5, py + 0.5, def.w - 1, def.h - 1);
     });
 
     // The last gap needs the loop platform. Rewind brings it back.
     var puzzle = L.LEVEL.puzzle;
-    ctx.fillStyle = muted;
+    ctx.fillStyle = PAL.ink;
     ctx.font = 'bold 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('REWIND CALLS IT BACK', puzzle.x + puzzle.w / 2 - cam, puzzle.y);
 
     // Rewind zone: hold Rewind here to open the gate.
     var zone = L.LEVEL.rewindZone;
-    ctx.strokeStyle = pencil;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.fillRect(Math.round(zone.x - cam), zone.y, zone.w, zone.h);
+    ctx.strokeStyle = PAL.ink;
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 5]);
     ctx.strokeRect(Math.round(zone.x - cam), zone.y, zone.w, zone.h);
     ctx.setLineDash([]);
-    ctx.fillStyle = pencil;
+    ctx.fillStyle = PAL.ink;
     ctx.font = 'bold 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('REWIND ZONE', zone.x - cam + zone.w / 2, zone.y - 8);
 
+    // Ground spikes: dark crimson teeth with an outline, clear on mint.
     L.LEVEL.hazards.forEach(function (r) {
-      ctx.fillStyle = danger;
       var x = r.x - cam;
+      if (x + r.w < 0 || x > w) return;
+      ctx.fillStyle = PAL.danger;
+      ctx.strokeStyle = PAL.dangerDark;
+      ctx.lineWidth = 1;
       for (var i = 0; i < r.w; i += 12) {
         ctx.beginPath();
         ctx.moveTo(x + i, r.y + r.h);
@@ -222,6 +347,7 @@
         ctx.lineTo(x + i + 12, r.y + r.h);
         ctx.closePath();
         ctx.fill();
+        ctx.stroke();
       }
     });
 
@@ -236,8 +362,11 @@
         ? Math.sin(info.at * 1.7) * 1.5
         : 0;
       if (info.phase === 'warn') {
-        ctx.fillStyle = spot;
+        ctx.fillStyle = PAL.glint;
+        ctx.strokeStyle = PAL.dangerDark;
+        ctx.lineWidth = 1;
         ctx.fillRect(Math.round(x + wobble), base - 3, s.w, 3);
+        ctx.strokeRect(Math.round(x + wobble) + 0.5, base - 3.5, s.w - 1, 3);
         var gx = Math.round(x + wobble + s.w / 2);
         ctx.fillRect(gx - 1, base - 12, 2, 8);
         ctx.fillRect(gx - 4, base - 9, 8, 2);
@@ -247,7 +376,9 @@
       if (h <= 0) return;
       var teeth = Math.max(1, Math.round(s.w / 12));
       var tw = s.w / teeth;
-      ctx.fillStyle = danger;
+      ctx.fillStyle = PAL.danger;
+      ctx.strokeStyle = PAL.dangerDark;
+      ctx.lineWidth = 1;
       ctx.beginPath();
       for (var tooth = 0; tooth < teeth; tooth++) {
         var tx = x + tooth * tw;
@@ -257,17 +388,20 @@
       }
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
     });
 
     L.LEVEL.checkpointZones.forEach(function (r, i) {
       var x = r.x - cam;
-      ctx.strokeStyle = i < state.checkpoint ? ok : muted;
+      if (x < -30 || x > w + 30) return;
+      var reached = i < state.checkpoint;
+      ctx.strokeStyle = reached ? PAL.beacon : PAL.ink;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(x, 260);
       ctx.lineTo(x, 210);
       ctx.stroke();
-      ctx.fillStyle = i < state.checkpoint ? ok : muted;
+      ctx.fillStyle = reached ? PAL.beacon : PAL.ink;
       ctx.beginPath();
       ctx.moveTo(x, 210);
       ctx.lineTo(x + 20, 217);
@@ -279,15 +413,15 @@
     var gate = L.LEVEL.gate;
     var gx = gate.x - cam;
     if (!gateOpen) {
-      ctx.fillStyle = pencil;
+      ctx.fillStyle = PAL.gate;
       ctx.fillRect(gx, gate.y, gate.w, gate.h);
-      ctx.fillStyle = bg;
+      ctx.fillStyle = PAL.glint;
       for (var gy = gate.y + 8; gy < gate.y + gate.h; gy += 16) ctx.fillRect(gx + 3, gy, gate.w - 6, 3);
     } else {
-      ctx.strokeStyle = pencil;
+      ctx.strokeStyle = PAL.ink;
       ctx.lineWidth = 2;
       ctx.strokeRect(gx, gate.y, gate.w, gate.h);
-      ctx.fillStyle = pencil;
+      ctx.fillStyle = PAL.ink;
       ctx.font = '10px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('OPEN', gx + gate.w / 2, gate.y - 8);
@@ -295,8 +429,9 @@
 
     var goal = L.LEVEL.goal;
     var goalX = goal.x - cam;
-    ctx.fillStyle = ok;
+    ctx.fillStyle = PAL.ink;
     ctx.fillRect(goalX + 13, goal.y, 4, goal.h);
+    ctx.fillStyle = PAL.beacon;
     ctx.beginPath();
     ctx.moveTo(goalX + 17, goal.y);
     ctx.lineTo(goalX + 46, goal.y + 10);
@@ -309,7 +444,7 @@
 
     if (input.rewind && !reduceMotion.matches && history.cursor > 1) {
       ctx.globalAlpha = 0.25;
-      ctx.fillStyle = pencil;
+      ctx.fillStyle = PAL.ink;
       for (var e = 1; e <= 3; e++) {
         var at = (history.start + Math.max(0, history.cursor - 1 - e * 8)) % history.limit;
         var old = history.slots[at];
@@ -320,12 +455,15 @@
 
     var rx = Math.round(state.x - cam);
     var ry = Math.round(state.y);
-    ctx.fillStyle = spot;
+    ctx.fillStyle = PAL.runner;
     ctx.fillRect(rx, ry, L.RUNNER_W, L.RUNNER_H);
-    ctx.fillStyle = bg;
+    ctx.strokeStyle = PAL.runnerEdge;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(rx + 0.5, ry + 0.5, L.RUNNER_W - 1, L.RUNNER_H - 1);
+    ctx.fillStyle = PAL.ink;
     var eyeX = state.facing > 0 ? rx + 9 : rx + 3;
     ctx.fillRect(eyeX, ry + 5, 2, 2);
-    ctx.fillStyle = fg;
+    ctx.fillStyle = PAL.runnerEdge;
     ctx.fillRect(rx + 2, ry + L.RUNNER_H - 3, 4, 3);
     ctx.fillRect(rx + L.RUNNER_W - 6, ry + L.RUNNER_H - 3, 4, 3);
 
@@ -450,6 +588,19 @@
     isGateOpen: function () { return gateOpen; },
     isPaused: function () { return paused; },
     getSpikeClock: function () { return state.spikeTick; },
+    getScenery: function () {
+      var cam = cameraX();
+      return {
+        reducedMotion: reduceMotion.matches,
+        layers: S.LAYERS.map(function (layer) {
+          return {
+            id: layer.id,
+            speed: layer.speed,
+            offset: S.layerOffset(cam, layer, reduceMotion.matches)
+          };
+        })
+      };
+    },
     getSpikes: function () {
       return L.LEVEL.spikes.map(function (s, i) {
         var info = L.spikeInfo(i, state.spikeTick);
