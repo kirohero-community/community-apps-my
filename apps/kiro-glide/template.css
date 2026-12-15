@@ -1,0 +1,90 @@
+/* Kiro Glide page. The page follows the shell's light and dark themes;
+   the course itself is always dark with purple accents. */
+.glide {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  text-align: center;
+}
+.glide .lede { margin: 0 0 14px; color: var(--muted); }
+.glide .hud {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.glide #score { font-family: var(--serif); font-size: 1.35rem; }
+.glide #best { color: var(--muted); font-weight: 400; }
+.glide .stage { position: relative; max-width: 360px; margin: 0 auto; }
+.glide canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  vertical-align: top;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #121018;
+  touch-action: none;
+}
+.glide .start {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid #8b5cf6;
+  border-radius: 999px;
+  background: #1c1530;
+  color: #f5f3ff;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.glide .over {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  max-width: 270px;
+  margin: 0;
+  padding: 20px 16px;
+  border: 1px solid #8b5cf6;
+  border-radius: 16px;
+  background: #1c1530;
+  color: #f5f3ff;
+}
+.glide .over h2 { margin: 0 0 8px; font-family: var(--serif); }
+.glide .over p { margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+.glide .over .btn { min-height: 48px; min-width: 140px; font-size: 1rem; }
+.glide .status { min-height: 1.5em; margin: 10px 0; color: var(--muted); }
+.glide .flap { min-height: 56px; min-width: 160px; font-size: 1.05rem; }
+.glide .key-help { margin-left: 10px; color: var(--muted); font-size: .9rem; }
+.app-foot {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+  .app-foot a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 360px) {
+  .glide { padding-left: 10px; padding-right: 10px; }
+  .glide .key-help { margin-left: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
