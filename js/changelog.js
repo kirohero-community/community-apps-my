@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.15.0', date: '2026-12-15', items: ['Malaysia Holidays: the current year now opens at this month with a This month mark. Other years still start at January, and reduced motion jumps straight there.'] },
   { version: 'v0.14.0', date: '2026-12-15', items: ['New: Caffeinated Kiro. Log each coffee, bean, cafe and two star scores, with a photo you crop yourself. Filter your history by day, cafe or type. Everything stays on this device.'] },
   { version: 'v0.13.0', date: '2026-12-15', items: ['New: Brick Ideas. Tap in your bricks, then find an animal, car or house you can make, with step pictures and colour ideas. Your brick list stays on this device.'] },
   { version: 'v0.12.0', date: '2026-12-15', items: ['Rewind Runner: a dreamy low-poly look with layered mountain ridges that drift at different depths, plus clearer spikes. Reduced motion keeps the skyline still.'] },
@@ -26,7 +27,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.14.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.15.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);

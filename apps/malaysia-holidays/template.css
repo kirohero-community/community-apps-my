@@ -91,8 +91,15 @@
 .mh-key-leave { border: 2px dashed var(--pencil); }
 .mh-key-festival { background: var(--festival); border-color: var(--festival); border-radius: 50%; }
 .mh-badge-school { border-color: var(--school); color: var(--school); }
+.mh-badge-month { border-color: var(--pencil); color: var(--pencil); }
 .mh-month { margin: 0 0 26px; }
 .mh-month h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.mh-month.mh-this-month {
+  outline: 2px solid var(--pencil);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+.mh-month h3 .mh-badge-month { margin-left: 4px; vertical-align: 2px; }
 .mh-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
