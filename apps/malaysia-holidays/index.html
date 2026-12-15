@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Malaysia Holidays</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/icon-192.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Malaysia Holidays</h1>
+    <span></span>
+  </header>
+  <main class="holidays">
+    <p class="lede">Public holidays for 2026 and 2027, with long-weekend ideas.</p>
+    <div class="mh-controls">
+      <label class="mh-state-label" for="state">State or federal territory</label>
+      <select id="state" aria-label="State or federal territory"></select>
+      <div class="mh-years" role="group" aria-label="Calendar year">
+        <button class="btn mh-year" type="button" data-year="2026" aria-pressed="true">2026</button>
+        <button class="btn mh-year" type="button" data-year="2027" aria-pressed="false">2027</button>
+      </div>
+    </div>
+
+    <section class="mh-upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Upcoming</h2>
+      <ol id="upcoming-list" aria-live="polite"></ol>
+    </section>
+
+    <p class="mh-legend">
+      <span class="mh-key mh-key-holiday"></span> Holiday
+      <span class="mh-key mh-key-long"></span> Long break
+      <span class="mh-key mh-key-leave"></span> One leave day
+      <span class="mh-badge">Tentative</span>
+    </p>
+
+    <section aria-labelledby="calendar-title">
+      <h2 id="calendar-title">2026 calendar</h2>
+      <div id="calendar"></div>
+    </section>
+
+    <section class="mh-source" aria-labelledby="source-title">
+      <h2 id="source-title">About these dates</h2>
+      <p>Source: <a id="source-link" href="https://www.kabinet.gov.my/hari-kelepasan-am/" target="_blank" rel="noopener noreferrer">Jabatan Perdana Menteri holiday tables</a>. Last updated <span id="checked"></span>.</p>
+      <p>Tentative dates depend on moon sighting or the official notice and can move.</p>
+    </section>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>

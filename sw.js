@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.7.0';
+const CACHE_VERSION = 'v0.8.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -41,7 +41,13 @@ const PRECACHE = [
   './apps/kiro-glide/index.html',
   './apps/kiro-glide/template.css',
   './apps/kiro-glide/logic.js',
-  './apps/kiro-glide/app.js'
+  './apps/kiro-glide/app.js',
+  './apps/malaysia-holidays/',
+  './apps/malaysia-holidays/index.html',
+  './apps/malaysia-holidays/template.css',
+  './apps/malaysia-holidays/data.js',
+  './apps/malaysia-holidays/logic.js',
+  './apps/malaysia-holidays/app.js'
 ];
 
 self.addEventListener('install', (event) => {
