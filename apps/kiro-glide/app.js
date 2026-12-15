@@ -13,6 +13,7 @@
   var finalEl = document.getElementById('final');
   var flapBtn = document.getElementById('flap');
   var againBtn = document.getElementById('again');
+  var muteBtn = document.getElementById('mute');
   var state = L.create();
   var best = loadBest();
   var paused = false;
@@ -21,6 +22,79 @@
   var accumulator = 0;
   var last = performance.now();
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var muted = L.loadMute(localStorage);
+  var sound = createSound(window, muted);
+  var gestureSeen = false;
+
+  function createSound(win, initialMuted) {
+    var AC = win.AudioContext || win.webkitAudioContext;
+    var ctx = null;
+    var master = null;
+    var muted = initialMuted === true;
+    var unavailable = typeof AC !== 'function';
+
+    function ensure() {
+      if (unavailable) return null;
+      if (!ctx) {
+        try {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = muted ? 0 : 1;
+          master.connect(ctx.destination);
+        } catch (e) {
+          unavailable = true;
+          return null;
+        }
+      }
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        try {
+          var resuming = ctx.resume();
+          if (resuming && resuming.catch) resuming.catch(function () {});
+        } catch (e) { /* the next gesture tries again */ }
+      }
+      return ctx;
+    }
+
+    function tone(from, to, duration, type, volume, delay) {
+      if (!ctx || ctx.state === 'closed' || muted) return;
+      var t = ctx.currentTime + (delay || 0);
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, t);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(1, to), t + duration);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + duration + 0.02);
+    }
+
+    return {
+      ensure: ensure,
+      setMuted: function (value) {
+        muted = value === true;
+        if (master && ctx) master.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+      },
+      flap: function () {
+        if (ctx) tone(320, 620, 0.09, 'triangle', 0.12, 0);
+      },
+      score: function () {
+        if (!ctx) return;
+        tone(660, 880, 0.08, 'sine', 0.12, 0);
+        tone(880, 1040, 0.1, 'sine', 0.1, 0.07);
+      },
+      crash: function () {
+        if (ctx) tone(180, 45, 0.28, 'sawtooth', 0.16, 0);
+      },
+      state: function () {
+        if (unavailable) return 'unsupported';
+        return ctx ? ctx.state : 'idle';
+      }
+    };
+  }
 
   function loadBest() {
     try { return L.normalizeSave(JSON.parse(localStorage.getItem(L.SAVE_KEY))); }
@@ -39,6 +113,30 @@
   function syncHud() {
     scoreEl.textContent = 'Score ' + state.score;
     bestEl.textContent = 'Best ' + best.best;
+  }
+
+  function syncMute() {
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound');
+    muteBtn.textContent = muted ? 'Sound off' : 'Sound on';
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    L.saveMute(localStorage, muted);
+    sound.setMuted(muted);
+    if (!muted) {
+      sound.ensure();
+      sound.flap();
+    }
+    syncMute();
+    announce(muted ? 'Sound off.' : 'Sound on.');
+  }
+
+  function noteGesture() {
+    if (gestureSeen) return;
+    gestureSeen = true;
+    if (!muted) sound.ensure();
   }
 
   function resetRound(autoStart) {
@@ -66,11 +164,13 @@
       announce('Flap through the gaps.');
     }
     L.flap(state);
+    sound.flap();
   }
 
   function finishRound() {
     if (finished) return;
     finished = true;
+    sound.crash();
     var was = best.best;
     var result = L.recordBest(best, state.score);
     best = result.save;
@@ -87,7 +187,10 @@
   function fixedUpdate() {
     if (paused || state.over) return;
     var result = L.step(state);
-    if (result.scored) syncHud();
+    if (result.scored) {
+      syncHud();
+      sound.score();
+    }
     if (result.over) finishRound();
   }
 
@@ -185,6 +288,9 @@
   }
 
   flapBtn.addEventListener('click', flap);
+  muteBtn.addEventListener('click', toggleMute);
+  document.addEventListener('pointerdown', noteGesture, true);
+  document.addEventListener('keydown', noteGesture, true);
   againBtn.addEventListener('click', function () {
     resetRound(true);
     canvas.focus();
@@ -225,10 +331,13 @@
     },
     getBest: function () { return { best: best.best }; },
     isPaused: function () { return paused; },
+    audioState: function () { return sound.state(); },
+    isMuted: function () { return muted; },
     flap: flap,
     reset: function () { resetRound(false); }
   };
 
+  syncMute();
   resetRound(false);
   requestAnimationFrame(frame);
 })();

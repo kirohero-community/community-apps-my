@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.9.0', date: '2026-12-15', items: ['Kiro Glide: flap, gap and crash sound effects, with a mute button saved on this device.'] },
   { version: 'v0.8.1', date: '2026-12-15', items: ['New app icon.'] },
   { version: 'v0.8.0', date: '2026-12-15', items: ['New: Malaysia Holidays, a state-by-state calendar of 2026 and 2027 public holidays with long-weekend planning.'] },
   { version: 'v0.7.0', date: '2026-12-15', items: ['Rewind Runner: moving platforms join the course, and Rewind moves them back too. Time each ride, or hold Rewind to bring a platform back.'] },
@@ -19,7 +20,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.8.1', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.9.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -22,6 +22,7 @@
   var GAP_MIN = 64;
   var GAP_MAX = HEIGHT - GROUND_H - GAP_H - 64;
   var SAVE_KEY = 'ca.kiro-glide.v1';
+  var MUTE_KEY = 'ca.kiro-glide.muted.v1';
   var MAX_BEST = 999999;
 
   function create() {
@@ -132,6 +133,30 @@
     return { best: Math.min(MAX_BEST, Math.floor(n)) };
   }
 
+  // The mute choice is stored as JSON true or false. Bad storage reads fall
+  // back to sound on, so a broken value never silences the app.
+  function normalizeMute(raw) {
+    return raw === true;
+  }
+
+  function loadMute(storage) {
+    try {
+      var raw = storage.getItem(MUTE_KEY);
+      return raw === null ? false : normalizeMute(JSON.parse(raw));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveMute(storage, muted) {
+    try {
+      storage.setItem(MUTE_KEY, JSON.stringify(muted === true));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function recordBest(save, score) {
     var current = normalizeSave(save).best;
     var n = typeof score === 'number' && isFinite(score) && score > 0 ? Math.floor(score) : 0;
@@ -153,6 +178,7 @@
     GAP_H: GAP_H,
     SPACING: SPACING,
     SAVE_KEY: SAVE_KEY,
+    MUTE_KEY: MUTE_KEY,
     create: create,
     start: start,
     flap: flap,
@@ -163,7 +189,10 @@
     hitsGround: hitsGround,
     step: step,
     normalizeSave: normalizeSave,
-    recordBest: recordBest
+    recordBest: recordBest,
+    normalizeMute: normalizeMute,
+    loadMute: loadMute,
+    saveMute: saveMute
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = AppLogic;
   else root.AppLogic = AppLogic;
