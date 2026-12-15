@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.7.0';
+const CACHE_VERSION = 'v0.7.1';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -23,10 +23,12 @@ const PRECACHE = [
   './whatsnew/whatsnew.css',
   './whatsnew/whatsnew.js',
   './icons/icon.svg',
+  './icons/icon-maskable.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
   './apps/focus-timer/',
   './apps/focus-timer/index.html',
   './apps/focus-timer/template.css',
