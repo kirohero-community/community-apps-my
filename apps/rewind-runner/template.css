@@ -1,0 +1,117 @@
+/* Rewind Runner page. Shared colours follow the shell's light and dark themes. */
+.runner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+.runner .lede { margin: 0 0 14px; color: var(--muted); }
+.runner .hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.runner #time { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; }
+.runner #best, .runner #gate-state { color: var(--muted); }
+.runner #gate-state { margin-left: auto; }
+.runner progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card-2);
+  accent-color: var(--pencil);
+}
+.runner progress::-webkit-progress-bar { background: var(--card-2); }
+.runner progress::-webkit-progress-value { background: var(--pencil); }
+.runner progress::-moz-progress-bar { background: var(--pencil); }
+.runner canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  touch-action: none;
+}
+.runner .status { min-height: 1.5em; margin: 10px 0; color: var(--muted); }
+.runner .controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.runner .control {
+  appearance: none;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.runner .control:active,
+.runner .control[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  transform: translateY(1px);
+}
+.runner .control.rewind { border-color: var(--pencil); color: var(--pencil); }
+.runner .control.rewind:active,
+.runner .control.rewind[aria-pressed="true"] {
+  background: var(--pencil);
+  color: var(--bg);
+}
+.runner .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.runner .key-help { color: var(--muted); font-size: .9rem; }
+.app-foot {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.app-foot a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 360px) {
+  .runner { padding-left: 10px; padding-right: 10px; }
+  .runner .controls { gap: 6px; }
+  .runner .key-help { flex-basis: 100%; text-align: center; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .runner { max-width: 760px; padding-top: 10px; }
+  .runner .lede { margin-bottom: 8px; }
+  .runner canvas { max-height: 52vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
