@@ -60,17 +60,36 @@ function check(ok, msg) {
   await page.reload();
   await page.waitForSelector('#state');
   check(await page.inputValue('#state') === 'jhr', 'saved state survives a reload');
+  check(await page.getAttribute('.mh-group-btn[data-group="A"]', 'aria-pressed') === 'true', 'Johor defaults to school group A');
+  await page.click('.mh-group-btn[data-group="B"]');
+  check(await page.getAttribute('.mh-group-btn[data-group="B"]', 'aria-pressed') === 'true', 'group switch selects B');
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem('ca.malaysia-holidays.v1')).group) === 'B', 'choosing a group saves it');
+  await page.reload();
+  await page.waitForSelector('#state');
+  check(await page.getAttribute('.mh-group-btn[data-group="B"]', 'aria-pressed') === 'true', 'saved group survives a reload');
   check((await page.textContent('#calendar')).includes("Sultan of Johor's Birthday"), 'Johor sees its own holiday');
   check(!(await page.textContent('#calendar')).includes('Federal Territory Day'), 'Johor does not see Federal Territory Day');
+  check(await page.locator('.mh-day.mh-school').count() > 0, 'school holidays show on the calendar');
 
   await page.click('.mh-year[data-year="2027"]');
   check(await page.textContent('#calendar-title') === '2027 calendar', 'year button shows 2027');
   check(await page.getAttribute('.mh-year[data-year="2027"]', 'aria-pressed') === 'true', 'year button exposes its selected state');
   check((await page.textContent('#calendar')).includes('Chinese New Year'), '2027 shows its built-in holidays');
 
+  await page.click('.mh-year[data-year="2028"]');
+  check(await page.textContent('#calendar-title') === '2028 calendar', 'year button shows 2028');
+  check((await page.textContent('#school-note')).includes('Not announced yet'), '2028 school holidays say they are not announced');
+  check(await page.locator('.mh-day.mh-school').count() === 0, '2028 does not invent school holidays');
+
+  await page.click('.mh-year[data-year="2026"]');
+  check(/^\d+(bis)?\/\d+$/.test(await page.locator('.mh-lunar').first().textContent()), 'day cells show a lunar month/day label');
+  const cnyCell = page.locator('.mh-day[aria-label^="Tue, 17 Feb 2026"]');
+  check(await cnyCell.locator('.mh-lunar').textContent() === '1/1', 'Chinese New Year day shows lunar 1/1');
+  check(await page.locator('.mh-fest-dot').count() > 0, 'lunar festivals are marked on the calendar');
+
   await page.evaluate(() => localStorage.setItem('ca.malaysia-holidays.v1', JSON.stringify({ state: 'jhr' })));
   await page.reload();
-  const expected = L.upcoming('kul', new Date(), 6)[0];
+  const expected = L.upcomingWithSchool('jhr', 'A', new Date(), 6)[0];
   const upcomingText = await page.textContent('#upcoming-list');
   check(expected && upcomingText.includes(expected.name), 'Upcoming starts with the next holiday from today');
   check((await page.textContent('#calendar')).includes('Long'), 'calendar marks long breaks');
@@ -87,10 +106,11 @@ function check(ok, msg) {
         theme: document.documentElement.getAttribute('data-theme'),
         bg: getComputedStyle(document.body).backgroundColor,
         right: Math.max(...[...document.querySelectorAll('.mh-controls select, .mh-year, .bar .btn, .app-foot a')].map((x) => x.getBoundingClientRect().right)),
-        small: [...document.querySelectorAll('.mh-controls select, .mh-year, .bar .btn, .app-foot a')].filter((x) => x.getBoundingClientRect().height < 44).length
+        small: [...document.querySelectorAll('.mh-controls select, .mh-year, .bar .btn, .app-foot a')].filter((x) => x.getBoundingClientRect().height < 44).length,
+        cellOverflow: Math.max(0, ...[...document.querySelectorAll('.mh-day')].map((x) => x.scrollWidth - x.clientWidth))
       }));
-      check(fit.theme === theme && fit.bg === BG[theme] && fit.sw <= width && fit.right <= width && fit.small === 0,
-        `${theme} ${width}px: theme, no sideways scroll, 44 px controls (${fit.sw}, ${fit.right})`);
+      check(fit.theme === theme && fit.bg === BG[theme] && fit.sw <= width && fit.right <= width && fit.small === 0 && fit.cellOverflow === 0,
+        `${theme} ${width}px: theme, no sideways scroll, 44 px controls (${fit.sw}, ${fit.right}, cell ${fit.cellOverflow})`);
       await page.screenshot({ path: path.join(SHOTS, `app-${theme}-${width}.png`), fullPage: true });
     }
   }

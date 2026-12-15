@@ -70,7 +70,7 @@
   { id: 'focus-timer', group: 'tools', name: 'Focus Timer', sub: '25 minutes of focus, then a 5 minute break.' },
   { id: 'rewind-runner', group: 'fun', name: 'Rewind Runner', sub: 'Run, jump, and rewind to open the gate.' },
   { id: 'kiro-glide', group: 'fun', name: 'Kiro Glide', sub: 'Tap to flap a little ghost through the gaps.' },
-  { id: 'malaysia-holidays', group: 'tools', name: 'Malaysia Holidays', sub: 'Public holidays and long weekends by state.' }
+  { id: 'malaysia-holidays', group: 'tools', name: 'Malaysia Holidays', sub: 'Public and school holidays, plus lunar dates.' }
 ];
   GAMES.forEach(function (g) {
     g.url = 'apps/' + g.id + '/';
