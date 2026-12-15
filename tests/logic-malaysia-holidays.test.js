@@ -49,19 +49,22 @@ test('a bad saved state falls back to Kuala Lumpur', () => {
   assert.equal(L.normalizeState('not-a-state'), 'kul');
   assert.deepEqual(L.normalize({ state: 'not-a-state' }), { state: 'kul', group: 'B' });
   assert.deepEqual(L.normalize(null), { state: 'kul', group: 'B' });
-  assert.deepEqual(L.normalize({ state: 'jhr' }), { state: 'jhr', group: 'A' });
+  assert.deepEqual(L.normalize({ state: 'jhr' }), { state: 'jhr', group: 'B' });
+  assert.deepEqual(L.normalize({ state: 'jhr', group: 'A' }), { state: 'jhr', group: 'A' });
   assert.deepEqual(L.normalize({ state: 'jhr', group: 'B' }), { state: 'jhr', group: 'B' });
-  assert.deepEqual(L.normalize({ state: 'jhr', group: 'bad' }), { state: 'jhr', group: 'A' });
+  assert.deepEqual(L.normalize({ state: 'jhr', group: 'bad' }), { state: 'jhr', group: 'B' });
   assert.equal(L.normalizeState('jhr'), 'jhr');
 });
 
-test('school groups follow the approved state mapping', () => {
-  assert.deepEqual(L.GROUPS.A, ['jhr', 'kdh', 'ktn', 'trg']);
-  assert.deepEqual(L.GROUPS.B, ['mlk', 'nsn', 'phg', 'png', 'prk', 'pls', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']);
+test('school groups follow the official KPM state mapping', () => {
+  assert.deepEqual(L.GROUPS.A, ['kdh', 'ktn', 'trg']);
+  assert.deepEqual(L.GROUPS.B, ['jhr', 'mlk', 'nsn', 'phg', 'prk', 'pls', 'png', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']);
+  assert.deepEqual(L.GROUPS.A.concat(L.GROUPS.B).sort(), L.STATES.map((s) => s.id).sort());
   for (const id of L.GROUPS.A) assert.equal(L.groupForState(id), 'A');
   for (const id of L.GROUPS.B) assert.equal(L.groupForState(id), 'B');
   assert.equal(L.normalizeGroup('A'), 'A');
   assert.equal(L.normalizeGroup('B'), 'B');
+  assert.equal(L.normalizeGroup({ state: 'jhr' }), 'B');
   assert.equal(L.normalizeGroup({ state: 'kul' }), 'B');
 });
 
