@@ -49,10 +49,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.10.0');
+  assert.equal(CACHE_VERSION, 'v0.11.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.10.0');
-  assert.ok(Changelog.list[0].items.some((item) => /school holidays/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.11.0');
+  assert.ok(Changelog.list[0].items.some((item) => /warning glint/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.10.0' && rel.items.some((item) => /school holidays/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.9.0' && rel.items.some((item) => /sound effects/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.1' && rel.items.some((item) => /New app icon/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.0' && rel.items.some((item) => /Malaysia Holidays/.test(item))));
@@ -62,7 +63,7 @@ test('What is new has the latest release and matches the shell version', () => {
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.4.0' && rel.items.some((item) => /Rewind Runner/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.items.some((item) => /Ready to use offline/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.items.some((item) => /Focus Timer/.test(item))));
-  assert.ok(Changelog.cmp('v0.10.0', 'v0.9.0') > 0);
+  assert.ok(Changelog.cmp('v0.11.0', 'v0.10.0') > 0);
   assert.equal(Changelog.cmp('v0.1.0', 'v0.1.0'), 0);
 });
 

@@ -23,14 +23,14 @@
     <span></span>
   </header>
   <main class="runner">
-    <p class="lede" id="help">Reach the beacon. Hold <strong>Rewind</strong> inside the marked zone to open the gate. Moving platforms rewind too: hold Rewind to bring one back.</p>
+    <p class="lede" id="help">Reach the beacon. Hold <strong>Rewind</strong> inside the marked zone to open the gate. Moving platforms rewind too: hold Rewind to bring one back. Spikes glint before they rise and hurt only while fully up.</p>
     <div class="hud">
       <span id="time" role="timer" aria-label="Run time">0:00.0</span>
       <span id="best">Best —</span>
       <span id="gate-state">Gate closed</span>
     </div>
     <progress id="progress" value="0" max="2180" aria-label="Distance to the beacon"></progress>
-    <canvas id="game" class="no-zoom" width="480" height="300" tabindex="0" aria-label="Rewind Runner course. Run right, jump over gaps and hazards, then use Rewind at the gate." aria-describedby="help">Your browser needs canvas support to show the course.</canvas>
+    <canvas id="game" class="no-zoom" width="480" height="300" tabindex="0" aria-label="Rewind Runner course. Run right, jump over gaps, hazards and spike traps, then use Rewind at the gate." aria-describedby="help">Your browser needs canvas support to show the course.</canvas>
     <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true">Run right. At the gate, hold Rewind, then release and go through.</p>
     <div class="controls" role="group" aria-label="Runner controls">
       <button class="control" id="left" type="button" aria-label="Move left">Left</button>

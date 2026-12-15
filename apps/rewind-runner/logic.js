@@ -16,6 +16,11 @@
   var MAX_FALL = 390;
   var SAVE_KEY = 'ca.rewind-runner.v1';
   var MAX_BEST_MS = 24 * 60 * 60 * 1000;
+  // Spike traps run on whole fixed steps. The current tick lives in each
+  // rewind snapshot, so rewinding restores the whole beat exactly.
+  var SPIKE_TIMING = { down: 90, warn: 24, rise: 12, up: 42, retract: 18 };
+  var SPIKE_PERIOD = SPIKE_TIMING.down + SPIKE_TIMING.warn + SPIKE_TIMING.rise +
+    SPIKE_TIMING.up + SPIKE_TIMING.retract;
 
   var BASE_GROUNDS = [
     { x: 0, y: 260, w: 520, h: 40 },
@@ -41,6 +46,12 @@
     { x: 1184, y: 250, w: 40, h: 10 },
     { x: 1566, y: 250, w: 32, h: 10 }
   ];
+  // Spike traps sit on the ground, away from the existing hazard strips.
+  var BASE_SPIKES = [
+    { x: 460, y: 260, w: 36, h: 20, offset: 0 },
+    { x: 1080, y: 260, w: 36, h: 20, offset: 62 },
+    { x: 1930, y: 260, w: 40, h: 20, offset: 124 }
+  ];
   // Moving platforms. loop paths return to their first point; other paths
   // travel back and forth. Positions live in the rewound state.
   var BASE_PLATFORMS = [
@@ -55,6 +66,7 @@
   var GROUNDS = [];
   var LEDGES = [];
   var HAZARDS = [];
+  var SPIKES = [];
   var PLATFORMS = [];
   var CHECKPOINT_ZONES = [];
   var CHECKPOINTS = [{ x: 24, y: 238 }];
@@ -63,6 +75,12 @@
     BASE_GROUNDS.forEach(function (r) { GROUNDS.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
     BASE_LEDGES.forEach(function (r) { LEDGES.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
     BASE_HAZARDS.forEach(function (r) { HAZARDS.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
+    BASE_SPIKES.forEach(function (s) {
+      SPIKES.push({
+        x: s.x + dx, y: s.y, w: s.w, h: s.h,
+        offset: (s.offset + lap * 31) % SPIKE_PERIOD
+      });
+    });
     BASE_PLATFORMS.forEach(function (p) { PLATFORMS.push(makePlatformDef(p, dx)); });
     [1040, 1424].forEach(function (x) {
       CHECKPOINT_ZONES.push({ x: x + dx, y: 200, w: 34, h: 60 });
@@ -92,6 +110,7 @@
     ledges: LEDGES,
     solids: SOLIDS,
     hazards: HAZARDS,
+    spikes: SPIKES,
     platforms: PLATFORMS,
     checkpoints: CHECKPOINTS,
     checkpointZones: CHECKPOINT_ZONES,
@@ -196,6 +215,7 @@
       checkpoint: 0,
       deaths: 0,
       won: false,
+      spikeTick: 0,
       platforms: createPlatforms()
     };
   }
@@ -206,6 +226,7 @@
       onGround: s.onGround, facing: s.facing,
       coyote: s.coyote, jumpBuffer: s.jumpBuffer, jumpHeld: s.jumpHeld,
       checkpoint: s.checkpoint, deaths: s.deaths, won: s.won,
+      spikeTick: s.spikeTick || 0,
       platforms: (s.platforms || []).map(function (p) {
         return { x: p.x, y: p.y, d: p.d, dir: p.dir };
       })
@@ -235,6 +256,36 @@
     return state;
   }
 
+  function advanceSpikes(state) {
+    state.spikeTick = (state.spikeTick || 0) + 1;
+  }
+
+  // Phase and rise fraction for one trap. `rise` is 0 at ground level and 1
+  // fully up; only the `up` phase harms the runner.
+  function spikeInfo(index, tick) {
+    var def = LEVEL.spikes[index];
+    if (!def) return null;
+    var at = (Math.floor(Number(tick) || 0) + def.offset) % SPIKE_PERIOD;
+    if (at < 0) at += SPIKE_PERIOD;
+    var t = SPIKE_TIMING;
+    var warnAt = t.down;
+    var riseAt = warnAt + t.warn;
+    var upAt = riseAt + t.rise;
+    var retractAt = upAt + t.up;
+    if (at < warnAt) return { phase: 'down', rise: 0, at: at };
+    if (at < riseAt) return { phase: 'warn', rise: 0, at: at };
+    if (at < upAt) return { phase: 'rise', rise: (at - riseAt) / t.rise, at: at };
+    if (at < retractAt) return { phase: 'up', rise: 1, at: at };
+    return { phase: 'retract', rise: 1 - (at - retractAt) / t.retract, at: at };
+  }
+
+  function spikeOverlaps(state, index) {
+    var info = spikeInfo(index, state.spikeTick);
+    if (!info || info.phase !== 'up') return false;
+    var d = LEVEL.spikes[index];
+    return overlaps(state, { x: d.x + 2, y: d.y - d.h + 2, w: d.w - 4, h: d.h - 2 });
+  }
+
   // One fixed step. gateOpen is a one-way puzzle latch owned by the UI.
   function step(state, input, gateOpen) {
     var result = { hit: false, checkpoint: false, finished: false };
@@ -245,6 +296,8 @@
     var jump = !!input.jump;
     var dir = (right ? 1 : 0) - (left ? 1 : 0);
     var wasGrounded = state.onGround;
+
+    advanceSpikes(state);
 
     // Platforms advance before the runner. A runner standing on one is
     // carried by the same delta, so riding stays exact through a rewind.
@@ -344,6 +397,15 @@
         break;
       }
     }
+    if (!result.hit) {
+      for (i = 0; i < LEVEL.spikes.length; i++) {
+        if (spikeOverlaps(state, i)) {
+          respawn(state);
+          result.hit = true;
+          break;
+        }
+      }
+    }
     if (!result.hit && state.y > HEIGHT + 60) {
       respawn(state);
       result.hit = true;
@@ -438,11 +500,15 @@
     RUNNER_H: RUNNER_H,
     SAVE_KEY: SAVE_KEY,
     LEVEL: LEVEL,
+    SPIKE_TIMING: SPIKE_TIMING,
+    SPIKE_PERIOD: SPIKE_PERIOD,
     create: create,
     cloneState: cloneState,
     overlaps: overlaps,
     step: step,
     respawn: respawn,
+    spikeInfo: spikeInfo,
+    spikeOverlaps: spikeOverlaps,
     inRewindZone: inRewindZone,
     createHistory: createHistory,
     record: record,
