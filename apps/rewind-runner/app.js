@@ -179,6 +179,27 @@
       ctx.fillRect(Math.round(r.x - cam), r.y, r.w, 2);
     });
 
+    // Moving platforms: blue decks with a pale stripe. Their positions come
+    // from the rewound state, so Rewind carries them back exactly.
+    state.platforms.forEach(function (p, i) {
+      var def = L.LEVEL.platforms[i];
+      var px = Math.round(p.x - cam);
+      var py = Math.round(p.y);
+      ctx.fillStyle = pencil;
+      ctx.fillRect(px, py, def.w, def.h);
+      ctx.fillStyle = bg;
+      ctx.fillRect(px + 4, py + 3, def.w - 8, 2);
+      ctx.fillStyle = pencil;
+      ctx.fillRect(px + 4, py + def.h - 3, def.w - 8, 2);
+    });
+
+    // The last gap needs the loop platform. Rewind brings it back.
+    var puzzle = L.LEVEL.puzzle;
+    ctx.fillStyle = muted;
+    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('REWIND CALLS IT BACK', puzzle.x + puzzle.w / 2 - cam, puzzle.y);
+
     // Rewind zone: hold Rewind here to open the gate.
     var zone = L.LEVEL.rewindZone;
     ctx.strokeStyle = pencil;
@@ -387,6 +408,9 @@
 
   window.RewindRunner = {
     getState: function () { return L.cloneState(state); },
+    getPlatforms: function () {
+      return state.platforms.map(function (p) { return { x: p.x, y: p.y }; });
+    },
     getRunMs: function () { return Math.floor(runMs); },
     getBest: function () { return { bestMs: best.bestMs }; },
     isGateOpen: function () { return gateOpen; },

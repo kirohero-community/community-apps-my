@@ -41,11 +41,21 @@
     { x: 1184, y: 250, w: 40, h: 10 },
     { x: 1566, y: 250, w: 32, h: 10 }
   ];
+  // Moving platforms. loop paths return to their first point; other paths
+  // travel back and forth. Positions live in the rewound state.
+  var BASE_PLATFORMS = [
+    { w: 64, h: 10, speed: 60, loop: false, points: [{ x: 496, y: 222 }, { x: 858, y: 222 }] },
+    {
+      w: 56, h: 10, speed: 48, loop: true,
+      points: [{ x: 1334, y: 214 }, { x: 1454, y: 214 }, { x: 1454, y: 250 }, { x: 1334, y: 250 }]
+    }
+  ];
   var LAPS = 4;
   var LAP_WIDTH = 2300;
   var GROUNDS = [];
   var LEDGES = [];
   var HAZARDS = [];
+  var PLATFORMS = [];
   var CHECKPOINT_ZONES = [];
   var CHECKPOINTS = [{ x: 24, y: 238 }];
   for (var lap = 0; lap < LAPS; lap++) {
@@ -53,15 +63,28 @@
     BASE_GROUNDS.forEach(function (r) { GROUNDS.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
     BASE_LEDGES.forEach(function (r) { LEDGES.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
     BASE_HAZARDS.forEach(function (r) { HAZARDS.push({ x: r.x + dx, y: r.y, w: r.w, h: r.h }); });
+    BASE_PLATFORMS.forEach(function (p) { PLATFORMS.push(makePlatformDef(p, dx)); });
     [1040, 1424].forEach(function (x) {
       CHECKPOINT_ZONES.push({ x: x + dx, y: 200, w: 34, h: 60 });
       CHECKPOINTS.push({ x: x + dx + 28, y: 238 });
     });
   }
+  // Final approach: the last ground starts 230 px after the gate ground, so
+  // the runner must ride the loop platform. Hold Rewind to call it back.
+  var lastGround = GROUNDS[GROUNDS.length - 1];
+  lastGround.x = 8930;
+  lastGround.w = 270;
+  var lastLedge = LEDGES[LEDGES.length - 1];
+  lastLedge.x = 9020;
+  PLATFORMS.push(makePlatformDef({
+    w: 64, h: 10, speed: 60, loop: true,
+    points: [{ x: 8702, y: 222 }, { x: 8860, y: 222 }, { x: 8860, y: 268 }, { x: 8702, y: 268 }]
+  }, 0));
   var SOLIDS = GROUNDS.concat(LEDGES);
   var GATE = { x: (LAPS - 1) * LAP_WIDTH + 1780, y: 180, w: 16, h: 80 };
   var REWIND_ZONE = { x: (LAPS - 1) * LAP_WIDTH + 1610, y: 180, w: 140, h: 80 };
   var GOAL = { x: (LAPS - 1) * LAP_WIDTH + 2180, y: 214, w: 30, h: 46 };
+  var PUZZLE = { x: 8700, y: 150, w: 230, h: 120 };
   var LEVEL = {
     width: LAPS * LAP_WIDTH,
     height: HEIGHT,
@@ -69,12 +92,95 @@
     ledges: LEDGES,
     solids: SOLIDS,
     hazards: HAZARDS,
+    platforms: PLATFORMS,
     checkpoints: CHECKPOINTS,
     checkpointZones: CHECKPOINT_ZONES,
     gate: GATE,
     rewindZone: REWIND_ZONE,
-    goal: GOAL
+    goal: GOAL,
+    puzzle: PUZZLE
   };
+
+  function makePlatformDef(def, dx) {
+    var points = def.points.map(function (p) { return { x: p.x + dx, y: p.y }; });
+    var lengths = [];
+    var total = 0;
+    var count = def.loop ? points.length : points.length - 1;
+    for (var i = 0; i < count; i++) {
+      var a = points[i];
+      var b = points[(i + 1) % points.length];
+      var len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+      lengths.push(len);
+      total += len;
+    }
+    return {
+      x: points[0].x, y: points[0].y, w: def.w, h: def.h,
+      speed: def.speed, loop: !!def.loop,
+      points: points, lengths: lengths, total: total
+    };
+  }
+
+  function platformPosition(def, distance) {
+    var at = distance;
+    if (def.loop) {
+      at = at % def.total;
+      if (at < 0) at += def.total;
+    } else {
+      at = Math.max(0, Math.min(def.total, at));
+    }
+    for (var i = 0; i < def.lengths.length; i++) {
+      var len = def.lengths[i];
+      if (at <= len || i === def.lengths.length - 1) {
+        var t = len ? at / len : 0;
+        var a = def.points[i];
+        var b = def.points[(i + 1) % def.points.length];
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+      at -= len;
+    }
+    return { x: def.points[0].x, y: def.points[0].y };
+  }
+
+  function createPlatforms() {
+    return LEVEL.platforms.map(function (def) {
+      return { x: def.points[0].x, y: def.points[0].y, d: 0, dir: 1 };
+    });
+  }
+
+  function movePlatforms(state) {
+    if (!state.platforms) return;
+    for (var i = 0; i < state.platforms.length; i++) {
+      var p = state.platforms[i];
+      var def = LEVEL.platforms[i];
+      if (def.loop) {
+        p.d += def.speed * STEP;
+        if (p.d >= def.total) p.d -= def.total;
+      } else {
+        var next = p.d + def.speed * STEP * p.dir;
+        if (next > def.total) {
+          next = def.total - (next - def.total);
+          p.dir = -1;
+        } else if (next < 0) {
+          next = -next;
+          p.dir = 1;
+        }
+        p.d = Math.max(0, Math.min(def.total, next));
+      }
+      var pos = platformPosition(def, p.d);
+      p.x = pos.x;
+      p.y = pos.y;
+    }
+  }
+
+  function platformIndexUnder(state, platforms) {
+    var foot = state.y + RUNNER_H;
+    for (var i = 0; i < platforms.length; i++) {
+      var p = platforms[i];
+      var def = LEVEL.platforms[i];
+      if (Math.abs(foot - p.y) <= 0.75 && state.x + RUNNER_W > p.x && state.x < p.x + def.w) return i;
+    }
+    return -1;
+  }
 
   function create() {
     return {
@@ -89,7 +195,8 @@
       jumpHeld: false,
       checkpoint: 0,
       deaths: 0,
-      won: false
+      won: false,
+      platforms: createPlatforms()
     };
   }
 
@@ -98,7 +205,10 @@
       x: s.x, y: s.y, vx: s.vx, vy: s.vy,
       onGround: s.onGround, facing: s.facing,
       coyote: s.coyote, jumpBuffer: s.jumpBuffer, jumpHeld: s.jumpHeld,
-      checkpoint: s.checkpoint, deaths: s.deaths, won: s.won
+      checkpoint: s.checkpoint, deaths: s.deaths, won: s.won,
+      platforms: (s.platforms || []).map(function (p) {
+        return { x: p.x, y: p.y, d: p.d, dir: p.dir };
+      })
     };
   }
 
@@ -135,6 +245,16 @@
     var jump = !!input.jump;
     var dir = (right ? 1 : 0) - (left ? 1 : 0);
     var wasGrounded = state.onGround;
+
+    // Platforms advance before the runner. A runner standing on one is
+    // carried by the same delta, so riding stays exact through a rewind.
+    var oldPlatforms = (state.platforms || []).map(function (p) { return { x: p.x, y: p.y }; });
+    var riding = wasGrounded ? platformIndexUnder(state, oldPlatforms) : -1;
+    movePlatforms(state);
+    if (riding >= 0) {
+      state.x += state.platforms[riding].x - oldPlatforms[riding].x;
+      state.y += state.platforms[riding].y - oldPlatforms[riding].y;
+    }
 
     if (jump && !state.jumpHeld) state.jumpBuffer = 0.12;
     else state.jumpBuffer = Math.max(0, state.jumpBuffer - STEP);
@@ -196,6 +316,20 @@
         box = LEDGES[i];
         if (oldY + RUNNER_H <= box.y + 0.5 && overlaps(state, box)) {
           state.y = box.y - RUNNER_H;
+          state.vy = 0;
+          state.onGround = true;
+          break;
+        }
+      }
+    }
+    // Moving platforms are jump-through too, and carry a standing runner.
+    if (state.vy >= 0 && state.platforms) {
+      for (i = 0; i < state.platforms.length; i++) {
+        var plat = state.platforms[i];
+        var pdef = LEVEL.platforms[i];
+        var pbox = { x: plat.x, y: plat.y, w: pdef.w, h: pdef.h };
+        if (oldY + RUNNER_H <= plat.y + 0.5 && overlaps(state, pbox)) {
+          state.y = plat.y - RUNNER_H;
           state.vy = 0;
           state.onGround = true;
           break;

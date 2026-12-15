@@ -47,10 +47,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.6.0');
+  assert.equal(CACHE_VERSION, 'v0.7.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.6.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Kiro Glide/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.7.0');
+  assert.ok(Changelog.list[0].items.some((item) => /moving platforms/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.6.0' && rel.items.some((item) => /Kiro Glide/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.5.0' && rel.items.some((item) => /home-screen guide/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.4.0' && rel.items.some((item) => /Rewind Runner/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.items.some((item) => /Ready to use offline/.test(item))));
