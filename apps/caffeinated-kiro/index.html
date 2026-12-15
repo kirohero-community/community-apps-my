@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Caffeinated Kiro</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Caffeinated Kiro</h1>
+    <span></span>
+  </header>
+  <main class="coffee-app">
+    <section class="hero panel" aria-labelledby="hero-title">
+      <svg class="hero-art" viewBox="0 0 120 96" role="img" aria-labelledby="hero-art-title">
+        <title id="hero-art-title">A purple coffee cup with rising steam</title>
+        <path d="M20 38h64v26c0 14-11 24-25 24H45c-14 0-25-10-25-24V38Z" fill="var(--card-2)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 44h8a12 12 0 0 1 0 24h-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31 30c-5-8 5-10 0-18M52 30c-5-8 5-10 0-18M73 30c-5-8 5-10 0-18" fill="none" stroke="var(--kiro)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M36 52h34" stroke="var(--kiro)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h2 id="hero-title">Your coffee, remembered</h2>
+        <p class="lede">Log the cup, the cafe and your own two scores. Photos stay on this device, and the app works offline.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Log a coffee</h2>
+      <form id="entry-form" novalidate>
+        <div class="field">
+          <label for="f-type">Coffee type</label>
+          <input id="f-type" name="type" type="text" list="type-list" maxlength="60" autocomplete="off" placeholder="Flat white, affogato…" required>
+          <datalist id="type-list"></datalist>
+          <p class="hint">Black or white, hot or cold, or a special coffee.</p>
+        </div>
+        <div class="field">
+          <label for="f-bean">Bean</label>
+          <input id="f-bean" name="bean" type="text" list="bean-list" maxlength="80" autocomplete="off" placeholder="House blend">
+          <datalist id="bean-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="f-cafe">Cafe</label>
+          <input id="f-cafe" name="cafe" type="text" list="cafe-list" maxlength="80" autocomplete="off" placeholder="Corner cafe">
+          <datalist id="cafe-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input id="f-date" name="date" type="date" required>
+        </div>
+
+        <fieldset class="rating">
+          <legend>Liked it</legend>
+          <div class="stars">
+            <input class="star-input" type="radio" id="liked-1" name="liked" value="1" aria-label="1 star"><label class="star" for="liked-1" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="liked-2" name="liked" value="2" aria-label="2 stars"><label class="star" for="liked-2" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="liked-3" name="liked" value="3" aria-label="3 stars"><label class="star" for="liked-3" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="liked-4" name="liked" value="4" aria-label="4 stars"><label class="star" for="liked-4" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="liked-5" name="liked" value="5" aria-label="5 stars"><label class="star" for="liked-5" aria-hidden="true">★</label>
+          </div>
+        </fieldset>
+        <fieldset class="rating">
+          <legend>Would go back</legend>
+          <div class="stars">
+            <input class="star-input" type="radio" id="back-1" name="back" value="1" aria-label="1 star"><label class="star" for="back-1" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="back-2" name="back" value="2" aria-label="2 stars"><label class="star" for="back-2" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="back-3" name="back" value="3" aria-label="3 stars"><label class="star" for="back-3" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="back-4" name="back" value="4" aria-label="4 stars"><label class="star" for="back-4" aria-hidden="true">★</label>
+            <input class="star-input" type="radio" id="back-5" name="back" value="5" aria-label="5 stars"><label class="star" for="back-5" aria-hidden="true">★</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-photo">Photo (optional)</label>
+          <input id="f-photo" name="photo" type="file" accept="image/*" capture="environment" aria-describedby="photo-hint">
+          <p class="hint" id="photo-hint">Take a photo or pick one. You crop it yourself; it stays on this device.</p>
+        </div>
+        <div id="crop-panel" class="crop-panel" hidden>
+          <h3 id="crop-title">Crop the coffee</h3>
+          <div class="crop-stage" id="crop-stage" tabindex="0" role="application" aria-labelledby="crop-title" aria-describedby="crop-help">
+            <canvas id="crop-canvas"></canvas>
+            <div id="crop-box" class="crop-box" hidden></div>
+          </div>
+          <p class="hint" id="crop-help">Drag a box around the coffee. Drag again to change it.</p>
+          <div class="row">
+            <button class="btn primary" id="crop-use" type="button">Use crop</button>
+            <button class="btn" id="crop-whole" type="button">Whole photo</button>
+            <button class="btn" id="crop-cancel" type="button">Cancel</button>
+          </div>
+        </div>
+        <div id="photo-preview" class="photo-preview" hidden>
+          <img id="preview-img" alt="Cropped coffee preview">
+          <button class="btn" id="photo-remove" type="button">Remove photo</button>
+        </div>
+
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn primary" id="save-entry" type="submit">Save coffee</button>
+          <button class="btn" id="cancel-edit" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title">History</h2>
+        <p id="entry-count" role="status" aria-live="polite">No coffee yet</p>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="filter-day">Day</label>
+          <input id="filter-day" type="date">
+        </div>
+        <div class="field">
+          <label for="filter-cafe">Cafe</label>
+          <select id="filter-cafe">
+            <option value="">All cafes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-type">Coffee type</label>
+          <select id="filter-type">
+            <option value="">All types</option>
+          </select>
+        </div>
+        <button class="btn" id="clear-filters" type="button">Clear filters</button>
+      </div>
+      <p class="empty" id="history-empty">No coffee logged yet. Add your first cup above.</p>
+      <ol class="history-list" id="history-list"></ol>
+    </section>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>
