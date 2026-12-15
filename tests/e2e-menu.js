@@ -45,14 +45,15 @@ function check(ok, msg) {
   check(await page.isVisible('#mine-empty') && (await page.getAttribute('#mine-empty a', 'href')) === ISSUE, 'My apps has a friendly empty state and New app link');
   check(await page.isVisible('#add-more') === false && await page.isVisible('#mine-edit') === false, 'empty My apps hides Add and Edit');
   check(!(await page.isVisible('#today')) && !(await page.isVisible('#continue-wrap')), 'no Today or Continue with no apps');
-  check((await page.locator('#mine-list a').count()) === 0 && Menu.GAMES.length === 1 && Menu.GAMES[0].id === 'focus-timer',
-    'My apps starts empty and Focus Timer is the one registered app');
+  check((await page.locator('#mine-list a').count()) === 0 && Menu.GAMES.length === 2 && Menu.GAMES[1].id === 'rewind-runner',
+    'My apps starts empty and both apps are registered');
 
   await page.click('#tab-cats');
   check(page.url().endsWith('#categories') && await page.isVisible('#view-cats') && !(await page.isVisible('#view-mine')), 'Categories opens at #categories');
   check(!(await page.isVisible('#cats-empty')), 'Categories hides the empty state once an app exists');
-  check((await page.locator('#groups .group').count()) === 1 && (await page.locator('#groups a[data-game="focus-timer"]').count()) === 1,
-    'Focus Timer appears in one category');
+  check((await page.locator('#groups .group').count()) === 2 && (await page.locator('#groups a[data-game="focus-timer"]').count()) === 1 &&
+    (await page.locator('#groups a[data-game="rewind-runner"]').count()) === 1,
+    'Focus Timer and Rewind Runner each appear in one category');
   await page.goBack();
   await page.waitForTimeout(150);
   check(await page.isVisible('#view-mine') && !page.url().includes('#categories'), 'Back returns to My apps');
@@ -64,12 +65,12 @@ function check(ok, msg) {
     return { scope: reg.scope, names, keys: (await cache.keys()).map((r) => r.url) };
   });
   check(swInfo.scope === BASE, 'service worker scope is the site root: ' + swInfo.scope);
-  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.3.1', 'one versioned cache: ' + swInfo.names.join(','));
+  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.4.0', 'one versioned cache: ' + swInfo.names.join(','));
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const precache = JSON.parse(swSrc.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
   const missing = precache.map((p) => new URL(p, BASE).href).filter((u) => !swInfo.keys.includes(u));
   check(missing.length === 0, `all ${precache.length} precache entries are cached` + (missing.length ? ': ' + missing : ''));
-  check(await page.textContent('#app-version') === 'Version v0.3.1', 'footer shows version 0.3.1');
+  check(await page.textContent('#app-version') === 'Version v0.4.0', 'footer shows version 0.4.0');
 
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => localStorage.setItem('ca.theme.v1', t), theme);
