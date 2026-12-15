@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.3.1';
+const CACHE_VERSION = 'v0.4.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 

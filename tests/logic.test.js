@@ -43,13 +43,25 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the Focus Timer release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.3.1');
+  assert.equal(CACHE_VERSION, 'v0.4.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.3.1');
-  assert.ok(Changelog.list[0].items.some((item) => /Ready to use offline/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.4.0');
+  assert.ok(Changelog.list[0].items.some((item) => /home-screen guide/.test(item)));
   assert.ok(Changelog.list.some((rel) => rel.items.some((item) => /Focus Timer/.test(item))));
   assert.ok(Changelog.cmp('v0.10.0', 'v0.9.0') > 0);
   assert.equal(Changelog.cmp('v0.1.0', 'v0.1.0'), 0);
+});
+
+test('footer links to the issues page and opens the home-screen guide', () => {
+  const html = read('index.html');
+  assert.match(html, /id="join-us" href="https:\/\/github\.com\/kirohero-community\/community-apps-my\/issues" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /id="install-help" aria-label="How to add this app to your home screen"/);
+  const app = read('js/app.js');
+  assert.match(app, /Add to Home Screen/);
+  assert.match(app, /Add to Home screen/);
+  assert.match(app, /beforeinstallprompt/);
+  assert.match(app, /aria-labelledby', 'help-title/);
+  assert.doesNotMatch(app, /connect-src/);
 });
 
 test('every precached file exists and the cache is versioned', () => {
