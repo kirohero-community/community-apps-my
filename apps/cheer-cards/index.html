@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cheer Cards</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Cheer Cards</h1>
+    <span></span>
+  </header>
+  <main class="cheer">
+    <p class="lede">Make a card here, then save it to share.</p>
+
+    <fieldset class="group">
+      <legend>Mood</legend>
+      <div class="row">
+        <button class="btn mood" type="button" data-mood="birthday" aria-pressed="true">Birthday</button>
+        <button class="btn mood" type="button" data-mood="remembrance" aria-pressed="false">Remembrance</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Picture</legend>
+      <div class="picture-grid" id="pictures" role="group" aria-label="Card picture"></div>
+    </fieldset>
+
+    <fieldset class="group" id="birthday-text">
+      <legend>Words</legend>
+      <label class="field" for="top">Top line
+        <input class="input" id="top" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <label class="field" for="bottom">Bottom line
+        <input class="input" id="bottom" type="text" maxlength="80" autocomplete="off">
+      </label>
+    </fieldset>
+
+    <fieldset class="group" id="remembrance-text" hidden>
+      <legend>Words</legend>
+      <label class="field" for="message">Short message
+        <textarea class="input" id="message" rows="3" maxlength="160"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Text style</legend>
+      <label class="field" for="size">Size
+        <select class="input" id="size">
+          <option value="small">Small</option>
+          <option value="medium" selected>Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+      <span class="label" id="colour-label">Colour</span>
+      <div class="colour-grid" id="colours" role="group" aria-labelledby="colour-label"></div>
+    </fieldset>
+
+    <canvas id="card" width="1080" height="1080" role="img" aria-label="Live preview of your card">Your card preview.</canvas>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="row actions">
+      <button class="btn primary" id="save" type="button">Save image</button>
+      <button class="btn" id="share" type="button" hidden>Share image</button>
+    </div>
+    <p class="note">Nothing is sent anywhere. Your card stays on this phone, and you choose who to share it with.</p>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="pictures.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>

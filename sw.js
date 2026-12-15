@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.17.0';
+const CACHE_VERSION = 'v0.18.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -66,6 +66,12 @@ const PRECACHE = [
   './apps/spend-tracker/template.css',
   './apps/spend-tracker/logic.js',
   './apps/spend-tracker/app.js',
+  './apps/cheer-cards/',
+  './apps/cheer-cards/index.html',
+  './apps/cheer-cards/template.css',
+  './apps/cheer-cards/logic.js',
+  './apps/cheer-cards/pictures.js',
+  './apps/cheer-cards/app.js',
   './apps/bill-split/',
   './apps/bill-split/index.html',
   './apps/bill-split/template.css',

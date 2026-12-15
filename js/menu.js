@@ -64,6 +64,7 @@
 'brick-ideas': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M14 38h20v12H14zM34 24h16v14H34zM18 24h12v10H18z" fill="none" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M18 38v-4M26 38v-4M38 24v-4M46 24v-4" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'caffeinated-kiro': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M18 25h26v12c0 8-6 14-13 14s-13-6-13-14V25Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M44 29h4a7 7 0 0 1 0 14h-5M24 19c-3-4 3-5 0-9M36 19c-3-4 3-5 0-9" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'spend-tracker': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="6" y="13" width="52" height="40" rx="7" stroke-width="3"/><path class="icon-ink" d="M9 23h46M40 30h12v12H40a6 6 0 0 1 0-12Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="36" r="2" fill="var(--pencil)"/><path class="icon-ink" d="M15 8h27" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
+'cheer-cards': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="10" y="5" width="44" height="54" rx="6" stroke-width="3"/><path class="icon-ink" d="M32 45S18 36 18 26c0-8 10-11 14-4 4-7 14-4 14 4 0 10-14 19-14 19Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M18 14h28" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'bill-split': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4V6Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M22 20h20M22 30h20M32 36v12M26 40h12" fill="none" stroke-width="3" stroke-linecap="round"/></svg>'
 };
   var DEFAULT_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V22h24v20M20 30h24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="4" style="fill: var(--pencil)"/></svg>';
@@ -78,6 +79,7 @@
   { id: 'brick-ideas', group: 'fun', name: 'Brick Ideas', sub: 'Tap in your bricks and find something to build.' },
   { id: 'caffeinated-kiro', group: 'health', name: 'Caffeinated Kiro', sub: 'Log each cup, cafe and two star scores. Photos stay on your phone.' },
   { id: 'spend-tracker', group: 'money', name: 'Spend Tracker', sub: 'Daily spends, monthly budgets and savings goals. All on your phone.' },
+  { id: 'cheer-cards', group: 'fun', name: 'Cheer Cards', sub: 'Make a birthday or remembrance card to save and share.' },
   { id: 'bill-split', group: 'money', name: 'Bill Split', sub: 'Split a makan bill by total or by item, with service charge and SST.' }
 ];
   GAMES.forEach(function (g) {
