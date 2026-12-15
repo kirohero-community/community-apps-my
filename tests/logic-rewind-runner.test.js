@@ -210,3 +210,97 @@ test('elapsed ticks and displayed times use the fixed step', () => {
   assert.equal(L.formatTime(61500), '1:01.5');
   assert.equal(L.formatTime('bad'), '0:00.0');
 });
+
+test('moving platforms travel their set paths and turn at the ends', () => {
+  const s = L.create();
+  const def = L.LEVEL.platforms[0];
+  const startX = s.platforms[0].x;
+  assert.equal(startX, def.points[0].x);
+  let maxX = startX;
+  let turned = false;
+  let previous = startX;
+  let direction = 1;
+  for (let i = 0; i < 420; i++) {
+    L.step(s, {}, false);
+    const x = s.platforms[0].x;
+    if (x > maxX) maxX = x;
+    if (direction === 1 && x < previous) { direction = -1; turned = true; }
+    previous = x;
+  }
+  assert.ok(maxX >= def.points[1].x - 0.01, 'reached the far point');
+  assert.equal(turned, true, 'turned back');
+  assert.ok(s.platforms[0].x < maxX, 'came back from the far point');
+});
+
+test('loop platforms return to their first point after one circuit', () => {
+  const s = L.create();
+  const def = L.LEVEL.platforms[1];
+  const start = { x: s.platforms[1].x, y: s.platforms[1].y };
+  const steps = Math.round((def.total / def.speed) * 60);
+  run(s, {}, false, steps);
+  assert.ok(Math.abs(s.platforms[1].x - start.x) < 0.01, 'x is ' + s.platforms[1].x);
+  assert.ok(Math.abs(s.platforms[1].y - start.y) < 0.01, 'y is ' + s.platforms[1].y);
+});
+
+test('a runner standing on a platform rides it', () => {
+  const s = L.create();
+  const def = L.LEVEL.platforms[0];
+  s.x = def.points[0].x + 8;
+  s.y = def.points[0].y - L.RUNNER_H;
+  s.onGround = true;
+  const px = s.platforms[0].x;
+  L.step(s, {}, false);
+  assert.ok(s.platforms[0].x > px, 'the platform moved');
+  assert.equal(s.x, def.points[0].x + 8 + (s.platforms[0].x - px));
+  assert.equal(s.y, s.platforms[0].y - L.RUNNER_H);
+  assert.equal(s.onGround, true);
+});
+
+test('a rider follows a platform down a vertical leg', () => {
+  const s = L.create();
+  const def = L.LEVEL.platforms[1];
+  s.platforms[1].d = def.lengths[0];
+  s.platforms[1].x = def.points[1].x;
+  s.platforms[1].y = def.points[1].y;
+  s.x = def.points[1].x + 8;
+  s.y = def.points[1].y - L.RUNNER_H;
+  s.onGround = true;
+  const py = s.platforms[1].y;
+  L.step(s, {}, false);
+  assert.ok(s.platforms[1].y > py, 'the platform moved down');
+  assert.equal(s.y, s.platforms[1].y - L.RUNNER_H);
+});
+
+test('rewind restores platform positions exactly, including a ridden platform', () => {
+  const h = L.createHistory(120);
+  const s = L.create();
+  const def = L.LEVEL.platforms[0];
+  s.x = def.points[0].x + 8;
+  s.y = def.points[0].y - L.RUNNER_H;
+  s.onGround = true;
+  L.record(h, s);
+  run(s, {}, false, 40);
+  L.record(h, s);
+  const expected = L.cloneState(s);
+  const expectedPlatform = { x: s.platforms[0].x, y: s.platforms[0].y };
+  run(s, {}, false, 30);
+  L.record(h, s);
+  assert.notDeepEqual(s.platforms[0], expectedPlatform);
+  const back = L.rewind(h);
+  assert.deepEqual(back.platforms, expected.platforms);
+  assert.deepEqual(back, expected);
+  assert.equal(back.platforms[0].x, expectedPlatform.x);
+});
+
+test('the final gap is too wide to jump and a loop platform crosses it', () => {
+  const grounds = L.LEVEL.grounds;
+  const last = grounds[grounds.length - 1];
+  const before = grounds[grounds.length - 2];
+  const gap = last.x - (before.x + before.w);
+  assert.ok(gap > 150, 'final gap is ' + gap);
+  const puzzle = L.LEVEL.platforms[L.LEVEL.platforms.length - 1];
+  assert.equal(puzzle.loop, true);
+  assert.ok(puzzle.points[0].x >= before.x + before.w);
+  assert.ok(puzzle.points[1].x + puzzle.w <= last.x + 10);
+  assert.ok(L.LEVEL.goal.x > last.x);
+});

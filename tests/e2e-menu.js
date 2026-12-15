@@ -66,12 +66,12 @@ function check(ok, msg) {
     return { scope: reg.scope, names, keys: (await cache.keys()).map((r) => r.url) };
   });
   check(swInfo.scope === BASE, 'service worker scope is the site root: ' + swInfo.scope);
-  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.6.0', 'one versioned cache: ' + swInfo.names.join(','));
+  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.7.0', 'one versioned cache: ' + swInfo.names.join(','));
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const precache = JSON.parse(swSrc.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
   const missing = precache.map((p) => new URL(p, BASE).href).filter((u) => !swInfo.keys.includes(u));
   check(missing.length === 0, `all ${precache.length} precache entries are cached` + (missing.length ? ': ' + missing : ''));
-  check(await page.textContent('#app-version') === 'Version v0.6.0', 'footer shows version 0.6.0');
+  check(await page.textContent('#app-version') === 'Version v0.7.0', 'footer shows version 0.7.0');
 
   const JOIN = 'https://github.com/kirohero-community/community-apps-my/issues';
   const join = await page.$eval('#join-us', (a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') }));

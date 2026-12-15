@@ -132,6 +132,23 @@ function check(ok, msg) {
   check(touchAfter < touchBefore - 5, `holding Rewind restores earlier motion (${touchBefore.toFixed(1)} -> ${touchAfter.toFixed(1)})`);
   await page.locator('#game').focus();
 
+  const platformStart = await page.evaluate(() => window.RewindRunner.getPlatforms());
+  check(platformStart.length > 0 && platformStart.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y)),
+    `moving platforms are exposed (${platformStart.length})`);
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('ArrowRight');
+  const platformMoved = await page.evaluate(() => window.RewindRunner.getPlatforms());
+  check(platformMoved.some((p, i) => Math.abs(p.x - platformStart[i].x) > 0.1 || Math.abs(p.y - platformStart[i].y) > 0.1),
+    'moving platforms travel while the run is going');
+  await page.keyboard.down('KeyR');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('KeyR');
+  const platformRewound = await page.evaluate(() => window.RewindRunner.getPlatforms());
+  check(platformRewound.some((p, i) => Math.abs(p.x - platformMoved[i].x) > 0.1 || Math.abs(p.y - platformMoved[i].y) > 0.1),
+    'rewind moves platforms back too');
+  await page.locator('#game').focus();
+
   await page.evaluate(() => window.__setHidden(true));
   check(await page.evaluate(() => window.RewindRunner.isPaused()), 'hidden tab pauses the run');
   const pausedAt = await page.evaluate(() => window.RewindRunner.getRunMs());
