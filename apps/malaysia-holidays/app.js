@@ -236,8 +236,8 @@
       button.setAttribute('aria-pressed', button.getAttribute('data-group') === group ? 'true' : 'false');
     });
     groupNote.textContent = group === 'A'
-      ? 'Group A: Johor, Kedah, Kelantan, Terengganu.'
-      : 'Group B: all other states and federal territories.';
+      ? 'Group A: Kedah, Kelantan, Terengganu.'
+      : 'Group B: Johor and all other states and federal territories.';
     var schoolInfo = L.schoolHolidays(group, year);
     schoolNote.textContent = schoolInfo.announced
       ? 'School holidays: Group ' + group + ' dates from the official calendar.'

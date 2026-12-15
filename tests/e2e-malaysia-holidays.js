@@ -60,13 +60,19 @@ function check(ok, msg) {
   await page.reload();
   await page.waitForSelector('#state');
   check(await page.inputValue('#state') === 'jhr', 'saved state survives a reload');
-  check(await page.getAttribute('.mh-group-btn[data-group="A"]', 'aria-pressed') === 'true', 'Johor defaults to school group A');
+  check(await page.getAttribute('.mh-group-btn[data-group="B"]', 'aria-pressed') === 'true', 'Johor defaults to school group B');
   await page.click('.mh-group-btn[data-group="B"]');
   check(await page.getAttribute('.mh-group-btn[data-group="B"]', 'aria-pressed') === 'true', 'group switch selects B');
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('ca.malaysia-holidays.v1')).group) === 'B', 'choosing a group saves it');
   await page.reload();
   await page.waitForSelector('#state');
   check(await page.getAttribute('.mh-group-btn[data-group="B"]', 'aria-pressed') === 'true', 'saved group survives a reload');
+  await page.click('.mh-group-btn[data-group="A"]');
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem('ca.malaysia-holidays.v1')).group) === 'A', 'choosing Group A saves it');
+  await page.reload();
+  await page.waitForSelector('#state');
+  check(await page.getAttribute('.mh-group-btn[data-group="A"]', 'aria-pressed') === 'true', 'a saved Group A choice stays for Johor');
+  check(await page.textContent('#group-note') === 'Group A: Kedah, Kelantan, Terengganu.', 'Group A lists the official KPM states');
   check((await page.textContent('#calendar')).includes("Sultan of Johor's Birthday"), 'Johor sees its own holiday');
   check(!(await page.textContent('#calendar')).includes('Federal Territory Day'), 'Johor does not see Federal Territory Day');
   check(await page.locator('.mh-day.mh-school').count() > 0, 'school holidays show on the calendar');
@@ -89,7 +95,7 @@ function check(ok, msg) {
 
   await page.evaluate(() => localStorage.setItem('ca.malaysia-holidays.v1', JSON.stringify({ state: 'jhr' })));
   await page.reload();
-  const expected = L.upcomingWithSchool('jhr', 'A', new Date(), 6)[0];
+  const expected = L.upcomingWithSchool('jhr', 'B', new Date(), 6)[0];
   const upcomingText = await page.textContent('#upcoming-list');
   check(expected && upcomingText.includes(expected.name), 'Upcoming starts with the next holiday from today');
   check((await page.textContent('#calendar')).includes('Long'), 'calendar marks long breaks');
