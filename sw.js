@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.18.0';
+const CACHE_VERSION = 'v0.19.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -76,7 +76,12 @@ const PRECACHE = [
   './apps/bill-split/index.html',
   './apps/bill-split/template.css',
   './apps/bill-split/logic.js',
-  './apps/bill-split/app.js'
+  './apps/bill-split/app.js',
+  './apps/event-contacts/',
+  './apps/event-contacts/index.html',
+  './apps/event-contacts/template.css',
+  './apps/event-contacts/logic.js',
+  './apps/event-contacts/app.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -13,7 +13,7 @@ const SW = read('sw.js');
 const CACHE_VERSION = SW.match(/CACHE_VERSION = '([^']+)'/)[1];
 
 test('all apps are registered and My apps starts empty', () => {
-  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro', 'spend-tracker', 'cheer-cards', 'bill-split']);
+  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro', 'spend-tracker', 'cheer-cards', 'bill-split', 'event-contacts']);
   assert.equal(Menu.GAMES[0].group, 'tools');
   assert.equal(Menu.GAMES[0].name, 'Focus Timer');
   assert.equal(Menu.GAMES[1].group, 'fun');
@@ -32,6 +32,8 @@ test('all apps are registered and My apps starts empty', () => {
   assert.equal(Menu.GAMES[7].name, 'Cheer Cards');
   assert.equal(Menu.GAMES[8].group, 'money');
   assert.equal(Menu.GAMES[8].name, 'Bill Split');
+  assert.equal(Menu.GAMES[9].group, 'tools');
+  assert.equal(Menu.GAMES[9].name, 'Event Contacts');
   assert.deepEqual(Menu.DEFAULT_MINE, []);
   assert.deepEqual(Menu.mine(), []);
   assert.deepEqual(Menu.addGame('not-an-app'), []);
@@ -59,10 +61,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.18.0');
+  assert.equal(CACHE_VERSION, 'v0.19.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.18.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Bill Split/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.19.0');
+  assert.ok(Changelog.list[0].items.some((item) => /Event Contacts/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.18.0' && rel.items.some((item) => /Bill Split/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.17.0' && rel.items.some((item) => /Cheer Cards/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.13.0' && rel.items.some((item) => /Brick Ideas/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.12.0' && rel.items.some((item) => /low-poly/.test(item))));

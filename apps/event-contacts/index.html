@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Event Contacts</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Event Contacts</h1>
+    <span></span>
+  </header>
+  <main class="app-shell">
+    <p class="lede">Remember the people you meet, and when to say hello again.</p>
+    <p class="status" id="app-status" role="status" aria-live="polite">Loading your events…</p>
+
+    <nav class="tabs" aria-label="Event Contacts sections">
+      <button class="tab" id="tab-followups" type="button" aria-controls="view-followups" aria-selected="true" data-view="followups">Follow-ups</button>
+      <button class="tab" id="tab-people" type="button" aria-controls="view-people" aria-selected="false" data-view="people">People</button>
+      <button class="tab" id="tab-events" type="button" aria-controls="view-events" aria-selected="false" data-view="events">Events</button>
+      <button class="tab" id="tab-data" type="button" aria-controls="view-data" aria-selected="false" data-view="data">Your data</button>
+    </nav>
+
+    <section id="view-followups" aria-labelledby="followups-heading">
+      <div class="section-head">
+        <h2 id="followups-heading">Follow-ups</h2>
+        <button class="btn primary" id="add-person-followups" type="button">Add person</button>
+      </div>
+      <ul class="counts" aria-label="Follow-up counts">
+        <li><strong id="pending-count">0</strong><span>Pending</span></li>
+        <li><strong id="overdue-count">0</strong><span>Overdue</span></li>
+        <li><strong id="done-count">0</strong><span>Done</span></li>
+      </ul>
+      <div class="filters">
+        <label for="followup-filter">Show</label>
+        <select id="followup-filter">
+          <option value="open">Pending and overdue</option>
+          <option value="pending">Pending</option>
+          <option value="overdue">Overdue</option>
+          <option value="done">Done</option>
+          <option value="all">All people</option>
+        </select>
+      </div>
+      <p class="empty" id="followups-empty">No follow-ups here. Add a person and choose a date.</p>
+      <ul class="item-list" id="followup-list"></ul>
+    </section>
+
+    <section id="view-people" aria-labelledby="people-heading" hidden>
+      <div class="section-head">
+        <h2 id="people-heading">People</h2>
+        <button class="btn primary" id="add-person" type="button">Add person</button>
+      </div>
+      <div class="filters search-filters">
+        <div class="wide">
+          <label for="people-search">Search all events</label>
+          <input id="people-search" type="search" placeholder="Name, company, notes or tag" autocomplete="off">
+        </div>
+        <div>
+          <label for="event-filter">Event</label>
+          <select id="event-filter"><option value="">All events</option></select>
+        </div>
+        <div>
+          <label for="tag-filter">Tag</label>
+          <select id="tag-filter"><option value="">All tags</option></select>
+        </div>
+        <div>
+          <label for="people-state-filter">Follow-up</label>
+          <select id="people-state-filter">
+            <option value="">Any state</option>
+            <option value="pending">Pending</option>
+            <option value="overdue">Overdue</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="people-count" role="status" aria-live="polite">0 people</p>
+      <p class="empty" id="people-empty">No people match. Add someone you met.</p>
+      <ul class="item-list" id="people-list"></ul>
+    </section>
+
+    <section id="view-events" aria-labelledby="events-heading" hidden>
+      <div class="section-head">
+        <h2 id="events-heading">Events</h2>
+        <button class="btn primary" id="add-event" type="button">Add event</button>
+      </div>
+      <p class="empty" id="events-empty">No events yet. Add the first event you went to.</p>
+      <div id="events-list"></div>
+    </section>
+
+    <section id="view-data" aria-labelledby="data-heading" hidden>
+      <h2 id="data-heading">Your data</h2>
+      <p class="lede">Everything is saved in this browser. Nothing is sent anywhere.</p>
+      <div class="data-actions">
+        <button class="btn" id="export-json" type="button">Export all data to JSON</button>
+        <label class="btn file-btn" for="import-json">Import a JSON backup</label>
+        <input class="vh" id="import-json" type="file" accept=".json,application/json" aria-label="Import a JSON backup">
+        <button class="btn danger" id="delete-all" type="button">Delete all data</button>
+      </div>
+      <p class="note">Export before deleting. An import replaces the events and people on this device.</p>
+    </section>
+  </main>
+
+  <dialog id="event-dialog" aria-labelledby="event-dialog-title">
+    <form id="event-form">
+      <h2 id="event-dialog-title">Add event</h2>
+      <label for="event-name">Event name</label>
+      <input id="event-name" name="name" required maxlength="80" autocomplete="off">
+      <label for="event-organizer">Organizer</label>
+      <input id="event-organizer" name="organizer" maxlength="80" autocomplete="off">
+      <label for="event-venue">Venue</label>
+      <input id="event-venue" name="venue" maxlength="120" autocomplete="off">
+      <label for="event-date">Date</label>
+      <input id="event-date" name="date" type="date" required>
+      <div class="dialog-actions">
+        <button class="btn primary" id="save-event" type="submit">Save event</button>
+        <button class="btn" id="cancel-event" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="person-dialog" aria-labelledby="person-dialog-title">
+    <form id="person-form">
+      <h2 id="person-dialog-title">Add person</h2>
+      <label for="person-event">Event</label>
+      <select id="person-event" name="eventId" required></select>
+      <div class="two-col">
+        <div>
+          <label for="person-name">Name</label>
+          <input id="person-name" name="name" required maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label for="person-role">Role</label>
+          <input id="person-role" name="role" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label for="person-company">Company</label>
+          <input id="person-company" name="company" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label for="person-email">Email</label>
+          <input id="person-email" name="email" type="email" maxlength="160" autocomplete="off">
+        </div>
+        <div>
+          <label for="person-phone">Phone</label>
+          <input id="person-phone" name="phone" type="tel" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label for="person-linkedin">LinkedIn</label>
+          <input id="person-linkedin" name="linkedin" type="text" maxlength="240" autocomplete="off">
+        </div>
+      </div>
+      <label for="person-website">Website</label>
+      <input id="person-website" name="website" type="text" maxlength="240" autocomplete="off">
+      <label for="person-notes">What you talked about</label>
+      <textarea id="person-notes" name="notes" rows="3" maxlength="1200"></textarea>
+      <label for="person-tags">Tags</label>
+      <input id="person-tags" name="tags" type="text" maxlength="400" placeholder="Design, hiring, follow up" autocomplete="off">
+      <p class="field-hint">Separate tags with commas.</p>
+      <label for="person-followup-date">Follow-up date</label>
+      <input id="person-followup-date" name="followUpDate" type="date">
+      <label class="check"><input id="person-follow-up-done" name="followUpDone" type="checkbox"> Mark follow-up done</label>
+      <div class="dialog-actions">
+        <button class="btn primary" id="save-person" type="submit">Save person</button>
+        <button class="btn" id="cancel-person" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>
