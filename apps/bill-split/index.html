@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bill Split</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Offline only: the policy blocks every network request. Rates are saved on this device. -->
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Bill Split</h1>
+    <span></span>
+  </header>
+  <main class="bill-app">
+    <p class="lede">dahbelum — split a makan bill with service charge and SST.</p>
+
+    <section class="panel" aria-labelledby="bill-h">
+      <h2 id="bill-h">1. The bill</h2>
+      <div class="mode-row" role="group" aria-label="Bill entry mode">
+        <button class="btn" id="mode-total" type="button" aria-pressed="true">One total</button>
+        <button class="btn" id="mode-items" type="button" aria-pressed="false">By item</button>
+      </div>
+      <div id="total-wrap">
+        <label for="total">Bill total (RM)</label>
+        <input class="field" id="total" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+      </div>
+      <div id="items-wrap" hidden>
+        <form id="item-form">
+          <div class="form-grid">
+            <div class="field-wrap wide">
+              <label for="item-name">Item</label>
+              <input class="field" id="item-name" type="text" maxlength="40" autocomplete="off" placeholder="Nasi lemak" required>
+            </div>
+            <div class="field-wrap">
+              <label for="item-price">Price (RM)</label>
+              <input class="field" id="item-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="btn primary" id="add-item" type="submit">Add item</button>
+          </div>
+        </form>
+        <ul class="item-list" id="item-list"></ul>
+        <p class="empty" id="items-empty">No items yet.</p>
+        <p class="note">Tick the people who share each item. A shared item is split evenly between them.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="people-h">
+      <h2 id="people-h">2. People</h2>
+      <label for="people-count">Number of people</label>
+      <input class="field count-field" id="people-count" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="2">
+      <p class="note">Names are optional. They make the shares easier to read.</p>
+      <div class="people-names" id="people-names"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="rates-h">
+      <h2 id="rates-h">3. Rates</h2>
+      <div class="rate-row">
+        <label class="check-label" for="service-on">
+          <input id="service-on" type="checkbox" checked>
+          <span>Service charge</span>
+        </label>
+        <label class="sr-only" for="service-rate">Service charge percent</label>
+        <input class="field rate-field" id="service-rate" type="text" inputmode="decimal" autocomplete="off" value="10">
+        <span aria-hidden="true">%</span>
+      </div>
+      <div class="rate-row">
+        <label class="check-label" for="sst-on">
+          <input id="sst-on" type="checkbox" checked>
+          <span>SST</span>
+        </label>
+        <label class="sr-only" for="sst-rate">SST percent</label>
+        <input class="field rate-field" id="sst-rate" type="text" inputmode="decimal" autocomplete="off" value="6">
+        <span aria-hidden="true">%</span>
+      </div>
+      <ol class="tax-order">
+        <li>Food and drink subtotal</li>
+        <li>Service charge on the subtotal</li>
+        <li>SST on the subtotal only</li>
+        <li>Total</li>
+      </ol>
+      <p class="note" id="tax-note">SST is not charged on the service charge. Source: Royal Malaysian Customs, Panduan Makanan &amp; Minuman V7, 19 April 2024, MySST Food and Beverages guide.</p>
+    </section>
+
+    <div class="button-row split-row">
+      <button class="btn primary" id="split-button" type="button">Split the bill</button>
+    </div>
+    <p class="error" id="split-error" role="alert" hidden></p>
+
+    <section class="panel" id="results" aria-labelledby="shares-h" hidden>
+      <h2 id="shares-h">4. Shares</h2>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">RM 0.00</dd></div>
+        <div><dt id="service-label">Service charge</dt><dd id="service-total">RM 0.00</dd></div>
+        <div><dt id="sst-label">SST</dt><dd id="sst-total">RM 0.00</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="grand-total">RM 0.00</dd></div>
+      </dl>
+      <ul class="shares" id="shares-list"></ul>
+      <p class="rounding" id="rounding-note">Rounded shares total <span id="rounded-total">RM 0.00</span>.</p>
+      <p class="leftover" id="leftover">No rounding leftover.</p>
+      <p class="status" id="split-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="privacy">Private by design: no account, no analytics and no network calls. Your last rates stay on this device.</p>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>

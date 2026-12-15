@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.18.0', date: '2026-12-15', items: ['New: Bill Split. Split a makan bill by total or by item, with service charge, SST and 5 sen rounding. Your last rates stay on this device.'] },
   { version: 'v0.17.0', date: '2026-12-15', items: ['New: Cheer Cards. Make a birthday card or a calm remembrance card with our own pictures, then save it to your phone to share. Everything stays on this device.'] },
   { version: 'v0.16.0', date: '2026-12-15', items: ['New: Spend Tracker. Add spends by hand or quick paste, keep receipt photos, set monthly budgets and savings goals, and export your data. Everything stays on this device.'] },
   { version: 'v0.15.0', date: '2026-12-15', items: ['Malaysia Holidays: the current year now opens at this month with a This month mark. Other years still start at January, and reduced motion jumps straight there.'] },
@@ -29,7 +30,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.17.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.18.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);
