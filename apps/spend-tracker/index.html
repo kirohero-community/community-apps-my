@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spend Tracker</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Spend Tracker</h1>
+    <span></span>
+  </header>
+  <main class="spend-app">
+    <p class="lede">Money notes that stay on this device.</p>
+    <div class="currency-row">
+      <label for="currency">Currency</label>
+      <select class="btn" id="currency" aria-describedby="currency-note"></select>
+    </div>
+    <p class="note" id="currency-note">One currency for the whole app. Amounts are not converted.</p>
+    <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
+
+    <section class="panel" aria-labelledby="day-h">
+      <div class="section-head">
+        <h2 id="day-h">Daily total</h2>
+        <output class="total" id="daily-total" aria-live="polite">MYR 0.00</output>
+      </div>
+      <div class="date-row">
+        <label for="view-date">Day</label>
+        <input class="field" id="view-date" type="date" required>
+        <button class="btn" id="today-button" type="button">Today</button>
+      </div>
+      <ul class="entry-list" id="spend-list"></ul>
+      <p class="empty" id="day-empty">No spends for this day.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-h">
+      <h2 id="form-h">Add a spend</h2>
+      <form id="spend-form">
+        <div class="form-grid">
+          <div class="field-wrap">
+            <label for="amount">Amount</label>
+            <input class="field" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+          </div>
+          <div class="field-wrap">
+            <label for="category">Category</label>
+            <select class="field" id="category" name="category" required></select>
+          </div>
+          <div class="field-wrap wide">
+            <label for="note">Note</label>
+            <input class="field" id="note" name="note" type="text" maxlength="200" autocomplete="off" placeholder="What was it for?">
+          </div>
+          <div class="field-wrap">
+            <label for="spend-date">Date</label>
+            <input class="field" id="spend-date" name="date" type="date" required>
+          </div>
+          <div class="field-wrap">
+            <label for="receipt">Receipt photo (optional)</label>
+            <input class="field file-field" id="receipt" name="receipt" type="file" accept="image/*" aria-describedby="photo-help">
+          </div>
+        </div>
+        <p class="note" id="photo-help">Kept as a record only. Photos shrink to 1000 px JPEG before saving.</p>
+        <div id="photo-preview-wrap" hidden>
+          <img id="photo-preview" alt="Receipt preview">
+          <button class="btn danger-button" id="remove-photo" type="button">Remove photo</button>
+        </div>
+        <div class="button-row">
+          <button class="btn primary" id="save-spend" type="submit">Add spend</button>
+          <button class="btn" id="cancel-edit" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <details class="panel">
+      <summary>Quick paste</summary>
+      <div class="details-body">
+        <label for="paste-input">One spend per line</label>
+        <textarea class="field" id="paste-input" rows="5" placeholder="lunch 12.50&#10;12.50 grab"></textarea>
+        <p class="note">Use a note and an amount, in either order. Check the preview before saving.</p>
+        <div class="button-row">
+          <button class="btn" id="preview-paste" type="button">Preview lines</button>
+          <button class="btn primary" id="save-paste" type="button" disabled>Save pasted spends</button>
+        </div>
+        <div id="paste-preview" aria-live="polite"></div>
+      </div>
+    </details>
+
+    <section class="panel" aria-labelledby="month-h">
+      <div class="section-head">
+        <h2 id="month-h">Monthly report</h2>
+        <output class="total" id="month-total" aria-live="polite">MYR 0.00</output>
+      </div>
+      <label for="report-month">Month</label>
+      <input class="field month-field" id="report-month" type="month" required>
+      <p id="month-compare" class="compare"></p>
+      <h3>Categories</h3>
+      <ul class="category-list" id="monthly-categories"></ul>
+      <p class="empty" id="month-empty">No spends in this month.</p>
+      <h3>Overall budget</h3>
+      <p id="overall-budget-status" class="budget-status" aria-live="polite">No overall budget set.</p>
+      <progress id="overall-budget-progress" max="100" value="0" aria-label="Overall monthly budget used" hidden></progress>
+      <details class="nested">
+        <summary>Edit budgets</summary>
+        <div class="details-body">
+          <form id="budget-form">
+            <label for="overall-budget">Overall monthly budget</label>
+            <input class="field" id="overall-budget" type="text" inputmode="decimal" autocomplete="off" placeholder="No budget">
+            <h3>Category budgets</h3>
+            <div id="category-budgets" class="budget-editor"></div>
+            <button class="btn primary" type="submit">Save budgets</button>
+          </form>
+        </div>
+      </details>
+    </section>
+
+    <details class="panel">
+      <summary>Savings goals</summary>
+      <div class="details-body">
+        <form id="goal-form">
+          <div class="form-grid">
+            <div class="field-wrap wide">
+              <label for="goal-name">Goal name</label>
+              <input class="field" id="goal-name" type="text" maxlength="60" autocomplete="off" placeholder="New phone" required>
+            </div>
+            <div class="field-wrap">
+              <label for="goal-target">Target</label>
+              <input class="field" id="goal-target" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+            </div>
+            <div class="field-wrap">
+              <label for="goal-saved">Saved so far</label>
+              <input class="field" id="goal-saved" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="btn primary" id="save-goal" type="submit">Add goal</button>
+            <button class="btn" id="cancel-goal-edit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <ul class="goal-list" id="goal-list"></ul>
+        <p class="empty" id="goal-empty">No savings goals yet.</p>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>Your categories</summary>
+      <div class="details-body">
+        <form id="category-form" class="inline-form">
+          <label class="sr-only" for="new-category">New category name</label>
+          <input class="field" id="new-category" type="text" maxlength="30" autocomplete="off" placeholder="New category" required>
+          <button class="btn" type="submit">Add category</button>
+        </form>
+        <ul class="tag-list" id="custom-categories"></ul>
+        <p class="empty" id="category-empty">Ready categories stay here. Add your own above.</p>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>Your data</summary>
+      <div class="details-body">
+        <p class="note">Nothing is sent anywhere. Export a backup before clearing this device.</p>
+        <div class="button-row data-buttons">
+          <button class="btn" id="export-json" type="button">Export JSON</button>
+          <button class="btn" id="export-csv" type="button">Export spends CSV</button>
+          <label for="import-json">Import JSON</label>
+          <input class="field file-field" id="import-json" type="file" accept="application/json,.json">
+        </div>
+        <button class="btn danger-button" id="delete-all" type="button">Delete all data</button>
+      </div>
+    </details>
+    <p class="privacy">Private by design: no account, no analytics and no network calls.</p>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>

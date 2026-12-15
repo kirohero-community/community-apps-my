@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.15.0';
+const CACHE_VERSION = 'v0.16.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -60,7 +60,12 @@ const PRECACHE = [
   './apps/caffeinated-kiro/index.html',
   './apps/caffeinated-kiro/template.css',
   './apps/caffeinated-kiro/logic.js',
-  './apps/caffeinated-kiro/app.js'
+  './apps/caffeinated-kiro/app.js',
+  './apps/spend-tracker/',
+  './apps/spend-tracker/index.html',
+  './apps/spend-tracker/template.css',
+  './apps/spend-tracker/logic.js',
+  './apps/spend-tracker/app.js'
 ];
 
 self.addEventListener('install', (event) => {
