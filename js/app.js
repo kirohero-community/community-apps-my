@@ -16,6 +16,94 @@
 
   // An app page: note when it was last open, so the menu's Continue picks the latest game.
   var gameId = (/\/apps\/([^/]+)\/(?:index\.html)?$/.exec(location.pathname) || [])[1];
+
+  // Footer help: Join us link + circled ? opening the Add-to-Home-Screen guide.
+  // Home has the markup in index.html; app pages get it here in the shared chrome.
+  var ISSUES_URL = 'https://github.com/kirohero-community/community-apps-my/issues';
+  var deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    var b = document.getElementById('install-now');
+    if (b) b.hidden = false;
+  });
+
+  function setupGuide(btn) {
+    var dialog = document.getElementById('install-guide');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'install-guide';
+      dialog.className = 'help-dialog';
+      dialog.setAttribute('aria-labelledby', 'help-title');
+      dialog.innerHTML =
+        '<div class="help-panel">' +
+        '<h2 id="help-title">Add this app to your home screen</h2>' +
+        '<button type="button" class="help-x" data-close aria-label="Close guide">\u00d7</button>' +
+        '<h3>iPhone or iPad (Safari)</h3>' +
+        '<ol><li>Tap Share.</li><li>Tap \u201cAdd to Home Screen\u201d, then Add.</li></ol>' +
+        '<h3>Android (Chrome)</h3>' +
+        '<ol><li>Tap the menu (three dots).</li><li>Tap \u201cAdd to Home screen\u201d or \u201cInstall app\u201d, then Install.</li></ol>' +
+        '<p>After that it opens like an app and works offline.</p>' +
+        '<button type="button" class="btn primary" id="install-now" hidden>Install app</button>' +
+        '<div class="help-actions"><button type="button" class="btn" data-close>Close</button></div>' +
+        '</div>';
+      document.body.appendChild(dialog);
+    }
+    var installBtn = dialog.querySelector('#install-now');
+    if (deferredInstall && installBtn) installBtn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      var x = dialog.querySelector('.help-x');
+      if (x) x.focus();
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', function () {
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      });
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target !== dialog) return;
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    });
+    dialog.addEventListener('close', function () { btn.focus(); });
+    if (installBtn) installBtn.addEventListener('click', function () {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () {
+        deferredInstall = null;
+        installBtn.hidden = true;
+      }, function () { installBtn.hidden = true; });
+    });
+  }
+
+  function setupFooterHelp() {
+    var footer = document.querySelector('footer');
+    if (!footer) {
+      if (!gameId) return; // home and app pages have footers; nothing elsewhere
+      footer = document.createElement('footer');
+      footer.className = 'app-foot';
+      var main = document.querySelector('main');
+      if (main && main.parentNode) main.parentNode.insertBefore(footer, main.nextSibling);
+      else document.body.appendChild(footer);
+    }
+    var row = footer.querySelector('[data-footer-help]');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'f-help';
+      row.setAttribute('data-footer-help', '');
+      row.innerHTML =
+        '<p class="f-join">Have an idea? <a class="f-join-link" id="join-us" href="' + ISSUES_URL + '" target="_blank" rel="noopener noreferrer">Join us</a> and ask for an app.</p>' +
+        '<button type="button" class="help-btn" id="install-help" aria-label="How to add this app to your home screen" aria-haspopup="dialog" aria-controls="install-guide">?</button>';
+      footer.appendChild(row);
+    }
+    setupGuide(row.querySelector('#install-help'));
+  }
+
+  setupFooterHelp();
+
   function markRecent() {
     try {
       var r = JSON.parse(localStorage.getItem('ca.recent.v1')) || {};

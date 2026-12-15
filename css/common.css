@@ -139,6 +139,44 @@ select.btn { padding-right: 10px; }
 .overlay p { margin: 0 0 16px; color: var(--muted); }
 .overlay .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
+/* Footer help (js/app.js): Join us link and the circled ? guide button.
+   Wraps on narrow phones; the page never scrolls sideways. */
+.f-help { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; min-width: 0; }
+.f-join { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+a.f-join-link { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+a.f-join-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.help-btn {
+  appearance: none; flex: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 1px solid var(--fg); border-radius: 50%; background: var(--card); color: var(--fg);
+  font: inherit; font-weight: 700; font-size: 1.2rem; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation;
+}
+.help-btn:hover { background: var(--accent); color: var(--accent-fg); }
+/* App footers are flex rows too: let the help row take its own line. */
+.app-foot { flex-wrap: wrap; }
+
+/* Add-to-Home-Screen guide: a native dialog gives a focus trap and Esc. */
+.help-dialog {
+  width: min(92vw, 420px); max-width: 420px; max-height: 85vh; margin: auto; padding: 0;
+  border: 1px solid var(--fg); border-radius: var(--radius); background: var(--card); color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.help-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.help-panel { position: relative; padding: 20px; text-align: left; }
+.help-panel h2 { margin: 0 44px 10px 0; font-family: var(--serif); font-size: 1.4rem; }
+.help-panel h3 { margin: 14px 0 4px; font-size: 1rem; }
+.help-panel ol { margin: 0 0 8px; padding-left: 1.3em; }
+.help-panel li { margin: 4px 0; line-height: 1.4; overflow-wrap: anywhere; }
+.help-panel p { line-height: 1.45; overflow-wrap: anywhere; }
+.help-x {
+  position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  appearance: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--fg);
+  font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.help-x:hover { border-color: var(--fg); }
+.help-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#install-now { margin-top: 8px; }
+
 /* "New version ready" banner (added by js/app.js). Small, bottom, non-blocking. */
 .update-banner {
   position: fixed;

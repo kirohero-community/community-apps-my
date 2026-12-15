@@ -62,6 +62,11 @@ function check(ok, msg) {
   check(await page.getAttribute('#status', 'role') === 'status' && await page.getAttribute('#rounds', 'aria-live') === 'polite', 'phase changes and the count are announced');
   check(await page.getAttribute('#start', 'aria-label') === 'Start the focus timer' && await page.getAttribute('.bar .exit', 'aria-label') === 'Exit to menu', 'controls have aria labels');
   check(await page.isDisabled('#pause') && !(await page.isDisabled('#start')), 'Start is ready and Pause is idle');
+  check(await page.getAttribute('.app-foot #join-us', 'href') === 'https://github.com/kirohero-community/community-apps-my/issues', 'app footer has the Join us link');
+  await page.click('.app-foot #install-help');
+  check(await page.isVisible('#install-guide'), 'app footer ? opens the home-screen guide');
+  await page.keyboard.press('Escape');
+  check(!(await page.isVisible('#install-guide')), 'Esc closes the guide on an app page');
 
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => localStorage.setItem('ca.theme.v1', t), theme);
@@ -123,6 +128,9 @@ function check(ok, msg) {
   await page.reload();
   await page.waitForSelector('#start');
   check(await page.textContent('#time') === '25:00', 'offline: the app opens with the timer');
+  await page.click('#install-help');
+  check(await page.isVisible('#install-guide'), 'offline: the guide opens on an app page');
+  await page.keyboard.press('Escape');
   await page.click('#start');
   await page.evaluate(() => window.__addTime(1000));
   await page.waitForFunction(() => document.getElementById('time').textContent === '24:59', null, { timeout: 5000 });

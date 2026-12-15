@@ -65,12 +65,32 @@ function check(ok, msg) {
     return { scope: reg.scope, names, keys: (await cache.keys()).map((r) => r.url) };
   });
   check(swInfo.scope === BASE, 'service worker scope is the site root: ' + swInfo.scope);
-  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.4.0', 'one versioned cache: ' + swInfo.names.join(','));
+  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.5.0', 'one versioned cache: ' + swInfo.names.join(','));
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const precache = JSON.parse(swSrc.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
   const missing = precache.map((p) => new URL(p, BASE).href).filter((u) => !swInfo.keys.includes(u));
   check(missing.length === 0, `all ${precache.length} precache entries are cached` + (missing.length ? ': ' + missing : ''));
-  check(await page.textContent('#app-version') === 'Version v0.4.0', 'footer shows version 0.4.0');
+  check(await page.textContent('#app-version') === 'Version v0.5.0', 'footer shows version 0.5.0');
+
+  const JOIN = 'https://github.com/kirohero-community/community-apps-my/issues';
+  const join = await page.$eval('#join-us', (a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') }));
+  check(join.href === JOIN && join.target === '_blank' && join.rel === 'noopener noreferrer', 'Join us links to the issues page in a safe new tab');
+  check(await page.getAttribute('#install-help', 'aria-label') === 'How to add this app to your home screen', 'the ? button is labelled');
+  const helpBox = await page.$eval('#install-help', (b) => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; });
+  check(helpBox.w >= 44 && helpBox.h >= 44, `the ? button is a 44 px tap target (${helpBox.w}x${helpBox.h})`);
+  await page.click('#install-help');
+  check(await page.isVisible('#install-guide') && await page.evaluate(() => document.activeElement.closest('#install-guide') !== null), 'the ? opens the guide and moves focus into it');
+  check(await page.evaluate(() => document.querySelector('#install-guide').getAttribute('aria-labelledby')) === 'help-title', 'the guide is labelled');
+  await page.keyboard.press('Escape');
+  check(!(await page.isVisible('#install-guide')), 'Esc closes the guide');
+  check(await page.evaluate(() => document.activeElement.id) === 'install-help', 'focus returns to the ? button');
+  await page.focus('#install-help');
+  await page.keyboard.press('Enter');
+  check(await page.isVisible('#install-guide'), 'keyboard opens the guide');
+  await page.keyboard.press('Tab');
+  check(await page.evaluate(() => document.activeElement.closest('#install-guide') !== null), 'Tab stays inside the guide');
+  await page.keyboard.press('Escape');
+  check(!(await page.isVisible('#install-guide')), 'keyboard closes the guide');
 
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => localStorage.setItem('ca.theme.v1', t), theme);
@@ -103,6 +123,10 @@ function check(ok, msg) {
   check(await page.isVisible('#mine-empty'), 'offline: My apps still draws its empty state');
   await page.click('#tab-cats');
   check(await page.locator('#groups a[data-game="focus-timer"]').isVisible(), 'offline: Categories still lists Focus Timer');
+  await page.goto(BASE);
+  await page.click('#install-help');
+  check(await page.isVisible('#install-guide'), 'offline: the home-screen guide opens from the cache');
+  await page.keyboard.press('Escape');
   await context.setOffline(false);
 
   const external = [...requested].filter((u) => !u.startsWith(`http://127.0.0.1:${PORT}/`));
