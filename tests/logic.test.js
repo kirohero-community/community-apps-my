@@ -13,13 +13,15 @@ const SW = read('sw.js');
 const CACHE_VERSION = SW.match(/CACHE_VERSION = '([^']+)'/)[1];
 
 test('all apps are registered and My apps starts empty', () => {
-  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide']);
+  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays']);
   assert.equal(Menu.GAMES[0].group, 'tools');
   assert.equal(Menu.GAMES[0].name, 'Focus Timer');
   assert.equal(Menu.GAMES[1].group, 'fun');
   assert.equal(Menu.GAMES[1].name, 'Rewind Runner');
   assert.equal(Menu.GAMES[2].group, 'fun');
   assert.equal(Menu.GAMES[2].name, 'Kiro Glide');
+  assert.equal(Menu.GAMES[3].group, 'tools');
+  assert.equal(Menu.GAMES[3].name, 'Malaysia Holidays');
   assert.deepEqual(Menu.DEFAULT_MINE, []);
   assert.deepEqual(Menu.mine(), []);
   assert.deepEqual(Menu.addGame('not-an-app'), []);
@@ -47,10 +49,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.7.1');
+  assert.equal(CACHE_VERSION, 'v0.8.1');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.7.1');
+  assert.equal(Changelog.list[0].version, 'v0.8.1');
   assert.ok(Changelog.list[0].items.some((item) => /New app icon/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.0' && rel.items.some((item) => /Malaysia Holidays/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.7.0' && rel.items.some((item) => /moving platforms/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.6.0' && rel.items.some((item) => /Kiro Glide/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.5.0' && rel.items.some((item) => /home-screen guide/.test(item))));

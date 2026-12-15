@@ -59,7 +59,8 @@
   var ICONS = {
   'focus-timer': '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="icon-paper icon-ink" cx="32" cy="35" r="23" stroke-width="3"/><path class="icon-ink" d="M32 17c0-6 3-10 9-11-1 6-4 10-9 11Zm-2 0c-1-6-5-9-11-9 1 5 5 9 11 9Z" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="icon-ink" d="M32 25v11l7 5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   'rewind-runner': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M17 45h30M19 23l10 10 10-10M22 43l8-13 8 13" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="icon-ink" d="M43 18l8 8-8 8" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-'kiro-glide': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V29a12 12 0 0 1 24 0v13l-6-4-6 4-6-4-6 4Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="29" r="2" fill="var(--pencil)"/><circle cx="37" cy="29" r="2" fill="var(--pencil)"/></svg>'
+'kiro-glide': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V29a12 12 0 0 1 24 0v13l-6-4-6 4-6-4-6 4Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="29" r="2" fill="var(--pencil)"/><circle cx="37" cy="29" r="2" fill="var(--pencil)"/></svg>',
+'malaysia-holidays': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="8" y="12" width="48" height="44" rx="6" stroke-width="3"/><path class="icon-ink" d="M8 26h48M20 7v10M44 7v10M20 36h6M38 36h6M20 46h6M38 46h6" fill="none" stroke-width="3" stroke-linecap="round"/></svg>'
 };
   var DEFAULT_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V22h24v20M20 30h24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="4" style="fill: var(--pencil)"/></svg>';
 
@@ -68,7 +69,8 @@
   var GAMES = [
   { id: 'focus-timer', group: 'tools', name: 'Focus Timer', sub: '25 minutes of focus, then a 5 minute break.' },
   { id: 'rewind-runner', group: 'fun', name: 'Rewind Runner', sub: 'Run, jump, and rewind to open the gate.' },
-  { id: 'kiro-glide', group: 'fun', name: 'Kiro Glide', sub: 'Tap to flap a little ghost through the gaps.' }
+  { id: 'kiro-glide', group: 'fun', name: 'Kiro Glide', sub: 'Tap to flap a little ghost through the gaps.' },
+  { id: 'malaysia-holidays', group: 'tools', name: 'Malaysia Holidays', sub: 'Public holidays and long weekends by state.' }
 ];
   GAMES.forEach(function (g) {
     g.url = 'apps/' + g.id + '/';
