@@ -172,3 +172,12 @@ test('upcoming starts on the given day and stays sorted', () => {
   assert.deepEqual(L.upcoming('kul', '2028-01-01', 6), []);
   assert.deepEqual(L.upcoming('kul', '2026-12-15', 0), []);
 });
+
+test('start month is this month in the current year and January elsewhere', () => {
+  const december = new Date(2026, 11, 15);
+  assert.equal(L.startMonth(2026, december), 11);
+  assert.equal(L.startMonth('2026', december), 11);
+  assert.equal(L.startMonth(2027, december), 0);
+  assert.equal(L.startMonth(2025, december), 0);
+  assert.equal(L.startMonth(2026, new Date(2026, 0, 1)), 0);
+});

@@ -45,6 +45,20 @@
     return d.getDate() + ' ' + SHORT_MONTHS[d.getMonth()];
   }
 
+  function reducedMotion() {
+    return typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function scrollToMonth(month) {
+    var section = calendarEl.children[month];
+    if (!section || !section.scrollIntoView) return;
+    section.scrollIntoView({
+      behavior: reducedMotion() ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  }
+
   function fullDate(key) {
     var d = L.parseDay(key);
     return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + SHORT_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
@@ -132,8 +146,15 @@
   }
 
   function renderMonth(y, month, monthHolidays, marks, longs, todayKey, schoolByDate, festivalByDate) {
-    var section = el('section', 'mh-month');
-    section.appendChild(el('h3', '', MONTHS[month]));
+    var thisMonth = y === now.getFullYear() && month === now.getMonth();
+    var section = el('section', 'mh-month' + (thisMonth ? ' mh-this-month' : ''));
+    var heading = el('h3');
+    heading.appendChild(document.createTextNode(MONTHS[month]));
+    if (thisMonth) {
+      heading.appendChild(document.createTextNode(' '));
+      heading.appendChild(el('span', 'mh-badge mh-badge-month', 'This month'));
+    }
+    section.appendChild(heading);
 
     var grid = el('div', 'mh-grid');
     grid.setAttribute('role', 'grid');
@@ -286,6 +307,7 @@
       render();
       calendarTitle.setAttribute('tabindex', '-1');
       calendarTitle.focus();
+      scrollToMonth(L.startMonth(year, now));
     });
   });
   document.addEventListener('ca:exit', save);
@@ -293,4 +315,5 @@
 
   buildStatePicker();
   render();
+  scrollToMonth(L.startMonth(year, now));
 })();

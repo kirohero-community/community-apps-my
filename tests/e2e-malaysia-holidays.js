@@ -143,6 +143,34 @@ function check(ok, msg) {
   check((await badPage.textContent('#calendar')).includes('Federal Territory Day'), 'fallback state shows its own holiday');
   await badContext.close();
 
+  const clockContext = await browser.newContext({
+    viewport: { width: 390, height: 844 }, hasTouch: true, colorScheme: 'light', reducedMotion: 'reduce'
+  });
+  const clockPage = await clockContext.newPage();
+  await clockPage.clock.setFixedTime(new Date(2026, 5, 15, 9, 0, 0));
+  await clockPage.goto(APP);
+  await clockPage.waitForSelector('#state');
+  const monthBox = (locator) => locator.evaluate((node) => {
+    const r = node.getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom) };
+  });
+  const january = clockPage.locator('.mh-month').first();
+  const june = clockPage.locator('.mh-month').nth(5);
+  const janBox = await monthBox(january);
+  const juneBox = await monthBox(june);
+  check(await clockPage.locator('.mh-month.mh-this-month').count() === 1
+    && await june.evaluate((n) => n.classList.contains('mh-this-month')),
+    'fixed clock on 15 June 2026 marks only June as this month');
+  check((await june.locator('h3').textContent()).includes('This month'), 'current month heading has a This month badge');
+  check(await june.evaluate((n) => getComputedStyle(n).outlineStyle === 'solid'), 'current month has an outline');
+  check(juneBox.top >= 0 && juneBox.top < 844 && janBox.bottom < 0,
+    `load scrolls June into view and leaves January above (${juneBox.top}, January ${janBox.bottom})`);
+  await clockPage.click('.mh-year[data-year="2027"]');
+  const nextJan = await monthBox(clockPage.locator('.mh-month').first());
+  check(nextJan.top >= 0 && nextJan.top < 844, `switching to 2027 starts at January (${nextJan.top})`);
+  check(await clockPage.locator('.mh-this-month').count() === 0, '2027 has no This month mark');
+  await clockContext.close();
+
   const appFiles = ['index.html', 'template.css', 'data.js', 'logic.js', 'app.js'];
   const wordHits = appFiles.filter((f) => /\bplay\b/i.test(fs.readFileSync(path.join(ROOT, 'apps', 'malaysia-holidays', f), 'utf8')));
   check(wordHits.length === 0, 'app files avoid the banned word' + (wordHits.length ? ': ' + wordHits.join(', ') : ''));

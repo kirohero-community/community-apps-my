@@ -61,6 +61,13 @@
   }
   function sameDay(a, b) { return dayKey(a) === dayKey(b); }
 
+  // The calendar opens on this month in the current year, and on January in
+  // every other year. The month is zero-based, like Date.getMonth().
+  function startMonth(year, now) {
+    var today = now || new Date();
+    return Number(year) === today.getFullYear() ? today.getMonth() : 0;
+  }
+
   // Chinese lunar month/day from the browser's own calendar data. No library
   // and no network. Older browsers without it return null, and the UI hides
   // the lunar line.
@@ -413,6 +420,7 @@
     parseDay: parseDay,
     addDays: addDays,
     sameDay: sameDay,
+    startMonth: startMonth,
     holidaysFor: holidaysFor,
     holidayMap: holidayMap,
     longWeekends: longWeekends,
