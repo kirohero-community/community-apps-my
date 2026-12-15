@@ -18,6 +18,7 @@
 }
 .glide #score { font-family: var(--serif); font-size: 1.35rem; }
 .glide #best { color: var(--muted); font-weight: 400; }
+.glide .hud .btn { min-height: 44px; padding: 6px 10px; font-size: .85rem; }
 .glide .stage { position: relative; max-width: 360px; margin: 0 auto; }
 .glide canvas {
   width: 100%;

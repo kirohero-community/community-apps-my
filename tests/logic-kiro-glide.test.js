@@ -138,3 +138,36 @@ test('recordBest saves only a higher score', () => {
   result = L.recordBest({ best: 'bad' }, 3);
   assert.deepEqual(result, { save: { best: 3 }, improved: true });
 });
+
+function fakeStorage() {
+  const data = {};
+  return {
+    data,
+    getItem(key) {
+      return Object.prototype.hasOwnProperty.call(data, key) ? data[key] : null;
+    },
+    setItem(key, value) {
+      data[key] = String(value);
+    }
+  };
+}
+
+test('mute setting defaults to sound on and saves both states', () => {
+  const storage = fakeStorage();
+  assert.equal(L.MUTE_KEY, 'ca.kiro-glide.muted.v1');
+  assert.equal(L.loadMute(storage), false);
+  assert.equal(L.saveMute(storage, true), true);
+  assert.equal(storage.data[L.MUTE_KEY], 'true');
+  assert.equal(L.loadMute(storage), true);
+  assert.equal(L.saveMute(storage, false), true);
+  assert.equal(storage.data[L.MUTE_KEY], 'false');
+  assert.equal(L.loadMute(storage), false);
+});
+
+test('bad stored mute values fall back to sound on', () => {
+  for (const stored of ['not json', '"yes"', '1', '{}', '[]', 'null']) {
+    assert.equal(L.loadMute({ getItem: () => stored }), false, stored);
+  }
+  assert.equal(L.loadMute({ getItem: () => { throw new Error('blocked'); } }), false);
+  assert.equal(L.saveMute({ setItem: () => { throw new Error('blocked'); } }, true), false);
+});

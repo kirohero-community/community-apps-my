@@ -51,6 +51,7 @@ function check(ok, msg) {
   check(await page.isVisible('#start') && await page.textContent('#start') === 'Tap to start', 'start screen says Tap to start');
   check(await page.isHidden('#over'), 'game over panel starts hidden');
   check(await page.getAttribute('#game', 'data-started') === 'no', 'the round waits for the first flap');
+  check(await page.evaluate(() => window.KiroGlide.audioState()) === 'idle', 'sound waits for the first tap or key');
   check(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), 'reduced motion is on for the test browser');
 
   for (const theme of ['light', 'dark']) {
@@ -80,6 +81,8 @@ function check(ok, msg) {
   await page.keyboard.press('Space');
   await page.waitForFunction(() => document.getElementById('game').getAttribute('data-started') === 'yes', null, { timeout: 5000 });
   check(await page.isHidden('#start'), 'the first Space starts the round');
+  await page.waitForFunction(() => window.KiroGlide.audioState() === 'running', null, { timeout: 5000 });
+  check(true, 'the first key starts sound');
   await page.waitForFunction(() => document.getElementById('game').getAttribute('data-over') === 'yes', null, { timeout: 10000 });
   check(await page.isVisible('#over') && await page.isVisible('#again'), 'game over shows Try again');
   check(await page.textContent('#again') === 'Try again', 'the restart button is labelled Try again');
@@ -118,6 +121,40 @@ function check(ok, msg) {
   await page.waitForFunction(() => document.getElementById('game').getAttribute('data-started') === 'yes', null, { timeout: 5000 });
   check(true, 'offline: a tap still flaps');
   await context.setOffline(false);
+
+  const muteBox = await page.$eval('#mute', (b) => {
+    const r = b.getBoundingClientRect();
+    return { w: r.width, h: r.height };
+  });
+  check(muteBox.w >= 44 && muteBox.h >= 44, `mute button is a 44 px tap target (${muteBox.w}x${muteBox.h})`);
+  check(await page.getAttribute('#mute', 'aria-pressed') === 'false' && await page.textContent('#mute') === 'Sound on', 'mute button starts with sound on');
+  await page.click('#mute');
+  check(await page.getAttribute('#mute', 'aria-pressed') === 'true' && await page.textContent('#mute') === 'Sound off', 'mute button toggles sound off');
+  check(await page.evaluate(() => localStorage.getItem('ca.kiro-glide.muted.v1')) === 'true', 'the mute choice is saved');
+  await page.reload();
+  await page.waitForSelector('#mute');
+  check(await page.getAttribute('#mute', 'aria-pressed') === 'true' && await page.textContent('#mute') === 'Sound off', 'the mute choice survives a reload');
+  await page.click('#mute');
+  check(await page.getAttribute('#mute', 'aria-pressed') === 'false' && await page.textContent('#mute') === 'Sound on', 'mute button toggles sound back on');
+  check(await page.evaluate(() => localStorage.getItem('ca.kiro-glide.muted.v1')) === 'false', 'the unmute choice is saved');
+
+  const noAudio = await context.newPage();
+  const noAudioErrors = [];
+  noAudio.on('pageerror', (e) => noAudioErrors.push(String(e)));
+  noAudio.on('console', (m) => { if (m.type() === 'error') noAudioErrors.push(m.text()); });
+  await noAudio.addInitScript(() => {
+    for (const name of ['AudioContext', 'webkitAudioContext']) {
+      try { Object.defineProperty(window, name, { configurable: true, value: undefined }); } catch (e) { /* already fixed */ }
+    }
+  });
+  await noAudio.goto(APP);
+  await noAudio.waitForSelector('#flap');
+  check(await noAudio.evaluate(() => window.KiroGlide.audioState()) === 'unsupported', 'the app notices audio is unavailable');
+  await noAudio.tap('#flap');
+  await noAudio.waitForFunction(() => document.getElementById('game').getAttribute('data-started') === 'yes', null, { timeout: 5000 });
+  check(await noAudio.evaluate(() => window.KiroGlide.getState().started), 'the game still starts with audio unavailable');
+  check(noAudioErrors.length === 0, 'no page errors with audio unavailable' + (noAudioErrors.length ? ': ' + noAudioErrors.join(' | ') : ''));
+  await noAudio.close();
 
   const external = [...requested].filter((u) => !u.startsWith(`http://127.0.0.1:${PORT}/`));
   check(external.length === 0, 'no external requests' + (external.length ? ': ' + external : ''));
