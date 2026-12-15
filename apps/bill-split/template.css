@@ -1,0 +1,108 @@
+/* Bill Split. Colours and type come from the shared newsprint theme. */
+[hidden] { display: none !important; }
+.bill-app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+}
+.bill-app .lede { color: var(--muted); margin: 0 0 16px; line-height: 1.45; }
+.bill-app h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; }
+.bill-app label { display: block; font-weight: 650; margin: 0 0 6px; }
+.bill-app .note, .bill-app .privacy, .bill-app .empty { color: var(--muted); line-height: 1.45; }
+.bill-app .note { font-size: .92rem; margin: 10px 0 0; }
+.bill-app .privacy { font-size: .9rem; text-align: center; margin: 20px 0 0; }
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.field {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 11px;
+}
+.field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.mode-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.mode-row .btn { flex: 1; min-height: 46px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.field-wrap { min-width: 0; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.button-row .btn { min-height: 46px; }
+.count-field { max-width: 120px; }
+.people-names { display: grid; gap: 10px; margin-top: 14px; }
+.person-name label { font-size: .9rem; }
+.item-list, .shares { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.item-card { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.item-head strong { overflow-wrap: anywhere; }
+.item-head span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.assign { border: 0; padding: 0; margin: 8px 0 0; min-width: 0; }
+.assign legend { font-size: .9rem; font-weight: 650; padding: 0; margin-bottom: 4px; }
+.assign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+.check-label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; margin: 0; cursor: pointer; }
+.check-label input { width: 22px; height: 22px; flex: none; margin: 0; }
+.assign .check-label { font-size: .92rem; overflow-wrap: anywhere; }
+.remove-item { margin-top: 8px; color: var(--danger); }
+.rate-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rate-row .check-label { flex: 1; }
+.rate-field { width: 84px; flex: none; text-align: right; }
+.tax-order { margin: 14px 0 0; padding-left: 1.4em; line-height: 1.55; }
+.tax-order li { padding-left: 2px; }
+.split-row { margin-top: 4px; }
+.split-row .btn { width: 100%; min-height: 50px; font-size: 1.05rem; }
+.error { color: var(--danger); font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.totals { margin: 0; }
+.totals > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.totals > div:first-child { border-top: 0; }
+.totals dt { font-weight: 600; }
+.totals dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.totals .grand { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.shares li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.share-name { min-width: 0; overflow-wrap: anywhere; }
+.share-name small { display: block; color: var(--muted); font-weight: 400; margin-top: 3px; overflow-wrap: anywhere; }
+.share-amount { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rounding { color: var(--muted); margin: 14px 0 0; line-height: 1.45; }
+.leftover { font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.status { color: var(--muted); min-height: 1.4em; margin: 8px 0 0; }
+.app-foot {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.app-foot a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 480px) {
+  .form-grid { grid-template-columns: minmax(0, 1fr) 150px; align-items: end; }
+  .people-names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .bill-app { padding-left: 10px; padding-right: 10px; }
+  .panel { padding: 13px; }
+  .rate-row { gap: 8px; }
+  .rate-field { width: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
