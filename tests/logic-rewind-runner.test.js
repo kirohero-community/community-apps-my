@@ -304,3 +304,84 @@ test('the final gap is too wide to jump and a loop platform crosses it', () => {
   assert.ok(puzzle.points[1].x + puzzle.w <= last.x + 10);
   assert.ok(L.LEVEL.goal.x > last.x);
 });
+
+test('spikes follow a steady down, warn, rise, up, retract cycle', () => {
+  const t = L.SPIKE_TIMING;
+  const riseAt = t.down + t.warn;
+  const upAt = riseAt + t.rise;
+  const retractAt = upAt + t.up;
+  const samples = [
+    [0, 'down', 0],
+    [t.down - 1, 'down', 0],
+    [t.down, 'warn', 0],
+    [riseAt - 1, 'warn', 0],
+    [riseAt, 'rise', 0],
+    [upAt - 1, 'rise', (t.rise - 1) / t.rise],
+    [upAt, 'up', 1],
+    [retractAt - 1, 'up', 1],
+    [retractAt, 'retract', 1],
+    [L.SPIKE_PERIOD - 1, 'retract', 1 / t.retract],
+    [L.SPIKE_PERIOD, 'down', 0]
+  ];
+  for (const [tick, phase, rise] of samples) {
+    const info = L.spikeInfo(0, tick);
+    assert.equal(info.phase, phase, 'phase at tick ' + tick);
+    assert.ok(Math.abs(info.rise - rise) < 1e-9, 'rise at tick ' + tick + ' is ' + info.rise);
+  }
+  const order = [];
+  for (let tick = 0; tick < L.SPIKE_PERIOD; tick++) {
+    const phase = L.spikeInfo(0, tick).phase;
+    if (order[order.length - 1] !== phase) order.push(phase);
+  }
+  assert.deepEqual(order, ['down', 'warn', 'rise', 'up', 'retract']);
+});
+
+test('spikes hurt only while fully up, never while warning, rising or retracting', () => {
+  const t = L.SPIKE_TIMING;
+  const starts = {
+    down: 0,
+    warn: t.down,
+    rise: t.down + t.warn,
+    up: t.down + t.warn + t.rise,
+    retract: t.down + t.warn + t.rise + t.up
+  };
+  const def = L.LEVEL.spikes[0];
+  for (const phase of Object.keys(starts)) {
+    const s = L.create();
+    s.x = def.x + 4;
+    s.y = def.y - L.RUNNER_H;
+    s.onGround = true;
+    s.spikeTick = (starts[phase] - def.offset - 1 + L.SPIKE_PERIOD * 2) % L.SPIKE_PERIOD;
+    const deaths = s.deaths;
+    const result = L.step(s, {}, false);
+    assert.equal(L.spikeInfo(0, s.spikeTick).phase, phase);
+    if (phase === 'up') {
+      assert.equal(result.hit, true, 'up phase hits');
+      assert.equal(s.deaths, deaths + 1);
+    } else {
+      assert.equal(result.hit, false, phase + ' phase does not hit');
+      assert.equal(s.deaths, deaths);
+    }
+  }
+});
+
+test('rewind restores the spike tick exactly and continues the same beat', () => {
+  const h = L.createHistory(200);
+  const s = L.create();
+  L.record(h, s);
+  run(s, {}, false, 47);
+  L.record(h, s);
+  const expected = L.cloneState(s);
+  run(s, {}, false, 53);
+  assert.notEqual(s.spikeTick, expected.spikeTick);
+  L.record(h, s);
+  const back = L.rewind(h);
+  assert.deepEqual(back, expected);
+  assert.equal(back.spikeTick, expected.spikeTick);
+  const a = L.cloneState(back);
+  const b = L.cloneState(expected);
+  run(a, {}, false, 20);
+  run(b, {}, false, 20);
+  assert.equal(a.spikeTick, b.spikeTick);
+  assert.deepEqual(a, b);
+});

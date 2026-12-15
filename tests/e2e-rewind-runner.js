@@ -149,6 +149,22 @@ function check(ok, msg) {
     'rewind moves platforms back too');
   await page.locator('#game').focus();
 
+  const spikeStart = await page.evaluate(() => window.RewindRunner.getSpikes());
+  check(spikeStart.length >= 3 && spikeStart.every((s) => Number.isFinite(s.tick) && s.w >= 30 && s.h >= 16),
+    `spike traps are exposed (${spikeStart.length})`);
+  await page.waitForFunction(() => window.RewindRunner.getSpikes()[0].phase === 'warn', null, { timeout: 6000 });
+  const warning = await page.evaluate(() => window.RewindRunner.getSpikes().filter((s) => s.phase === 'warn'));
+  check(warning.length > 0 && warning.every((s) => s.glint && s.wobble === 0),
+    'reduced motion: warning uses a still glint, no shake');
+  const spikeClockBefore = await page.evaluate(() => window.RewindRunner.getSpikeClock());
+  await page.keyboard.down('KeyR');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('KeyR');
+  const spikeClockAfter = await page.evaluate(() => window.RewindRunner.getSpikeClock());
+  check(spikeClockAfter < spikeClockBefore && spikeClockAfter > 0,
+    `rewind restores the spike clock (${spikeClockBefore} -> ${spikeClockAfter})`);
+  await page.locator('#game').focus();
+
   await page.evaluate(() => window.__setHidden(true));
   check(await page.evaluate(() => window.RewindRunner.isPaused()), 'hidden tab pauses the run');
   const pausedAt = await page.evaluate(() => window.RewindRunner.getRunMs());

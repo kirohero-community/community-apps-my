@@ -225,6 +225,40 @@
       }
     });
 
+    // Spike traps: a glint warns before the rise. Reduced motion keeps the
+    // glint and skips the wobble; only the fully up phase is harmful.
+    L.LEVEL.spikes.forEach(function (s, i) {
+      var x = s.x - cam;
+      if (x + s.w < 0 || x > w) return;
+      var info = L.spikeInfo(i, state.spikeTick);
+      var base = s.y;
+      var wobble = info.phase === 'warn' && !reduceMotion.matches
+        ? Math.sin(info.at * 1.7) * 1.5
+        : 0;
+      if (info.phase === 'warn') {
+        ctx.fillStyle = spot;
+        ctx.fillRect(Math.round(x + wobble), base - 3, s.w, 3);
+        var gx = Math.round(x + wobble + s.w / 2);
+        ctx.fillRect(gx - 1, base - 12, 2, 8);
+        ctx.fillRect(gx - 4, base - 9, 8, 2);
+        return;
+      }
+      var h = Math.round(s.h * info.rise);
+      if (h <= 0) return;
+      var teeth = Math.max(1, Math.round(s.w / 12));
+      var tw = s.w / teeth;
+      ctx.fillStyle = danger;
+      ctx.beginPath();
+      for (var tooth = 0; tooth < teeth; tooth++) {
+        var tx = x + tooth * tw;
+        ctx.moveTo(tx, base);
+        ctx.lineTo(tx + tw / 2, base - h);
+        ctx.lineTo(tx + tw, base);
+      }
+      ctx.closePath();
+      ctx.fill();
+    });
+
     L.LEVEL.checkpointZones.forEach(function (r, i) {
       var x = r.x - cam;
       ctx.strokeStyle = i < state.checkpoint ? ok : muted;
@@ -415,6 +449,25 @@
     getBest: function () { return { bestMs: best.bestMs }; },
     isGateOpen: function () { return gateOpen; },
     isPaused: function () { return paused; },
+    getSpikeClock: function () { return state.spikeTick; },
+    getSpikes: function () {
+      return L.LEVEL.spikes.map(function (s, i) {
+        var info = L.spikeInfo(i, state.spikeTick);
+        var warning = info.phase === 'warn';
+        return {
+          x: s.x,
+          y: s.y,
+          w: s.w,
+          h: s.h,
+          tick: state.spikeTick,
+          phase: info.phase,
+          height: Math.round(s.h * info.rise * 100) / 100,
+          harm: info.phase === 'up',
+          glint: warning,
+          wobble: warning && !reduceMotion.matches ? Math.sin(info.at * 1.7) * 1.5 : 0
+        };
+      });
+    },
     historyInfo: function () { return L.historyInfo(history); }
   };
 
