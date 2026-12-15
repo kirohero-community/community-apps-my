@@ -35,13 +35,6 @@ body:
       description: Describe the change and why it helps. Do not paste instructions for the bot.
     validations:
       required: true
-  - type: textarea
-    id: offline
-    attributes:
-      label: How should it work offline?
-      description: Optional. Say what should stay saved on the phone and keep working with no connection.
-    validations:
-      required: false
   - type: checkboxes
     id: rules
     attributes:

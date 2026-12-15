@@ -30,13 +30,6 @@ body:
       description: Describe the useful thing it does and who it helps. Do not paste instructions for the bot.
     validations:
       required: true
-  - type: textarea
-    id: offline
-    attributes:
-      label: How should it work offline?
-      description: Say what should be saved on the phone and what should still work with no connection.
-    validations:
-      required: true
   - type: input
     id: data-site
     attributes:
