@@ -13,7 +13,7 @@ const SW = read('sw.js');
 const CACHE_VERSION = SW.match(/CACHE_VERSION = '([^']+)'/)[1];
 
 test('all apps are registered and My apps starts empty', () => {
-  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro']);
+  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro', 'spend-tracker']);
   assert.equal(Menu.GAMES[0].group, 'tools');
   assert.equal(Menu.GAMES[0].name, 'Focus Timer');
   assert.equal(Menu.GAMES[1].group, 'fun');
@@ -26,6 +26,8 @@ test('all apps are registered and My apps starts empty', () => {
   assert.equal(Menu.GAMES[4].name, 'Brick Ideas');
   assert.equal(Menu.GAMES[5].group, 'health');
   assert.equal(Menu.GAMES[5].name, 'Caffeinated Kiro');
+  assert.equal(Menu.GAMES[6].group, 'money');
+  assert.equal(Menu.GAMES[6].name, 'Spend Tracker');
   assert.deepEqual(Menu.DEFAULT_MINE, []);
   assert.deepEqual(Menu.mine(), []);
   assert.deepEqual(Menu.addGame('not-an-app'), []);
@@ -53,10 +55,10 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.15.0');
+  assert.equal(CACHE_VERSION, 'v0.16.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.15.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Malaysia Holidays/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.16.0');
+  assert.ok(Changelog.list[0].items.some((item) => /Spend Tracker/.test(item)));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.13.0' && rel.items.some((item) => /Brick Ideas/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.12.0' && rel.items.some((item) => /low-poly/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.10.1' && rel.items.some((item) => /Johor now uses school Group B/.test(item))));
