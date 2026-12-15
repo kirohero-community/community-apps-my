@@ -47,10 +47,81 @@ test('official exceptions and tentative marks are kept', () => {
 
 test('a bad saved state falls back to Kuala Lumpur', () => {
   assert.equal(L.normalizeState('not-a-state'), 'kul');
-  assert.deepEqual(L.normalize({ state: 'not-a-state' }), { state: 'kul' });
-  assert.deepEqual(L.normalize(null), { state: 'kul' });
-  assert.deepEqual(L.normalize({ state: 'jhr' }), { state: 'jhr' });
+  assert.deepEqual(L.normalize({ state: 'not-a-state' }), { state: 'kul', group: 'B' });
+  assert.deepEqual(L.normalize(null), { state: 'kul', group: 'B' });
+  assert.deepEqual(L.normalize({ state: 'jhr' }), { state: 'jhr', group: 'A' });
+  assert.deepEqual(L.normalize({ state: 'jhr', group: 'B' }), { state: 'jhr', group: 'B' });
+  assert.deepEqual(L.normalize({ state: 'jhr', group: 'bad' }), { state: 'jhr', group: 'A' });
   assert.equal(L.normalizeState('jhr'), 'jhr');
+});
+
+test('school groups follow the approved state mapping', () => {
+  assert.deepEqual(L.GROUPS.A, ['jhr', 'kdh', 'ktn', 'trg']);
+  assert.deepEqual(L.GROUPS.B, ['mlk', 'nsn', 'phg', 'png', 'prk', 'pls', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']);
+  for (const id of L.GROUPS.A) assert.equal(L.groupForState(id), 'A');
+  for (const id of L.GROUPS.B) assert.equal(L.groupForState(id), 'B');
+  assert.equal(L.normalizeGroup('A'), 'A');
+  assert.equal(L.normalizeGroup('B'), 'B');
+  assert.equal(L.normalizeGroup({ state: 'kul' }), 'B');
+});
+
+test('school holidays use the official KPM tables and mark 2028 unannounced', () => {
+  assert.deepEqual(L.SCHOOL_YEARS, [2026, 2027, 2028]);
+  assert.equal(Data.school.checked, '2026-12-15');
+  assert.match(Data.school.source, /^https:\/\/www\.moe\.gov\.my\/kalendar-akademik-semasa$/);
+  const a = L.schoolHolidays('A', 2026);
+  const b = L.schoolHolidays('B', 2026);
+  assert.equal(a.announced, true);
+  assert.equal(a.items[0].start, '2026-03-20');
+  assert.equal(a.items[0].end, '2026-03-28');
+  assert.equal(b.items[0].start, '2026-03-21');
+  assert.equal(a.items[3].start, '2026-12-04');
+  assert.equal(b.items[3].start, '2026-12-05');
+  assert.equal(L.schoolHolidays('A', 2027).items[1].start, '2027-05-21');
+  assert.equal(L.schoolHolidays('B', 2027).items[2].start, '2027-08-28');
+  for (const group of ['A', 'B']) {
+    const later = L.schoolHolidays(group, 2028);
+    assert.equal(later.announced, false);
+    assert.deepEqual(later.items, []);
+  }
+  assert.ok(L.schoolMap('B', [2026])['2026-12-05']);
+  assert.equal(L.schoolMap('B', [2026])['2026-12-04'], undefined);
+  assert.ok(L.schoolMap('A', [2027])['2027-03-13']);
+});
+
+test('lunar labels use the browser Chinese calendar', () => {
+  assert.equal(L.lunarLabel(new Date(2026, 1, 17)), '1/1');
+  assert.equal(L.lunarLabel(new Date(2026, 1, 18)), '1/2');
+  assert.equal(L.lunarLabel(new Date(2026, 4, 1)), '3/15');
+  assert.equal(L.lunarLabel(new Date(2028, 6, 20)), '5bis/28');
+  assert.equal(L.lunarParts(new Date(2026, 1, 17)).leap, false);
+  assert.equal(L.lunarParts(new Date(2028, 6, 20)).leap, true);
+});
+
+test('festival marks come from lunar dates and solar terms', () => {
+  assert.deepEqual(L.festivalsOn(new Date(2026, 1, 17)), ['Chinese New Year']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 2, 3)), ['Chap Goh Mei']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 5, 19)), ['Dragon Boat Festival']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 7, 27)), ['Hungry Ghost Festival']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 8, 25)), ['Mid-Autumn Festival']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 3, 5)), ['Qingming']);
+  assert.deepEqual(L.festivalsOn(new Date(2026, 11, 22)), ['Dongzhi']);
+  assert.deepEqual(L.festivalsOn(new Date(2028, 3, 4)), ['Qingming']);
+  assert.deepEqual(L.festivalsOn(new Date(2028, 11, 21)), ['Dongzhi']);
+  const map = L.festivalMap([2026]);
+  assert.deepEqual(map['2026-02-17'], ['Chinese New Year']);
+  assert.deepEqual(map['2026-12-22'], ['Dongzhi']);
+});
+
+test('upcoming can include school breaks and keeps them sorted', () => {
+  const list = L.upcomingWithSchool('kul', 'B', '2026-12-15', 6);
+  assert.equal(list[0].school, true);
+  assert.equal(list[0].name, 'School holiday: Year-end break');
+  assert.equal(list[0].group, 'B');
+  assert.equal(list[0].date, '2026-12-05');
+  assert.equal(list[0].end, '2026-12-31');
+  assert.ok(list.every((h, i) => i === 0 || list[i - 1].date <= h.date));
+  assert.ok(list.some((h) => h.name === 'Christmas Day'));
 });
 
 test('long-weekend detection finds natural breaks', () => {

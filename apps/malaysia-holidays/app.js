@@ -10,13 +10,18 @@
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var now = new Date();
-  var state = loadState();
-  var year = now.getFullYear() >= 2027 ? 2027 : 2026;
+  var saved = loadState();
+  var state = saved.state;
+  var group = saved.group;
+  var year = Math.min(2028, Math.max(2026, now.getFullYear()));
   var stateSelect = document.getElementById('state');
   var calendarTitle = document.getElementById('calendar-title');
   var calendarEl = document.getElementById('calendar');
   var upcomingEl = document.getElementById('upcoming-list');
+  var schoolNote = document.getElementById('school-note');
+  var groupNote = document.getElementById('group-note');
   var yearButtons = document.querySelectorAll('.mh-year');
+  var groupButtons = document.querySelectorAll('.mh-group-btn');
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -28,11 +33,11 @@
   function loadState() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* bad JSON */ }
-    return L.normalize(raw).state;
+    return L.normalize(raw);
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ state: state })); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ state: state, group: group })); } catch (e) { /* storage blocked */ }
   }
 
   function shortDate(key) {
@@ -97,27 +102,36 @@
 
   function renderUpcoming() {
     upcomingEl.textContent = '';
-    var list = L.upcoming(state, new Date(), 6);
+    var list = L.upcomingWithSchool(state, group, new Date(), 6);
     if (!list.length) {
       upcomingEl.appendChild(el('li', 'mh-none', 'No more dates in this calendar.'));
       return;
     }
+    var todayKey = L.dayKey(new Date());
     list.forEach(function (h) {
       var li = el('li');
-      li.appendChild(el('span', 'mh-date', fullDate(h.date) + ' · '));
+      var when = h.date === todayKey ? 'Today'
+        : h.school && h.date < todayKey ? 'Now'
+        : h.daysAway === 1 ? 'Tomorrow'
+        : 'In ' + h.daysAway + ' days';
+      var range = h.school && h.end !== h.date ? ' – ' + shortDate(h.end) : '';
+      li.appendChild(el('span', 'mh-date', fullDate(h.date) + range + ' · '));
       li.appendChild(el('span', 'mh-name', h.name + ' '));
-      if (h.tentative) {
+      if (h.school) {
+        var schoolBadge = el('span', 'mh-badge mh-badge-school', 'Group ' + h.group);
+        schoolBadge.setAttribute('aria-label', 'School holiday group ' + h.group);
+        li.appendChild(schoolBadge);
+      } else if (h.tentative) {
         var badge = el('span', 'mh-badge', 'Tentative');
         badge.setAttribute('aria-label', 'Tentative date');
         li.appendChild(badge);
       }
-      var away = h.daysAway === 0 ? 'Today' : h.daysAway === 1 ? 'Tomorrow' : 'In ' + h.daysAway + ' days';
-      li.appendChild(el('span', 'mh-when', ' · ' + away));
+      li.appendChild(el('span', 'mh-when', ' · ' + when));
       upcomingEl.appendChild(li);
     });
   }
 
-  function renderMonth(y, month, monthHolidays, marks, longs, todayKey) {
+  function renderMonth(y, month, monthHolidays, marks, longs, todayKey, schoolByDate, festivalByDate) {
     var section = el('section', 'mh-month');
     section.appendChild(el('h3', '', MONTHS[month]));
 
@@ -146,9 +160,14 @@
       var key = L.dayKey(date);
       var hols = monthHolidays[key] || [];
       var mark = marks[key] || {};
+      var school = schoolByDate[key] || [];
+      var fest = festivalByDate[key] || [];
+      var lunar = L.lunarLabel(date);
       var classes = ['mh-day'];
       if (weekend.indexOf(date.getDay()) >= 0) classes.push('mh-weekend');
       if (hols.length) classes.push('mh-holiday');
+      if (school.length) classes.push('mh-school');
+      if (fest.length) classes.push('mh-festival');
       if (mark.long) classes.push('mh-long');
       if (mark.bridge) classes.push('mh-bridge');
       if (mark.leave) classes.push('mh-leave');
@@ -157,11 +176,16 @@
       cell.setAttribute('role', 'gridcell');
       var label = fullDate(key);
       if (hols.length) label += ': ' + hols.map(function (h) { return h.name + (h.tentative ? ' (tentative)' : ''); }).join(', ');
+      if (school.length) label += '. School holiday: ' + school.map(function (r) { return r.name; }).join(', ');
+      if (fest.length) label += '. ' + fest.join(', ');
+      if (lunar) label += '. Lunar ' + lunar;
       if (mark.long) label += '. Long break';
       if (mark.leave) label += '. Take one leave day';
       cell.setAttribute('aria-label', label);
       cell.appendChild(el('span', '', String(day)));
+      if (lunar) cell.appendChild(el('span', 'mh-lunar', lunar)).setAttribute('aria-hidden', 'true');
       if (hols.length) cell.appendChild(el('span', 'mh-dot')).setAttribute('aria-hidden', 'true');
+      if (fest.length) cell.appendChild(el('span', 'mh-fest-dot')).setAttribute('aria-hidden', 'true');
       if (mark.leave) cell.appendChild(el('span', 'mh-leave-mark', 'L')).setAttribute('aria-hidden', 'true');
       grid.appendChild(cell);
     }
@@ -208,6 +232,17 @@
     yearButtons.forEach(function (button) {
       button.setAttribute('aria-pressed', button.getAttribute('data-year') === String(year) ? 'true' : 'false');
     });
+    groupButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-group') === group ? 'true' : 'false');
+    });
+    groupNote.textContent = group === 'A'
+      ? 'Group A: Johor, Kedah, Kelantan, Terengganu.'
+      : 'Group B: all other states and federal territories.';
+    var schoolInfo = L.schoolHolidays(group, year);
+    schoolNote.textContent = schoolInfo.announced
+      ? 'School holidays: Group ' + group + ' dates from the official calendar.'
+      : 'School holidays ' + year + ': Not announced yet.';
+    schoolNote.className = 'mh-school-note' + (schoolInfo.announced ? '' : ' mh-not-announced');
 
     var byMonth = {};
     var i;
@@ -220,19 +255,30 @@
 
     var longs = L.longWeekends(state, year);
     var marks = buildMarks(longs);
+    var schoolByDate = L.schoolMap(group, [year]);
+    var festivalByDate = L.festivalMap([year]);
     var todayKey = L.dayKey(new Date());
     calendarEl.textContent = '';
     for (i = 0; i < 12; i++) {
-      calendarEl.appendChild(renderMonth(year, i, byMonth[i], marks, longs, todayKey));
+      calendarEl.appendChild(renderMonth(year, i, byMonth[i], marks, longs, todayKey, schoolByDate, festivalByDate));
     }
     renderUpcoming();
     document.getElementById('checked').textContent = D.checked;
+    document.getElementById('school-checked').textContent = D.school.checked;
   }
 
   stateSelect.addEventListener('change', function () {
     state = L.normalizeState(stateSelect.value);
+    group = L.groupForState(state);
     save();
     render();
+  });
+  groupButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      group = L.normalizeGroup(button.getAttribute('data-group'));
+      save();
+      render();
+    });
   });
   yearButtons.forEach(function (button) {
     button.addEventListener('click', function () {

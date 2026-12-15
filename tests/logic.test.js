@@ -49,10 +49,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.9.0');
+  assert.equal(CACHE_VERSION, 'v0.10.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.9.0');
-  assert.ok(Changelog.list[0].items.some((item) => /sound effects/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.10.0');
+  assert.ok(Changelog.list[0].items.some((item) => /school holidays/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.9.0' && rel.items.some((item) => /sound effects/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.1' && rel.items.some((item) => /New app icon/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.0' && rel.items.some((item) => /Malaysia Holidays/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.7.0' && rel.items.some((item) => /moving platforms/.test(item))));

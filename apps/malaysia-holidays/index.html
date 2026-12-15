@@ -23,15 +23,23 @@
     <span></span>
   </header>
   <main class="holidays">
-    <p class="lede">Public holidays for 2026 and 2027, with long-weekend ideas.</p>
+    <p class="lede">Public and school holidays, lunar dates and long-weekend ideas.</p>
     <div class="mh-controls">
       <label class="mh-state-label" for="state">State or federal territory</label>
       <select id="state" aria-label="State or federal territory"></select>
       <div class="mh-years" role="group" aria-label="Calendar year">
         <button class="btn mh-year" type="button" data-year="2026" aria-pressed="true">2026</button>
         <button class="btn mh-year" type="button" data-year="2027" aria-pressed="false">2027</button>
+        <button class="btn mh-year" type="button" data-year="2028" aria-pressed="false">2028</button>
+      </div>
+      <span class="mh-group-label" id="group-label">School holiday group</span>
+      <div class="mh-groups" role="group" aria-labelledby="group-label">
+        <button class="btn mh-group-btn" type="button" data-group="A" aria-pressed="true">Group A</button>
+        <button class="btn mh-group-btn" type="button" data-group="B" aria-pressed="false">Group B</button>
       </div>
     </div>
+    <p id="group-note" class="mh-note"></p>
+    <p id="school-note" class="mh-school-note" aria-live="polite"></p>
 
     <section class="mh-upcoming" aria-labelledby="upcoming-title">
       <h2 id="upcoming-title">Upcoming</h2>
@@ -40,8 +48,10 @@
 
     <p class="mh-legend">
       <span class="mh-key mh-key-holiday"></span> Holiday
+      <span class="mh-key mh-key-school"></span> School holiday
       <span class="mh-key mh-key-long"></span> Long break
       <span class="mh-key mh-key-leave"></span> One leave day
+      <span class="mh-key mh-key-festival"></span> Lunar festival
       <span class="mh-badge">Tentative</span>
     </p>
 
@@ -52,7 +62,9 @@
 
     <section class="mh-source" aria-labelledby="source-title">
       <h2 id="source-title">About these dates</h2>
-      <p>Source: <a id="source-link" href="https://www.kabinet.gov.my/hari-kelepasan-am/" target="_blank" rel="noopener noreferrer">Jabatan Perdana Menteri holiday tables</a>. Last updated <span id="checked"></span>.</p>
+      <p>Public holidays: <a id="source-link" href="https://www.kabinet.gov.my/hari-kelepasan-am/" target="_blank" rel="noopener noreferrer">Jabatan Perdana Menteri holiday tables</a>. Last updated <span id="checked"></span>.</p>
+      <p>School holidays: <a id="school-source-link" href="https://www.moe.gov.my/kalendar-akademik-semasa" target="_blank" rel="noopener noreferrer">Kementerian Pendidikan Malaysia academic calendar</a>. Last updated <span id="school-checked"></span>. A year KPM has not published shows “Not announced yet”.</p>
+      <p>Lunar dates and festival marks come from this browser's Chinese calendar. Qingming and Dongzhi use published solar-term dates for 2026 to 2028.</p>
       <p>Tentative dates depend on moon sighting or the official notice and can move.</p>
     </section>
   </main>

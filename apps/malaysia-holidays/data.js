@@ -12,6 +12,88 @@
       { year: 2026, url: 'https://www.kabinet.gov.my/storage/2025/08/HKA-2026.pdf' },
       { year: 2027, url: 'https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf' }
     ],
+    // School holidays, copied from the official KPM academic calendars
+    // (Lampiran A and B). checked: the date the MOE page and PDFs were read.
+    // The 2026 and 2027 KPM tables put Kedah, Kelantan and Terengganu in
+    // Kumpulan A and Johor in Kumpulan B. The app's switch follows the
+    // approved request: A = Johor, Kedah, Kelantan, Terengganu; B = the rest.
+    school: {
+      source: 'https://www.moe.gov.my/kalendar-akademik-semasa',
+      checked: '2026-12-15',
+      files: [
+        { year: 2026, url: 'https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf' },
+        { year: 2027, url: 'https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf' }
+      ],
+      groups: {
+        A: ['jhr', 'kdh', 'ktn', 'trg'],
+        B: ['mlk', 'nsn', 'phg', 'png', 'prk', 'pls', 'sbh', 'swk', 'sgr', 'kul', 'lbn', 'pjy']
+      },
+      // 2028: no KPM calendar on the source page when checked.
+      years: {
+        2026: {
+          A: [
+            { n: 'Term 1 break', s: '2026-03-20', e: '2026-03-28' },
+            { n: 'Mid-year break', s: '2026-05-22', e: '2026-06-06' },
+            { n: 'Term 2 break', s: '2026-08-28', e: '2026-09-05' },
+            { n: 'Year-end break', s: '2026-12-04', e: '2026-12-31' }
+          ],
+          B: [
+            { n: 'Term 1 break', s: '2026-03-21', e: '2026-03-29' },
+            { n: 'Mid-year break', s: '2026-05-23', e: '2026-06-07' },
+            { n: 'Term 2 break', s: '2026-08-29', e: '2026-09-06' },
+            { n: 'Year-end break', s: '2026-12-05', e: '2026-12-31' }
+          ]
+        },
+        2027: {
+          A: [
+            { n: 'Term 1 break', s: '2027-03-05', e: '2027-03-13' },
+            { n: 'Mid-year break', s: '2027-05-21', e: '2027-06-05' },
+            { n: 'Term 2 break', s: '2027-08-27', e: '2027-09-04' },
+            { n: 'Year-end break', s: '2027-12-03', e: '2027-12-31' }
+          ],
+          B: [
+            { n: 'Term 1 break', s: '2027-03-06', e: '2027-03-14' },
+            { n: 'Mid-year break', s: '2027-05-22', e: '2027-06-06' },
+            { n: 'Term 2 break', s: '2027-08-28', e: '2027-09-05' },
+            { n: 'Year-end break', s: '2027-12-04', e: '2027-12-31' }
+          ]
+        },
+        2028: null
+      }
+    },
+    // Lunar festivals from the Chinese calendar. Solar terms are fixed dates
+    // for 2026-2028, read from the sources below (Malaysia dates).
+    lunarFestivals: [
+      { m: 1, d: 1, n: 'Chinese New Year' },
+      { m: 1, d: 15, n: 'Chap Goh Mei' },
+      { m: 5, d: 5, n: 'Dragon Boat Festival' },
+      { m: 7, d: 15, n: 'Hungry Ghost Festival' },
+      { m: 8, d: 15, n: 'Mid-Autumn Festival' }
+    ],
+    solarTerms: {
+      checked: '2026-12-15',
+      sources: [
+        'https://www.timeanddate.com/holidays/china/qing-ming-jie',
+        'https://www.timeanddate.com/holidays/china/2028',
+        'https://www.timeanddate.com/calendar/winter-solstice.html',
+        'https://calendarhours.com/winter-2027/',
+        'https://calendarhours.com/winter-2028/'
+      ],
+      dates: {
+        2026: [
+          { d: '2026-04-05', n: 'Qingming' },
+          { d: '2026-12-22', n: 'Dongzhi' }
+        ],
+        2027: [
+          { d: '2027-04-05', n: 'Qingming' },
+          { d: '2027-12-22', n: 'Dongzhi' }
+        ],
+        2028: [
+          { d: '2028-04-04', n: 'Qingming' },
+          { d: '2028-12-21', n: 'Dongzhi' }
+        ]
+      }
+    },
     states: [{"id":"jhr","name":"Johor","weekend":[0,6]},{"id":"kdh","name":"Kedah","weekend":[5,6]},{"id":"ktn","name":"Kelantan","weekend":[5,6]},{"id":"mlk","name":"Melaka","weekend":[0,6]},{"id":"nsn","name":"Negeri Sembilan","weekend":[0,6]},{"id":"phg","name":"Pahang","weekend":[0,6]},{"id":"png","name":"Pulau Pinang","weekend":[0,6]},{"id":"prk","name":"Perak","weekend":[0,6]},{"id":"pls","name":"Perlis","weekend":[0,6]},{"id":"sbh","name":"Sabah","weekend":[0,6]},{"id":"swk","name":"Sarawak","weekend":[0,6]},{"id":"sgr","name":"Selangor","weekend":[0,6]},{"id":"trg","name":"Terengganu","weekend":[5,6]},{"id":"kul","name":"Kuala Lumpur","weekend":[0,6]},{"id":"lbn","name":"Labuan","weekend":[0,6]},{"id":"pjy","name":"Putrajaya","weekend":[0,6]}],
     holidays: [
       { d: '2026-01-01', n: "New Year", s: "all", t: false },
