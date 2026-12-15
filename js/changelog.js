@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.6.0', date: '2026-12-15', items: ['New: Kiro Glide, a tap-to-flap ghost game that keeps your best score on this device.'] },
   { version: 'v0.5.0', date: '2026-12-15', items: ['New: a Join us link and a home-screen guide for iPhone and Android in the footer.'] },
   { version: 'v0.4.0', date: '2026-12-15', items: ['New: Rewind Runner, a short offline platform course with a time-rewind gate puzzle.'] },
   { version: 'v0.3.1', date: '2026-12-14', items: ['Wording: the offline note now says Ready to use offline.'] },
@@ -15,7 +16,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.5.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.6.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);
