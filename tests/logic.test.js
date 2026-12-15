@@ -49,10 +49,11 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.8.0');
+  assert.equal(CACHE_VERSION, 'v0.8.1');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.8.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Malaysia Holidays/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.8.1');
+  assert.ok(Changelog.list[0].items.some((item) => /New app icon/.test(item)));
+  assert.ok(Changelog.list.some((rel) => rel.version === 'v0.8.0' && rel.items.some((item) => /Malaysia Holidays/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.7.0' && rel.items.some((item) => /moving platforms/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.6.0' && rel.items.some((item) => /Kiro Glide/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.5.0' && rel.items.some((item) => /home-screen guide/.test(item))));
@@ -81,6 +82,12 @@ test('every precached file exists and the cache is versioned', () => {
     const file = p.endsWith('/') ? path.join(ROOT, p, 'index.html') : path.join(ROOT, p);
     assert.ok(fs.existsSync(file), p + ' exists');
   }
+  for (const icon of fs.readdirSync(path.join(ROOT, 'icons'))) {
+    assert.ok(list.includes('./icons/' + icon), icon + ' is precached');
+  }
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.name, 'Community Apps');
+  assert.equal(manifest.short_name, 'Community Apps');
   assert.match(SW, /community-apps-my-/);
   assert.doesNotMatch(SW, /offline-games/);
 });

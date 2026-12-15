@@ -1,6 +1,6 @@
 {
   "name": "Community Apps",
-  "short_name": "Apps",
+  "short_name": "Community Apps",
   "description": "Small offline mini-apps requested by the community.",
   "start_url": "./",
   "scope": "./",
