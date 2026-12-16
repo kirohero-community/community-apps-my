@@ -50,6 +50,27 @@ test('search and autocomplete match English and Malay names', () => {
   assert.ok(L.search('nasi', 3).length <= 3, 'limit is respected');
 });
 
+test('snack search understands brands, apostrophes and common words', () => {
+  const names = (q) => L.search(q, 50).map((i) => i.name);
+  assert.ok(names('mister potato').includes('Keropok Ubi Kentang (Potato Chips)'));
+  assert.ok(names('lays').includes('Keropok Ubi Kentang (Potato Chips)'));
+  assert.ok(names('lay\'s').includes('Keropok Ubi Kentang (Potato Chips)'));
+  assert.ok(names('potato chips').includes('Keropok Ubi Kentang (Potato Chips)'));
+  assert.ok(names('jacobs').includes('Biskut Krim Kraker (Cream Crackers)'));
+  assert.ok(names('jacob\'s').includes('Biskut Krim Kraker (Cream Crackers)'));
+  assert.ok(names('hup seng').includes('Biskut Krim Kraker (Cream Crackers)'));
+  assert.ok(names('marie').includes('Biskut Marie (Marie Biscuits)'));
+  const kerepek = L.search('kerepek', 50);
+  assert.ok(kerepek.length >= 8, 'the generic word finds every chip-like snack');
+  assert.ok(kerepek.every((i) => (i.name + ' ' + i.aliases.join(' ')).toLowerCase().includes('kerepek')));
+});
+
+test('the snack list has at least 70 sourced items', () => {
+  const snacks = Data.items.filter((i) => i.type === 'snack');
+  assert.ok(Data.items.length >= 149, 'at least 149 sourced items');
+  assert.ok(snacks.length >= 70, 'at least 70 snacks');
+});
+
 test('Low, Medium and High cut-offs use the published edges', () => {
   assert.equal(L.band('sodium', 140), 'Low');
   assert.equal(L.band('sodium', 141), 'Medium');

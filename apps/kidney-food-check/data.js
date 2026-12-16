@@ -483,8 +483,12 @@
     },
     {
       "id": "myfcd-50",
-      "name": "Biskut Krim Kraker",
+      "name": "Biskut Krim Kraker (Cream Crackers)",
       "aliases": [
+        "Hup Seng",
+        "Jacob's",
+        "Jacobs",
+        "biskut kering",
         "biskut krim kraker",
         "cream cracker",
         "Biskut krim kraker",
@@ -1319,8 +1323,14 @@
     },
     {
       "id": "myfcd-77",
-      "name": "Keropok Ubi Kentang",
+      "name": "Keropok Ubi Kentang (Potato Chips)",
       "aliases": [
+        "Mister Potato",
+        "Lay's",
+        "Lays",
+        "Pringles",
+        "kerepek kentang",
+        "kerepek",
         "keropok ubi",
         "potato chips",
         "chips",
@@ -2498,6 +2508,7 @@
       "id": "myfcd-15",
       "name": "Snek Jagung Ayam",
       "aliases": [
+        "kerepek",
         "snek jagung",
         "chicken corn snack",
         "Snek jagung berperisa ayam",
@@ -2524,6 +2535,7 @@
       "id": "myfcd-17",
       "name": "Snek Jagung Coklat",
       "aliases": [
+        "kerepek",
         "snek jagung",
         "chocolate corn stick",
         "Snek jagung berperisa coklat",
@@ -2550,6 +2562,7 @@
       "id": "myfcd-14",
       "name": "Snek Jagung Keju",
       "aliases": [
+        "kerepek",
         "snek jagung",
         "cheese corn snack",
         "Snek jagung berperisa keju",
@@ -2873,6 +2886,1001 @@
         "url": "https://web.archive.org/web/20210425151857/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/717-yau-car-kue.html.tmp",
         "officialUrl": "https://myfcd.moh.gov.my/",
         "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-53",
+      "name": "Biskut Lemon Puff (Lemon Puff Biscuits)",
+      "aliases": [
+        "biskut lemon puff",
+        "lemon puff",
+        "biscuit lemon puff"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 140,
+        "potassium": 51,
+        "phosphorus": 70,
+        "protein": 4.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "101043",
+        "url": "https://web.archive.org/web/20210423210239/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/53-biscuit%2c-lemon-puff-(biskut-_lemon-puff_).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-57",
+      "name": "Biskut Savoury (Savoury Biscuits)",
+      "aliases": [
+        "biskut savoury",
+        "savoury biscuits",
+        "biskut masin"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 260,
+        "potassium": 140,
+        "phosphorus": 78,
+        "protein": 5.7
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "101047",
+        "url": "https://web.archive.org/web/20210423210252/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/57-biscuit%2c-savoury-(biskut-_savoury_).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-58",
+      "name": "Biskut Sultana (Sultana Biscuits)",
+      "aliases": [
+        "biskut sultana",
+        "sultana biscuits",
+        "biskut kismis"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 190,
+        "potassium": 30,
+        "phosphorus": 68,
+        "protein": 6.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "101048",
+        "url": "https://web.archive.org/web/20210423210300/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/58-biscuit%2c-sultana-(biskut-sultana).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-103",
+      "name": "Ngor Hiang (Spiced Bean Curd Roll)",
+      "aliases": [
+        "ngor hiang",
+        "ngoh hiang",
+        "spiced bean curd",
+        "tau kua"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 193,
+        "potassium": 60,
+        "phosphorus": 186,
+        "protein": 14.7
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "103018",
+        "url": "https://web.archive.org/web/20200423140229/http://myfcd.moh.gov.my:80/index.php/1997-food-compositon-database/103-soya-bean-curd,-spiced-(ngor-hiong-tau-kua).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-721",
+      "name": "Cokodok Pisang (Banana Fritters)",
+      "aliases": [
+        "cokodok pisang",
+        "banana fritters",
+        "cokodok",
+        "pisang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 75,
+        "potassium": 162,
+        "phosphorus": 45,
+        "protein": 3.9
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213003",
+        "url": "https://web.archive.org/web/20210425151910/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/721-cokodok-pisang.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-722",
+      "name": "Cucur Badak",
+      "aliases": [
+        "cucur badak",
+        "cucur",
+        "fritters"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 369,
+        "potassium": 289,
+        "phosphorus": 59,
+        "protein": 5.5
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213004",
+        "url": "https://web.archive.org/web/20210425151914/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/722-cucur-badak.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-725",
+      "name": "Kerepek Ubi Kayu (Cassava Chips)",
+      "aliases": [
+        "kerepek ubi kayu",
+        "cassava chips",
+        "kerepek",
+        "ubi kayu"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 50,
+        "potassium": 288,
+        "phosphorus": 44,
+        "protein": 2.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213007",
+        "url": "https://web.archive.org/web/20210425151928/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/725-kerepek-ubi-kayu.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-726",
+      "name": "Kuih Bangkit (Tapioca Cookies)",
+      "aliases": [
+        "kuih bangkit",
+        "tapioca cookies",
+        "kuih",
+        "bangkit"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 280,
+        "potassium": 80,
+        "phosphorus": 26,
+        "protein": 0.8
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213008",
+        "url": "https://web.archive.org/web/20210425151932/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/726-kuih-bangkit.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-727",
+      "name": "Kuih Bangkit Sagu (Sago Cookies)",
+      "aliases": [
+        "kuih bangkit sagu",
+        "sago cookies",
+        "kuih",
+        "bangkit sagu"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 104,
+        "potassium": 84,
+        "phosphorus": 110,
+        "protein": 2.8
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213009",
+        "url": "https://web.archive.org/web/20210425151936/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/727-kuih-bangkit-sagu.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-728",
+      "name": "Kuih Kacang",
+      "aliases": [
+        "kuih kacang",
+        "kuih",
+        "peanut kuih"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 110,
+        "potassium": 84,
+        "phosphorus": 121,
+        "protein": 8.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213010",
+        "url": "https://web.archive.org/web/20210425151940/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/728-kuih-kacang.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-729",
+      "name": "Kuih Kastard Jagung (Corn Custard Kuih)",
+      "aliases": [
+        "kuih kastard jagung",
+        "corn custard",
+        "kuih",
+        "kastard jagung"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 46,
+        "potassium": 35,
+        "phosphorus": 13,
+        "protein": 0.6
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213011",
+        "url": "https://web.archive.org/web/20210425151945/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/729-kuih-kastard-jagung.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-730",
+      "name": "Kuih Kasturi",
+      "aliases": [
+        "kuih kasturi",
+        "kuih",
+        "kasturi"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 95,
+        "potassium": 185,
+        "phosphorus": 110,
+        "protein": 6.9
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213012",
+        "url": "https://web.archive.org/web/20210425151950/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/730-kuih-kasturi.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-731",
+      "name": "Kuih Sagu (Sago Kuih)",
+      "aliases": [
+        "kuih sagu",
+        "sago kuih",
+        "kuih",
+        "sagu"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 20,
+        "potassium": 19,
+        "phosphorus": 8,
+        "protein": 0.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213013",
+        "url": "https://web.archive.org/web/20210425151955/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/731-kuih-sagu.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-732",
+      "name": "Kuih Talam Ubi Kayu (Cassava Layer Kuih)",
+      "aliases": [
+        "kuih talam ubi kayu",
+        "kuih talam",
+        "kuih",
+        "ubi kayu"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 16,
+        "potassium": 17,
+        "phosphorus": 14,
+        "protein": 1.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213014",
+        "url": "https://web.archive.org/web/20210425152000/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/732-kuih-talam-ubi-kayu.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-733",
+      "name": "Kuih Telur Labah",
+      "aliases": [
+        "kuih telur labah",
+        "kuih",
+        "telur labah"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 70,
+        "potassium": 60,
+        "phosphorus": 21,
+        "protein": 2.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213015",
+        "url": "https://web.archive.org/web/20210425152005/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/733-kuih-telur-labah.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-735",
+      "name": "Lengat Pisang",
+      "aliases": [
+        "lengat pisang",
+        "lengat",
+        "pisang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 343,
+        "potassium": 168,
+        "phosphorus": 43,
+        "protein": 3.9
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213017",
+        "url": "https://web.archive.org/web/20210425152013/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/735-lengat-pisang.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-736",
+      "name": "Lepat Pisang (Banana Glutinous Rice)",
+      "aliases": [
+        "lepat pisang",
+        "lepat",
+        "pisang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 72,
+        "potassium": 1,
+        "phosphorus": 30,
+        "protein": 2.9
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213018",
+        "url": "https://web.archive.org/web/20210425152017/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/736-lepat-pisang.html.tmp",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-741",
+      "name": "Pisang Goreng (Fried Banana)",
+      "aliases": [
+        "pisang goreng",
+        "fried banana",
+        "banana fritters",
+        "pisang",
+        "goreng pisang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 83,
+        "potassium": 185,
+        "phosphorus": 32,
+        "protein": 2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213023",
+        "url": "https://web.archive.org/web/20210425152044/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/741-pisang-goreng.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-743",
+      "name": "Putu Kacang",
+      "aliases": [
+        "putu kacang",
+        "putu",
+        "kacang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 26,
+        "potassium": 434,
+        "phosphorus": 181,
+        "protein": 16.9
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213025",
+        "url": "https://web.archive.org/web/20210425152052/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/743-putu-kacang.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-745",
+      "name": "Popia Goreng (Fried Spring Roll)",
+      "aliases": [
+        "popia goreng",
+        "fried spring roll",
+        "popia",
+        "spring roll"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 389,
+        "potassium": 154,
+        "phosphorus": 58,
+        "protein": 3.5
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213027",
+        "url": "https://web.archive.org/web/20210425152100/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/745-spring-roll-fried-popia-goreng.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-746",
+      "name": "Vadai Kacang Dal Kuning (Yellow Lentil Fritters)",
+      "aliases": [
+        "vadai kacang dal kuning",
+        "vadai",
+        "yellow lentil fritters",
+        "kacang dal"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 450,
+        "potassium": 31,
+        "phosphorus": 302,
+        "protein": 13.6
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213028",
+        "url": "https://web.archive.org/web/20210425152105/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/746-vadai-kacang-dal-kuning.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-747",
+      "name": "Vadai Kacang Hitam (Black Gram Fritters)",
+      "aliases": [
+        "vadai kacang hitam",
+        "vadai",
+        "black gram fritters",
+        "kacang hitam"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 324,
+        "potassium": 28,
+        "phosphorus": 205,
+        "protein": 10.5
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "213029",
+        "url": "https://web.archive.org/web/20210425152109/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/747-vadai-kacang-hitam.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "usda-168849",
+      "name": "Kerepek Pisang (Banana Chips)",
+      "aliases": [
+        "kerepek pisang",
+        "banana chips",
+        "kerepek",
+        "pisang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 6,
+        "potassium": 536,
+        "phosphorus": 56,
+        "protein": 2.3
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "168849",
+        "url": "https://fdc.nal.usda.gov/food-details/168849/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, banana chips; 100 g from SR Legacy; values per 100 g: sodium 6 mg, potassium 536 mg, phosphorus 56 mg, protein 2.3 g"
+      }
+    },
+    {
+      "id": "usda-173142",
+      "name": "Kerepek Pisang Raja (Plantain Chips)",
+      "aliases": [
+        "kerepek plantain",
+        "plantain chips",
+        "kerepek",
+        "pisang raja"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 202,
+        "potassium": 786,
+        "phosphorus": 78,
+        "protein": 2.28
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "173142",
+        "url": "https://fdc.nal.usda.gov/food-details/173142/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, plantain chips, salted; 100 g from SR Legacy; values per 100 g: sodium 202 mg, potassium 786 mg, phosphorus 78 mg, protein 2.28 g"
+      }
+    },
+    {
+      "id": "usda-173160",
+      "name": "Keropok Udang (Shrimp Crackers)",
+      "aliases": [
+        "keropok udang",
+        "shrimp cracker",
+        "prawn crackers",
+        "keropok",
+        "udang",
+        "kerepek"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 571,
+        "potassium": 193,
+        "phosphorus": 191,
+        "protein": 7.14
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "173160",
+        "url": "https://fdc.nal.usda.gov/food-details/173160/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, shrimp cracker; 100 g from SR Legacy; values per 100 g: sodium 571 mg, potassium 193 mg, phosphorus 191 mg, protein 7.14 g"
+      }
+    },
+    {
+      "id": "usda-170246",
+      "name": "Popcorn Tawar (Air-popped Popcorn)",
+      "aliases": [
+        "popcorn",
+        "pop corn",
+        "popcorn tawar",
+        "air popped popcorn"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 4,
+        "potassium": 301,
+        "phosphorus": 300,
+        "protein": 12
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "170246",
+        "url": "https://fdc.nal.usda.gov/food-details/170246/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, popcorn, air-popped (Unsalted); 100 g from SR Legacy; values per 100 g: sodium 4 mg, potassium 301 mg, phosphorus 300 mg, protein 12 g"
+      }
+    },
+    {
+      "id": "usda-168865",
+      "name": "Kerepek Keladi (Taro Chips)",
+      "aliases": [
+        "kerepek keladi",
+        "taro chips",
+        "kerepek",
+        "keladi"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 342,
+        "potassium": 755,
+        "phosphorus": 131,
+        "protein": 2.3
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "168865",
+        "url": "https://fdc.nal.usda.gov/food-details/168865/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, taro chips; 100 g from SR Legacy; values per 100 g: sodium 342 mg, potassium 755 mg, phosphorus 131 mg, protein 2.3 g"
+      }
+    },
+    {
+      "id": "usda-174783",
+      "name": "Kerepek Ubi Keledek (Sweet Potato Chips)",
+      "aliases": [
+        "kerepek ubi keledek",
+        "sweet potato chips",
+        "kerepek",
+        "ubi keledek"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 35,
+        "potassium": 925,
+        "phosphorus": 145,
+        "protein": 2.94
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174783",
+        "url": "https://fdc.nal.usda.gov/food-details/174783/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, sweet potato chips, unsalted; 100 g from SR Legacy; values per 100 g: sodium 35 mg, potassium 925 mg, phosphorus 145 mg, protein 2.94 g"
+      }
+    },
+    {
+      "id": "usda-167950",
+      "name": "Kacang Jagung (Corn Nuts)",
+      "aliases": [
+        "kacang jagung",
+        "cornnuts",
+        "corn nuts",
+        "kacang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 564,
+        "potassium": 278,
+        "phosphorus": 275,
+        "protein": 8.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "167950",
+        "url": "https://fdc.nal.usda.gov/food-details/167950/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "Snacks, KRAFT, CORNNUTS, plain; 100 g from SR Legacy; values per 100 g: sodium 564 mg, potassium 278 mg, phosphorus 275 mg, protein 8.5 g"
+      }
+    },
+    {
+      "id": "usda-167966",
+      "name": "Kerepek Beras (Rice Crackers)",
+      "aliases": [
+        "kerepek beras",
+        "rice crackers",
+        "rice cracker",
+        "kerepek",
+        "beras"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 166,
+        "potassium": 290,
+        "phosphorus": 360,
+        "protein": 8.2
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "167966",
+        "url": "https://fdc.nal.usda.gov/food-details/167966/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Snacks, rice cracker brown rice, plain; 100 g from SR Legacy; values per 100 g: sodium 166 mg, potassium 290 mg, phosphorus 360 mg, protein 8.2 g"
+      }
+    },
+    {
+      "id": "usda-174984",
+      "name": "Biskut Kraker Mentega Kacang (Peanut Butter Sandwich Crackers)",
+      "aliases": [
+        "peanut butter crackers",
+        "peanut butter cracker",
+        "biskut mentega kacang",
+        "cracker"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 801,
+        "potassium": 215,
+        "phosphorus": 274,
+        "protein": 11.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174984",
+        "url": "https://fdc.nal.usda.gov/food-details/174984/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Crackers, standard snack-type, sandwich, with peanut butter filling; 100 g from SR Legacy; values per 100 g: sodium 801 mg, potassium 215 mg, phosphorus 274 mg, protein 11.5 g"
+      }
+    },
+    {
+      "id": "usda-174983",
+      "name": "Biskut Kraker Keju (Cheese Sandwich Crackers)",
+      "aliases": [
+        "cheese crackers",
+        "cheese cracker",
+        "biskut keju",
+        "cracker"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 978,
+        "potassium": 429,
+        "phosphorus": 406,
+        "protein": 9.3
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174983",
+        "url": "https://fdc.nal.usda.gov/food-details/174983/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Crackers, standard snack-type, sandwich, with cheese filling; 100 g from SR Legacy; values per 100 g: sodium 978 mg, potassium 429 mg, phosphorus 406 mg, protein 9.3 g"
+      }
+    },
+    {
+      "id": "usda-171867",
+      "name": "Biskut Marie (Marie Biscuits)",
+      "aliases": [
+        "biskut marie",
+        "marie biscuit",
+        "marie",
+        "biskut manis"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 370,
+        "potassium": 307,
+        "phosphorus": 193,
+        "protein": 7.05
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "171867",
+        "url": "https://fdc.nal.usda.gov/food-details/171867/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, Marie biscuit; 100 g from SR Legacy; values per 100 g: sodium 370 mg, potassium 307 mg, phosphorus 193 mg, protein 7.05 g"
+      }
+    },
+    {
+      "id": "usda-174973",
+      "name": "Wafer Vanila (Vanilla Wafers)",
+      "aliases": [
+        "wafer",
+        "vanilla wafers",
+        "wafer vanila",
+        "biskut wafer"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 388,
+        "potassium": 97,
+        "phosphorus": 104,
+        "protein": 5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174973",
+        "url": "https://fdc.nal.usda.gov/food-details/174973/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, vanilla wafers, lower fat; 100 g from SR Legacy; values per 100 g: sodium 388 mg, potassium 97 mg, phosphorus 104 mg, protein 5 g"
+      }
+    },
+    {
+      "id": "usda-172714",
+      "name": "Wafer Coklat (Chocolate Wafers)",
+      "aliases": [
+        "wafer coklat",
+        "chocolate wafers",
+        "wafer",
+        "coklat"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 580,
+        "potassium": 210,
+        "phosphorus": 132,
+        "protein": 6.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "172714",
+        "url": "https://fdc.nal.usda.gov/food-details/172714/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, chocolate wafers; 100 g from SR Legacy; values per 100 g: sodium 580 mg, potassium 210 mg, phosphorus 132 mg, protein 6.6 g"
+      }
+    },
+    {
+      "id": "usda-167587",
+      "name": "Coklat Susu (Milk Chocolate)",
+      "aliases": [
+        "coklat susu",
+        "milk chocolate",
+        "coklat",
+        "chocolate"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 79,
+        "potassium": 372,
+        "phosphorus": 208,
+        "protein": 7.65
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "167587",
+        "url": "https://fdc.nal.usda.gov/food-details/167587/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Candies, milk chocolate; 100 g from SR Legacy; values per 100 g: sodium 79 mg, potassium 372 mg, phosphorus 208 mg, protein 7.65 g"
+      }
+    },
+    {
+      "id": "usda-174261",
+      "name": "Kacang Tanah Goreng (Oil-roasted Peanuts)",
+      "aliases": [
+        "kacang tanah goreng",
+        "kacang tanah",
+        "oil roasted peanuts",
+        "peanuts",
+        "kacang"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 320,
+        "potassium": 726,
+        "phosphorus": 397,
+        "protein": 28
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174261",
+        "url": "https://fdc.nal.usda.gov/food-details/174261/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Peanuts, all types, oil-roasted, with salt; 100 g from SR Legacy; values per 100 g: sodium 320 mg, potassium 726 mg, phosphorus 397 mg, protein 28 g"
+      }
+    },
+    {
+      "id": "usda-174957",
+      "name": "Biskut Graham (Graham Crackers)",
+      "aliases": [
+        "biskut graham",
+        "graham crackers",
+        "graham",
+        "cracker"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 516,
+        "potassium": 170,
+        "phosphorus": 185,
+        "protein": 6.69
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174957",
+        "url": "https://fdc.nal.usda.gov/food-details/174957/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, graham crackers, plain or honey (includes cinnamon); 100 g from SR Legacy; values per 100 g: sodium 516 mg, potassium 170 mg, phosphorus 185 mg, protein 6.69 g"
+      }
+    },
+    {
+      "id": "usda-168014",
+      "name": "Biskut Haiwan (Animal Crackers)",
+      "aliases": [
+        "biskut haiwan",
+        "animal crackers",
+        "animal cracker",
+        "biskut"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 335,
+        "potassium": 100,
+        "phosphorus": 114,
+        "protein": 6.9
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "168014",
+        "url": "https://fdc.nal.usda.gov/food-details/168014/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, animal crackers (includes arrowroot, tea biscuits); 100 g from SR Legacy; values per 100 g: sodium 335 mg, potassium 100 mg, phosphorus 114 mg, protein 6.9 g"
+      }
+    },
+    {
+      "id": "usda-174956",
+      "name": "Biskut Halia (Ginger Snaps)",
+      "aliases": [
+        "biskut halia",
+        "ginger snaps",
+        "ginger biscuits",
+        "biskut"
+      ],
+      "type": "snack",
+      "serving": "100 g",
+      "values": {
+        "sodium": 555,
+        "potassium": 346,
+        "phosphorus": 83,
+        "protein": 5.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174956",
+        "url": "https://fdc.nal.usda.gov/food-details/174956/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Cookies, gingersnaps; 100 g from SR Legacy; values per 100 g: sodium 555 mg, potassium 346 mg, phosphorus 83 mg, protein 5.6 g"
       }
     }
   ]
