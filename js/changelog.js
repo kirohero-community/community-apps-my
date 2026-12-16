@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
+  { version: 'v0.20.0', date: '2026-12-16', items: ['New: Kiro Haunted House. Build a friendly haunted house on an isometric floor with 15 spooky props, or make a random house. Your house stays on this device.'] },
   { version: 'v0.19.0', date: '2026-12-15', items: ['New: Event Contacts. Save people you meet by event, with notes, tags and follow-up dates. Search, filter, back up and restore your data. Everything stays on this device.'] },
   { version: 'v0.18.0', date: '2026-12-15', items: ['New: Bill Split. Split a makan bill by total or by item, with service charge, SST and 5 sen rounding. Your last rates stay on this device.'] },
   { version: 'v0.17.0', date: '2026-12-15', items: ['New: Cheer Cards. Make a birthday card or a calm remembrance card with our own pictures, then save it to your phone to share. Everything stays on this device.'] },
@@ -31,7 +32,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.19.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.20.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);

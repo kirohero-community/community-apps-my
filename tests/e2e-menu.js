@@ -45,8 +45,8 @@ function check(ok, msg) {
   check(await page.isVisible('#mine-empty') && (await page.getAttribute('#mine-empty a', 'href')) === ISSUE, 'My apps has a friendly empty state and New app link');
   check(await page.isVisible('#add-more') === false && await page.isVisible('#mine-edit') === false, 'empty My apps hides Add and Edit');
   check(!(await page.isVisible('#today')) && !(await page.isVisible('#continue-wrap')), 'no Today or Continue with no apps');
-  check((await page.locator('#mine-list a').count()) === 0 && Menu.GAMES.length === 10 && Menu.GAMES[9].id === 'event-contacts',
-    'My apps starts empty and all ten apps are registered');
+  check((await page.locator('#mine-list a').count()) === 0 && Menu.GAMES.length === 11 && Menu.GAMES[10].id === 'kiro-haunted-house',
+    'My apps starts empty and all eleven apps are registered');
 
   await page.click('#tab-cats');
   check(page.url().endsWith('#categories') && await page.isVisible('#view-cats') && !(await page.isVisible('#view-mine')), 'Categories opens at #categories');
@@ -72,12 +72,12 @@ function check(ok, msg) {
     return { scope: reg.scope, names, keys: (await cache.keys()).map((r) => r.url) };
   });
   check(swInfo.scope === BASE, 'service worker scope is the site root: ' + swInfo.scope);
-  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.19.0', 'one versioned cache: ' + swInfo.names.join(','));
+  check(swInfo.names.length === 1 && swInfo.names[0] === 'community-apps-my-v0.20.0', 'one versioned cache: ' + swInfo.names.join(','));
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const precache = JSON.parse(swSrc.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
   const missing = precache.map((p) => new URL(p, BASE).href).filter((u) => !swInfo.keys.includes(u));
   check(missing.length === 0, `all ${precache.length} precache entries are cached` + (missing.length ? ': ' + missing : ''));
-  check(await page.textContent('#app-version') === 'Version v0.19.0', 'footer shows version 0.19.0');
+  check(await page.textContent('#app-version') === 'Version v0.20.0', 'footer shows version 0.20.0');
 
   const JOIN = 'https://github.com/kirohero-community/community-apps-my/issues';
   const join = await page.$eval('#join-us', (a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') }));
