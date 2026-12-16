@@ -19,7 +19,7 @@
 
   function fold(text) {
     return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, ' ').trim();
+      .replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   function termsFor(item) {

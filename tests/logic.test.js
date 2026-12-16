@@ -65,9 +65,9 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.21.0');
+  assert.equal(CACHE_VERSION, 'v0.22.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.21.0');
+  assert.equal(Changelog.list[0].version, 'v0.22.0');
   assert.ok(Changelog.list[0].items.some((item) => /Kidney Food Check/.test(item)));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.20.1' && rel.items.some((item) => /Shorter intro line/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.20.0' && rel.items.some((item) => /Kiro Haunted House/.test(item))));
