@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.20.1';
+const CACHE_VERSION = 'v0.21.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -87,7 +87,13 @@ const PRECACHE = [
   './apps/kiro-haunted-house/template.css',
   './apps/kiro-haunted-house/logic.js',
   './apps/kiro-haunted-house/art.js',
-  './apps/kiro-haunted-house/app.js'
+  './apps/kiro-haunted-house/app.js',
+  './apps/kidney-food-check/',
+  './apps/kidney-food-check/index.html',
+  './apps/kidney-food-check/template.css',
+  './apps/kidney-food-check/data.js',
+  './apps/kidney-food-check/logic.js',
+  './apps/kidney-food-check/app.js'
 ];
 
 self.addEventListener('install', (event) => {

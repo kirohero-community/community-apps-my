@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kidney Food Check</title>
+  <meta name="description" content="Look up common Malaysian foods, drinks and snacks with Low, Medium and High marks per serving for sodium, potassium, phosphorus and protein. Works offline.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Kidney Food Check</h1>
+    <span></span>
+  </header>
+  <main class="kfc">
+    <p class="lede">Search Malaysian foods, drinks and snacks. Marks are per serving.</p>
+    <div class="search-box">
+      <label for="search">Food or drink name</label>
+      <div class="combo">
+        <input id="search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="search-help" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try nasi lemak or kuih">
+        <ul id="suggestions" role="listbox" aria-label="Matching foods" hidden></ul>
+      </div>
+      <p class="help" id="search-help">Type at least one letter. Use the arrow keys to choose, then Enter.</p>
+    </div>
+    <fieldset class="mode">
+      <legend>Show the Avoid mark for</legend>
+      <label class="choice"><input type="radio" name="mode" value="nonDialysis" checked> Not on dialysis</label>
+      <label class="choice"><input type="radio" name="mode" value="dialysis"> On dialysis</label>
+    </fieldset>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <section id="result" class="result" aria-label="Food result" hidden></section>
+    <details class="about" id="about">
+      <summary>About, sources and cut-offs</summary>
+      <div class="about-body">
+        <p>This is a general guide for adults with kidney disease. Food lists and nutrient values are baked into this app, so it sends nothing and works offline. It does not save your searches.</p>
+        <h2>Cut-offs per serving</h2>
+        <p id="cutoff-source"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Nutrient</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th></tr></thead>
+            <tbody id="cutoff-rows"></tbody>
+          </table>
+        </div>
+        <p>Protein has two scales. The dialysis scale is double the American Kidney Fund scale because KDOQI 2020 suggests about twice as much protein on dialysis (1.0 to 1.2 g/kg/day) as before dialysis (0.55 to 0.60 g/kg/day). A High protein value in the dialysis view still marks Avoid, so a very large protein serving is not recommended.</p>
+        <h2>Food values and sources</h2>
+        <p id="food-source"></p>
+        <p>Most foods use a 100 g edible portion, so their serving is 100 g. Any other serving is shown on the result. The data file lists each food's source page and food id for checking. Items without official values are left out.</p>
+        <p class="disclaimer">General guide only. Ask your doctor or dietitian.</p>
+      </div>
+    </details>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>
