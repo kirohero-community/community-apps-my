@@ -65,6 +65,11 @@ async function choose(page, query, name) {
   check((await page.textContent('#status')).includes('Nasi Lemak'), 'the result is announced');
   check(await page.getAttribute('#search', 'role') === 'combobox' && await page.getAttribute('#search', 'aria-expanded') === 'false', 'accessible combobox closes after a pick');
 
+  await choose(page, 'spinach', 'Bayam (Spinach)');
+  check(await page.textContent('#result h2') === 'Bayam (Spinach)', 'raw search finds Bayam (Spinach)');
+  check((await page.textContent('#result .meta')).includes('Raw ingredient'), 'raw item shows the Raw ingredient type');
+  check((await page.textContent('#result .source')).includes('MyFCD'), 'raw item shows its official source');
+
   await choose(page, 'mee goreng', 'Mee Goreng');
   check(await page.locator('#result .badge').textContent() === 'Avoid', 'a High nutrient marks Mee Goreng Avoid');
   const altButtons = page.locator('#result .alternatives button');

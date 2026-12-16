@@ -67,8 +67,36 @@ test('snack search understands brands, apostrophes and common words', () => {
 
 test('the snack list has at least 70 sourced items', () => {
   const snacks = Data.items.filter((i) => i.type === 'snack');
-  assert.ok(Data.items.length >= 149, 'at least 149 sourced items');
+  assert.ok(Data.items.length >= 191, 'at least 191 sourced items');
   assert.ok(snacks.length >= 70, 'at least 70 snacks');
+});
+
+test('the raw ingredient group has 42 items with official values', () => {
+  const count = (type) => Data.items.filter((i) => i.type === type).length;
+  assert.equal(count('raw'), 42);
+  assert.equal(count('food'), 65);
+  assert.equal(count('drink'), 11);
+  assert.equal(count('snack'), 73);
+  assert.equal(Data.items.length, 191);
+  const raw = Data.items.filter((i) => i.type === 'raw');
+  for (const item of raw) {
+    assert.equal(item.serving, '100 g', item.id + ' is weighed raw');
+    assert.ok(item.source.foodId && item.source.url, item.id + ' has a source');
+    assert.ok(L.TYPES.includes('raw'), 'raw is a valid type');
+  }
+});
+
+test('raw ingredients are found by English and Malay names', () => {
+  for (const q of ['spinach', 'bayam', 'cucumber', 'timun', 'tomato', 'potato', 'chicken', 'beef']) {
+    const hits = L.search(q, 8);
+    assert.ok(hits.some((i) => i.type === 'raw'), q + ' finds a raw ingredient in the first 8 results');
+  }
+  assert.ok(L.search('spinach', 8).some((i) => i.name === 'Bayam (Spinach)'));
+  assert.ok(L.search('cucumber', 8).some((i) => i.name === 'Timun (Cucumber)'));
+  assert.ok(L.search('tomato', 8).some((i) => i.name === 'Tomato'));
+  assert.ok(L.search('potato', 8).some((i) => i.name === 'Ubi Kentang (Potato)'));
+  assert.ok(L.search('chicken', 8).some((i) => i.name === 'Ayam (Chicken Breast)'));
+  assert.ok(L.search('beef', 8).some((i) => i.name === 'Daging Lembu (Beef)'));
 });
 
 test('Low, Medium and High cut-offs use the published edges', () => {

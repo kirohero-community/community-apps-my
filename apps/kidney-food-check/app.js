@@ -8,7 +8,7 @@
   var result = document.getElementById('result');
   var status = document.getElementById('status');
   var state = { mode: 'nonDialysis', selected: null, matches: [], active: -1 };
-  var TYPE_NAME = { food: 'Food', drink: 'Drink', snack: 'Snack' };
+  var TYPE_NAME = { food: 'Food', drink: 'Drink', snack: 'Snack', raw: 'Raw ingredient' };
 
   function fmt(n) {
     var v = Number(n);

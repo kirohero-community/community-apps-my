@@ -3882,6 +3882,1056 @@
         "officialUrl": "https://fdc.nal.usda.gov/",
         "note": "generic Cookies, gingersnaps; 100 g from SR Legacy; values per 100 g: sodium 555 mg, potassium 346 mg, phosphorus 83 mg, protein 5.6 g"
       }
+    },
+    {
+      "id": "myfcd-225",
+      "name": "Bayam (Spinach)",
+      "aliases": [
+        "bayam",
+        "spinach",
+        "por-coy"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 25,
+        "potassium": 722,
+        "phosphorus": 48,
+        "protein": 2.6
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105088",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/225-spinach-(por-coy)-;-spinacia-oleracea.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-168",
+      "name": "Timun (Cucumber)",
+      "aliases": [
+        "timun",
+        "cucumber",
+        "ketimun"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 13,
+        "potassium": 76,
+        "phosphorus": 21,
+        "protein": 0.5
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105031",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/168-cucumber-(timun)-;-cucumis-sativus.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-76",
+      "name": "Ubi Kentang (Potato)",
+      "aliases": [
+        "ubi kentang",
+        "potato",
+        "kentang",
+        "ubi"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 33,
+        "potassium": 203,
+        "phosphorus": 74,
+        "protein": 1.7
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "102003",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/76-potato-(ubi-kentang)-;-solanum-tuberosum.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-235",
+      "name": "Tomato",
+      "aliases": [
+        "tomato",
+        "tomat",
+        "sayur tomato"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 16,
+        "potassium": 129,
+        "phosphorus": 28,
+        "protein": 1.4
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105098",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/235-tomato-(tomato)-;-lycopersicum-esculentum.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-199",
+      "name": "Sawi (Mustard Greens)",
+      "aliases": [
+        "sawi",
+        "mustard greens",
+        "kai-coy",
+        "mustard leaves",
+        "sawi hijau"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 7,
+        "potassium": 341,
+        "phosphorus": 21,
+        "protein": 1.6
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105062",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/199-mustard-leaves,-indian-(kai-coy)-;-brassica-juncea.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-154",
+      "name": "Kubis (Cabbage)",
+      "aliases": [
+        "kubis",
+        "cabbage",
+        "kobis",
+        "kubis bulat"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 16,
+        "potassium": 103,
+        "phosphorus": 9,
+        "protein": 1.6
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105017",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/154-cabbage,-common-(kobis)-;-brassica-oleracea.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-155",
+      "name": "Lobak Merah (Carrot)",
+      "aliases": [
+        "lobak merah",
+        "carrot",
+        "lobak",
+        "wortel"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 119,
+        "potassium": 136,
+        "phosphorus": 27,
+        "protein": 1
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105018",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/155-carrot-(lobak-merah)-;-daucas-carota.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-146",
+      "name": "Kacang Panjang (Long Beans)",
+      "aliases": [
+        "kacang panjang",
+        "long beans",
+        "string beans"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 5,
+        "potassium": 53,
+        "phosphorus": 33,
+        "protein": 2.1
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105009",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/146-bean,-string-(kacang-panjang)-;-vigna-sinensis.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-149",
+      "name": "Brokoli (Broccoli)",
+      "aliases": [
+        "brokoli",
+        "broccoli"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 12,
+        "potassium": 226,
+        "phosphorus": 66,
+        "protein": 4.1
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105012",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/149-broccoli-(brokoli)-;-brassica-oleracea.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-202",
+      "name": "Bawang (Onion)",
+      "aliases": [
+        "bawang",
+        "onion",
+        "bawang besar",
+        "bawang bombay"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 14,
+        "potassium": 11,
+        "phosphorus": 51,
+        "protein": 1.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105065",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/202-onion,-large-(bawang-besar)-;-allium-cepa.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-255",
+      "name": "Pisang Embun (Banana)",
+      "aliases": [
+        "pisang",
+        "banana",
+        "pisang embun"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 13,
+        "potassium": 332,
+        "phosphorus": 4,
+        "protein": 1.4
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "106008",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/255-banana-(pisang-embun).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-249",
+      "name": "Epal (Apple)",
+      "aliases": [
+        "epal",
+        "apple",
+        "epal merah",
+        "red apple"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 3,
+        "potassium": 83,
+        "phosphorus": 9,
+        "protein": 0.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "106002",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/249-apple,-red-(epal-merah)--;-pyrus-malus.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-125",
+      "name": "Kelapa (Coconut)",
+      "aliases": [
+        "kelapa",
+        "coconut",
+        "isi kelapa",
+        "coconut flesh",
+        "kelapa tua"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 3,
+        "potassium": 285,
+        "phosphorus": 102,
+        "protein": 6.8
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "104009",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/125-coconut-flesh,-old-(isi-kelapa-tua).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-104",
+      "name": "Tauhu (Tofu)",
+      "aliases": [
+        "tauhu",
+        "tofu",
+        "tau hoo",
+        "soya bean curd",
+        "tahu"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 27.9,
+        "potassium": 120,
+        "phosphorus": 96.8,
+        "protein": 7.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "103019",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/104-soya-bean-curd-(tau-hoo).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-27",
+      "name": "Beras (Rice, Uncooked)",
+      "aliases": [
+        "beras",
+        "rice",
+        "uncooked rice",
+        "raw rice",
+        "beras kilang",
+        "polished rice"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 22,
+        "potassium": 31,
+        "phosphorus": 118,
+        "protein": 7.1
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "101017",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/27-rice,-polished-(beras-kilang).html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-95",
+      "name": "Kacang Dal (Lentils)",
+      "aliases": [
+        "kacang dal",
+        "lentils",
+        "lentil",
+        "dal",
+        "dhal"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 30,
+        "potassium": 415,
+        "phosphorus": 230,
+        "protein": 19.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "103010",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/95-lentil-(lentil)-;-lens-esculenta.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-157",
+      "name": "Bunga Kobis (Cauliflower)",
+      "aliases": [
+        "bunga kobis",
+        "cauliflower",
+        "bunga kubis"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 57,
+        "potassium": 214,
+        "phosphorus": 52,
+        "protein": 3.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105020",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/157-cauliflower-(bunga-kobis)-;-brassica-oleracea.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-80",
+      "name": "Ubi Keledek (Sweet Potato)",
+      "aliases": [
+        "ubi keledek",
+        "sweet potato",
+        "keledek",
+        "ubi"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 36,
+        "potassium": 210,
+        "phosphorus": 32,
+        "protein": 2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "102007",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/80-sweet-potato-(ubi-keledek)-;-ipomoea-batatas.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-145",
+      "name": "Kacang Buncis (Green Beans)",
+      "aliases": [
+        "kacang buncis",
+        "green beans",
+        "french beans",
+        "buncis"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 34,
+        "potassium": 75,
+        "phosphorus": 6,
+        "protein": 2.3
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105008",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/145-bean,-french-(kacang-buncis)-;-phaseolus-vulgaris.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-183",
+      "name": "Kai-lan (Chinese Kale)",
+      "aliases": [
+        "kai-lan",
+        "kai lan",
+        "chinese kale",
+        "kailan"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 19,
+        "potassium": 378,
+        "phosphorus": 5,
+        "protein": 2.8
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105046",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/183-kale,-chinese-(kai-lan-coy)-;-brassica-alboglabra.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "myfcd-144",
+      "name": "Kacang Botol (Winged Bean)",
+      "aliases": [
+        "kacang botol",
+        "winged bean",
+        "kacang botor",
+        "four-angled bean"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 2,
+        "potassium": 91,
+        "phosphorus": 31,
+        "protein": 2.2
+      },
+      "source": {
+        "name": "MyFCD",
+        "foodId": "105007",
+        "url": "https://web.archive.org/web/20210428133635/https://myfcd.moh.gov.my/index.php/1997-food-compositon-database/144-bean,-four-angled-(kacang-botor)-;-psophocarpus-tetragonolobus.html",
+        "officialUrl": "https://myfcd.moh.gov.my/",
+        "note": "100 g edible portion"
+      }
+    },
+    {
+      "id": "usda-169301",
+      "name": "Kangkung (Water Spinach)",
+      "aliases": [
+        "kangkung",
+        "water spinach",
+        "water convolvulus",
+        "kangkong"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 113,
+        "potassium": 312,
+        "phosphorus": 39,
+        "protein": 2.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169301",
+        "url": "https://fdc.nal.usda.gov/food-details/169301/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Water convolvulus,raw; 100 g from SR Legacy; values per 100 g: sodium 113 mg, potassium 312 mg, phosphorus 39 mg, protein 2.6 g"
+      }
+    },
+    {
+      "id": "usda-169260",
+      "name": "Bendi (Okra)",
+      "aliases": [
+        "bendi",
+        "okra",
+        "lady's fingers",
+        "ladies fingers",
+        "kacang bendi"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 7,
+        "potassium": 299,
+        "phosphorus": 61,
+        "protein": 1.9
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169260",
+        "url": "https://fdc.nal.usda.gov/food-details/169260/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Okra, raw; 100 g from SR Legacy; values per 100 g: sodium 7 mg, potassium 299 mg, phosphorus 61 mg, protein 1.9 g"
+      }
+    },
+    {
+      "id": "usda-169097",
+      "name": "Oren (Orange)",
+      "aliases": [
+        "oren",
+        "orange",
+        "limau",
+        "limau manis"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 0,
+        "potassium": 181,
+        "phosphorus": 14,
+        "protein": 0.9
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169097",
+        "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Oranges, raw, all commercial varieties; 100 g from SR Legacy; values per 100 g: sodium 0 mg, potassium 181 mg, phosphorus 14 mg, protein 0.9 g"
+      }
+    },
+    {
+      "id": "usda-169926",
+      "name": "Betik (Papaya)",
+      "aliases": [
+        "betik",
+        "papaya",
+        "pawpaw"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 8,
+        "potassium": 182,
+        "phosphorus": 10,
+        "protein": 0.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169926",
+        "url": "https://fdc.nal.usda.gov/food-details/169926/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Papayas, raw; 100 g from SR Legacy; values per 100 g: sodium 8 mg, potassium 182 mg, phosphorus 10 mg, protein 0.5 g"
+      }
+    },
+    {
+      "id": "usda-167765",
+      "name": "Tembikai (Watermelon)",
+      "aliases": [
+        "tembikai",
+        "watermelon",
+        "tembikai merah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 1,
+        "potassium": 112,
+        "phosphorus": 11,
+        "protein": 0.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "167765",
+        "url": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Watermelon, raw; 100 g from SR Legacy; values per 100 g: sodium 1 mg, potassium 112 mg, phosphorus 11 mg, protein 0.6 g"
+      }
+    },
+    {
+      "id": "usda-169124",
+      "name": "Nanas (Pineapple)",
+      "aliases": [
+        "nanas",
+        "pineapple"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 1,
+        "potassium": 109,
+        "phosphorus": 8,
+        "protein": 0.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169124",
+        "url": "https://fdc.nal.usda.gov/food-details/169124/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Pineapple, raw, all varieties; 100 g from SR Legacy; values per 100 g: sodium 1 mg, potassium 109 mg, phosphorus 8 mg, protein 0.5 g"
+      }
+    },
+    {
+      "id": "usda-168192",
+      "name": "Durian",
+      "aliases": [
+        "durian",
+        "raja buah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 2,
+        "potassium": 436,
+        "phosphorus": 39,
+        "protein": 1.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "168192",
+        "url": "https://fdc.nal.usda.gov/food-details/168192/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Durian, raw or frozen; 100 g from SR Legacy; values per 100 g: sodium 2 mg, potassium 436 mg, phosphorus 39 mg, protein 1.5 g"
+      }
+    },
+    {
+      "id": "usda-169910",
+      "name": "Mangga (Mango)",
+      "aliases": [
+        "mangga",
+        "mango",
+        "mempela"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 1,
+        "potassium": 168,
+        "phosphorus": 14,
+        "protein": 0.8
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169910",
+        "url": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Mangos, raw; 100 g from SR Legacy; values per 100 g: sodium 1 mg, potassium 168 mg, phosphorus 14 mg, protein 0.8 g"
+      }
+    },
+    {
+      "id": "usda-171077",
+      "name": "Ayam (Chicken Breast)",
+      "aliases": [
+        "ayam",
+        "chicken",
+        "chicken breast",
+        "dada ayam",
+        "raw chicken",
+        "ayam mentah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 45,
+        "potassium": 334,
+        "phosphorus": 213,
+        "protein": 22.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "171077",
+        "url": "https://fdc.nal.usda.gov/food-details/171077/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw; 100 g from SR Legacy; values per 100 g: sodium 45 mg, potassium 334 mg, phosphorus 213 mg, protein 22.5 g"
+      }
+    },
+    {
+      "id": "usda-171796",
+      "name": "Daging Lembu (Beef)",
+      "aliases": [
+        "daging lembu",
+        "beef",
+        "daging",
+        "raw beef",
+        "daging lembu mentah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 66,
+        "potassium": 295,
+        "phosphorus": 171,
+        "protein": 18.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "171796",
+        "url": "https://fdc.nal.usda.gov/food-details/171796/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program); 100 g from SR Legacy; values per 100 g: sodium 66 mg, potassium 295 mg, phosphorus 171 mg, protein 18.6 g"
+      }
+    },
+    {
+      "id": "usda-172560",
+      "name": "Kambing (Mutton)",
+      "aliases": [
+        "kambing",
+        "mutton",
+        "lamb",
+        "daging kambing",
+        "raw mutton"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 41,
+        "potassium": 160,
+        "phosphorus": 189,
+        "protein": 18.8
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "172560",
+        "url": "https://fdc.nal.usda.gov/food-details/172560/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Lamb, New Zealand, imported, frozen, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/8\" fat, raw; 100 g from SR Legacy; values per 100 g: sodium 41 mg, potassium 160 mg, phosphorus 189 mg, protein 18.8 g"
+      }
+    },
+    {
+      "id": "usda-173672",
+      "name": "Ikan Kembung (Mackerel)",
+      "aliases": [
+        "ikan kembung",
+        "kembung",
+        "mackerel",
+        "ikan kembong",
+        "indian mackerel"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 86,
+        "potassium": 406,
+        "phosphorus": 125,
+        "protein": 20.1
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "173672",
+        "url": "https://fdc.nal.usda.gov/food-details/173672/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Fish, mackerel, Pacific and jack, mixed species, raw; 100 g from SR Legacy; values per 100 g: sodium 86 mg, potassium 406 mg, phosphorus 125 mg, protein 20.1 g"
+      }
+    },
+    {
+      "id": "usda-174182",
+      "name": "Ikan Bilis (Anchovies)",
+      "aliases": [
+        "ikan bilis",
+        "bilis",
+        "anchovies",
+        "anchovy"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 104,
+        "potassium": 383,
+        "phosphorus": 174,
+        "protein": 20.4
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174182",
+        "url": "https://fdc.nal.usda.gov/food-details/174182/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Fish, anchovy, european, raw; 100 g from SR Legacy; values per 100 g: sodium 104 mg, potassium 383 mg, phosphorus 174 mg, protein 20.4 g"
+      }
+    },
+    {
+      "id": "usda-175179",
+      "name": "Udang (Prawn)",
+      "aliases": [
+        "udang",
+        "prawn",
+        "shrimp",
+        "udang mentah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 119,
+        "potassium": 264,
+        "phosphorus": 214,
+        "protein": 20.1
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "175179",
+        "url": "https://fdc.nal.usda.gov/food-details/175179/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Crustaceans, shrimp, raw; 100 g from SR Legacy; values per 100 g: sodium 119 mg, potassium 264 mg, phosphorus 214 mg, protein 20.1 g"
+      }
+    },
+    {
+      "id": "usda-174223",
+      "name": "Sotong (Squid)",
+      "aliases": [
+        "sotong",
+        "squid",
+        "sotong mentah"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 44,
+        "potassium": 246,
+        "phosphorus": 221,
+        "protein": 15.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174223",
+        "url": "https://fdc.nal.usda.gov/food-details/174223/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Mollusks, squid, mixed species, raw; 100 g from SR Legacy; values per 100 g: sodium 44 mg, potassium 246 mg, phosphorus 221 mg, protein 15.6 g"
+      }
+    },
+    {
+      "id": "usda-171287",
+      "name": "Telur Ayam (Chicken Egg)",
+      "aliases": [
+        "telur ayam",
+        "telur",
+        "chicken egg",
+        "egg",
+        "raw egg"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 142,
+        "potassium": 138,
+        "phosphorus": 198,
+        "protein": 12.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "171287",
+        "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Egg, whole, raw, fresh; 100 g from SR Legacy; values per 100 g: sodium 142 mg, potassium 138 mg, phosphorus 198 mg, protein 12.6 g"
+      }
+    },
+    {
+      "id": "usda-169228",
+      "name": "Terung (Brinjal)",
+      "aliases": [
+        "terung",
+        "brinjal",
+        "eggplant",
+        "aubergine",
+        "terung ungu"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 2,
+        "potassium": 229,
+        "phosphorus": 24,
+        "protein": 1
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "169228",
+        "url": "https://fdc.nal.usda.gov/food-details/169228/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Eggplant, raw; 100 g from SR Legacy; values per 100 g: sodium 2 mg, potassium 229 mg, phosphorus 24 mg, protein 1 g"
+      }
+    },
+    {
+      "id": "usda-174256",
+      "name": "Kacang Hijau (Mung Beans)",
+      "aliases": [
+        "kacang hijau",
+        "mung beans",
+        "mung bean",
+        "green gram"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 15,
+        "potassium": 1246,
+        "phosphorus": 367,
+        "protein": 23.9
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174256",
+        "url": "https://fdc.nal.usda.gov/food-details/174256/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Mung beans, mature seeds, raw; 100 g from SR Legacy; values per 100 g: sodium 15 mg, potassium 1246 mg, phosphorus 367 mg, protein 23.9 g"
+      }
+    },
+    {
+      "id": "usda-175193",
+      "name": "Kacang Merah (Red Beans)",
+      "aliases": [
+        "kacang merah",
+        "red beans",
+        "red kidney beans",
+        "kidney beans"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 24,
+        "potassium": 1406,
+        "phosphorus": 407,
+        "protein": 23.6
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "175193",
+        "url": "https://fdc.nal.usda.gov/food-details/175193/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Beans, kidney, all types, mature seeds, raw; 100 g from SR Legacy; values per 100 g: sodium 24 mg, potassium 1406 mg, phosphorus 407 mg, protein 23.6 g"
+      }
+    },
+    {
+      "id": "usda-173756",
+      "name": "Kacang Kuda (Chickpeas)",
+      "aliases": [
+        "kacang kuda",
+        "chickpeas",
+        "chickpea",
+        "garbanzo beans",
+        "common gram"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 24,
+        "potassium": 718,
+        "phosphorus": 252,
+        "protein": 20.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "173756",
+        "url": "https://fdc.nal.usda.gov/food-details/173756/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Chickpeas (garbanzo beans, bengal gram), mature seeds, raw; 100 g from SR Legacy; values per 100 g: sodium 24 mg, potassium 718 mg, phosphorus 252 mg, protein 20.5 g"
+      }
+    },
+    {
+      "id": "usda-174270",
+      "name": "Kacang Soya (Soybeans)",
+      "aliases": [
+        "kacang soya",
+        "soybeans",
+        "soybean",
+        "soya beans",
+        "kacang soya putih"
+      ],
+      "type": "raw",
+      "serving": "100 g",
+      "values": {
+        "sodium": 2,
+        "potassium": 1797,
+        "phosphorus": 704,
+        "protein": 36.5
+      },
+      "source": {
+        "name": "USDA FoodData Central (SR Legacy)",
+        "foodId": "174270",
+        "url": "https://fdc.nal.usda.gov/food-details/174270/nutrients",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "note": "generic Soybeans, mature seeds, raw; 100 g from SR Legacy; values per 100 g: sodium 2 mg, potassium 1797 mg, phosphorus 704 mg, protein 36.5 g"
+      }
     }
   ]
 };

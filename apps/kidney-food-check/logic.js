@@ -7,7 +7,7 @@
     : root.KidneyData;
   var ITEMS = Data.items;
   var CUTS = Data.cutoffs.nutrients;
-  var TYPES = ['food', 'drink', 'snack'];
+  var TYPES = ['food', 'drink', 'snack', 'raw'];
   var BAND_RANK = { Low: 0, Medium: 1, High: 2 };
 
   function normalizeMode(mode) { return mode === 'dialysis' ? 'dialysis' : 'nonDialysis'; }
