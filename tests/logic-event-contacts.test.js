@@ -111,9 +111,9 @@ test('the app shell is private, offline, IndexedDB-backed and versioned', () => 
   assert.match(app, /indexedDB\.open/);
   assert.equal(L.KEY, 'ca.event-contacts.settings.v1');
   assert.equal(L.DB_NAME, 'ca.event-contacts.db');
-  assert.match(sw, /CACHE_VERSION = 'v0\.22\.0'/);
+  assert.match(sw, /CACHE_VERSION = 'v0\.23\.0'/);
   assert.match(sw, /'\.\/apps\/event-contacts\/'/);
-  assert.match(changelog, /current: 'v0\.22\.0'/);
+  assert.match(changelog, /current: 'v0\.23\.0'/);
   assert.match(changelog, /New: Event Contacts/);
   assert.match(menu, /id: 'event-contacts', group: 'tools', name: 'Event Contacts'/);
   assert.doesNotMatch(html + app, /\bplay\b/i);
