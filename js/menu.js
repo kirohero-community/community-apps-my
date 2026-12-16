@@ -66,7 +66,8 @@
 'spend-tracker': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="6" y="13" width="52" height="40" rx="7" stroke-width="3"/><path class="icon-ink" d="M9 23h46M40 30h12v12H40a6 6 0 0 1 0-12Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="36" r="2" fill="var(--pencil)"/><path class="icon-ink" d="M15 8h27" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'cheer-cards': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="10" y="5" width="44" height="54" rx="6" stroke-width="3"/><path class="icon-ink" d="M32 45S18 36 18 26c0-8 10-11 14-4 4-7 14-4 14 4 0 10-14 19-14 19Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M18 14h28" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'bill-split': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4V6Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M22 20h20M22 30h20M32 36v12M26 40h12" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
-'event-contacts': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="8" y="10" width="48" height="46" rx="6" stroke-width="3"/><path class="icon-ink" d="M8 24h48M20 6v9M44 6v9" fill="none" stroke-width="3" stroke-linecap="round"/><circle class="icon-ink" cx="25" cy="37" r="5" fill="none" stroke-width="3"/><path class="icon-ink" d="M15 50c1-7 5-10 10-10s9 3 10 10M40 34h9M40 42h9M40 50h6" fill="none" stroke-width="3" stroke-linecap="round"/></svg>'
+'event-contacts': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="8" y="10" width="48" height="46" rx="6" stroke-width="3"/><path class="icon-ink" d="M8 24h48M20 6v9M44 6v9" fill="none" stroke-width="3" stroke-linecap="round"/><circle class="icon-ink" cx="25" cy="37" r="5" fill="none" stroke-width="3"/><path class="icon-ink" d="M15 50c1-7 5-10 10-10s9 3 10 10M40 34h9M40 42h9M40 50h6" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
+'kiro-haunted-house': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M7 31 32 8l25 23v25H7Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M22 56V43c0-7 4-12 10-12s10 5 10 12v13l-5-3-5 3-5-3-5 3Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="41" r="1.8" fill="var(--pencil)"/><circle cx="36" cy="41" r="1.8" fill="var(--pencil)"/></svg>'
 };
   var DEFAULT_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V22h24v20M20 30h24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="4" style="fill: var(--pencil)"/></svg>';
 
@@ -82,7 +83,8 @@
   { id: 'spend-tracker', group: 'money', name: 'Spend Tracker', sub: 'Daily spends, monthly budgets and savings goals. All on your phone.' },
   { id: 'cheer-cards', group: 'fun', name: 'Cheer Cards', sub: 'Make a birthday or remembrance card to save and share.' },
   { id: 'bill-split', group: 'money', name: 'Bill Split', sub: 'Split a makan bill by total or by item, with service charge and SST.' },
-  { id: 'event-contacts', group: 'tools', name: 'Event Contacts', sub: 'Remember people you meet, notes, tags and follow-up dates.' }
+  { id: 'event-contacts', group: 'tools', name: 'Event Contacts', sub: 'Remember people you meet, notes, tags and follow-up dates.' },
+  { id: 'kiro-haunted-house', group: 'fun', name: 'Kiro Haunted House', sub: 'Build a friendly haunted house with 15 spooky props.' }
 ];
   GAMES.forEach(function (g) {
     g.url = 'apps/' + g.id + '/';
