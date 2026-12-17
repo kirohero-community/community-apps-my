@@ -68,7 +68,8 @@
 'bill-split': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4V6Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M22 20h20M22 30h20M32 36v12M26 40h12" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'event-contacts': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="8" y="10" width="48" height="46" rx="6" stroke-width="3"/><path class="icon-ink" d="M8 24h48M20 6v9M44 6v9" fill="none" stroke-width="3" stroke-linecap="round"/><circle class="icon-ink" cx="25" cy="37" r="5" fill="none" stroke-width="3"/><path class="icon-ink" d="M15 50c1-7 5-10 10-10s9 3 10 10M40 34h9M40 42h9M40 50h6" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
 'kiro-haunted-house': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M7 31 32 8l25 23v25H7Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M22 56V43c0-7 4-12 10-12s10 5 10 12v13l-5-3-5 3-5-3-5 3Z" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="41" r="1.8" fill="var(--pencil)"/><circle cx="36" cy="41" r="1.8" fill="var(--pencil)"/></svg>',
-'kidney-food-check': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M8 30h48c0 13-9 23-24 23S8 43 8 30Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M17 25c1-9 8-14 17-14 5 0 9 2 12 6M14 56h36" fill="none" stroke-width="3" stroke-linecap="round"/><path class="icon-ink" d="M28 18c0-4 3-7 7-7" fill="none" stroke-width="3" stroke-linecap="round"/></svg>'
+'kidney-food-check': '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="icon-paper icon-ink" d="M8 30h48c0 13-9 23-24 23S8 43 8 30Z" stroke-width="3" stroke-linejoin="round"/><path class="icon-ink" d="M17 25c1-9 8-14 17-14 5 0 9 2 12 6M14 56h36" fill="none" stroke-width="3" stroke-linecap="round"/><path class="icon-ink" d="M28 18c0-4 3-7 7-7" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
+'credits-tracker': '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="6" y="14" width="52" height="38" rx="7" stroke-width="3"/><path class="icon-ink" d="M6 26h52M14 42h14" fill="none" stroke-width="3" stroke-linecap="round"/><circle class="icon-ink" cx="46" cy="42" r="7" fill="none" stroke-width="3"/><path class="icon-ink" d="M46 38v4l3 2" fill="none" stroke-width="3" stroke-linecap="round"/></svg>'
 };
   var DEFAULT_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="icon-paper icon-ink" x="5" y="5" width="54" height="54" rx="8" stroke-width="3"/><path class="icon-ink" d="M20 42V22h24v20M20 30h24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="4" style="fill: var(--pencil)"/></svg>';
 
@@ -86,7 +87,8 @@
   { id: 'bill-split', group: 'money', name: 'Bill Split', sub: 'Split a makan bill by total or by item, with service charge and SST.' },
   { id: 'event-contacts', group: 'tools', name: 'Event Contacts', sub: 'Remember people you meet, notes, tags and follow-up dates.' },
   { id: 'kiro-haunted-house', group: 'fun', name: 'Kiro Haunted House', sub: 'Build a friendly haunted house with 15 spooky props.' },
-  { id: 'kidney-food-check', group: 'health', name: 'Kidney Food Check', sub: 'Check sodium, potassium, phosphorus and protein in Malaysian foods.' }
+  { id: 'kidney-food-check', group: 'health', name: 'Kidney Food Check', sub: 'Check sodium, potassium, phosphorus and protein in Malaysian foods.' },
+  { id: 'credits-tracker', group: 'money', name: 'Credits Tracker', sub: 'Track gift credits, expiry dates and what is still valid. All on your phone.' }
 ];
   GAMES.forEach(function (g) {
     g.url = 'apps/' + g.id + '/';

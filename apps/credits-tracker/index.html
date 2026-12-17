@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Credits Tracker</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Offline only: the policy blocks every network request. Credits stay on this device. -->
+  <meta name="theme-color" content="#ebebe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <script src="../../js/theme.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back exit" href="../../" aria-label="Exit to menu" data-exit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/></svg> Exit</a>
+    <h1>Credits Tracker</h1>
+    <span></span>
+  </header>
+  <main class="credits-app">
+    <p class="lede">Track gift credits and their expiry dates. Saved on this device.</p>
+
+    <section class="panel" aria-labelledby="total-h">
+      <div class="section-head">
+        <h2 id="total-h">Still valid</h2>
+        <output class="total" id="valid-total" aria-live="polite">0.00</output>
+      </div>
+      <p class="note" id="total-note">Total of credits that have not expired.</p>
+      <p class="soon-warning" id="soon-warning" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="settings-h">
+      <h2 id="settings-h">View and warnings</h2>
+      <div class="form-grid">
+        <div class="field-wrap">
+          <label for="sort">Sort by</label>
+          <select class="field" id="sort">
+            <option value="expiry">Expiry date</option>
+            <option value="amount">Amount</option>
+            <option value="days">Days left</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label for="soon-days">Warn me within (days)</label>
+          <input class="field" id="soon-days" type="number" min="0" max="3650" step="1" inputmode="numeric" value="30">
+        </div>
+      </div>
+      <p class="note">The warning shows here when you open the app. No phone alerts.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-h">
+      <h2 id="form-h">Add a credit</h2>
+      <form id="credit-form">
+        <div class="form-grid">
+          <div class="field-wrap wide">
+            <label for="label">Label</label>
+            <input class="field" id="label" name="label" type="text" maxlength="80" autocomplete="off" placeholder="Bookshop gift credit" required>
+          </div>
+          <div class="field-wrap">
+            <label for="amount">Amount</label>
+            <input class="field" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+          </div>
+          <div class="field-wrap">
+            <label for="expiry">Expiry date</label>
+            <input class="field" id="expiry" name="expiry" type="date" required>
+          </div>
+        </div>
+        <p class="note">Do not store real credit codes here.</p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="button-row">
+          <button class="btn primary" id="save-credit" type="submit">Add credit</button>
+          <button class="btn" id="cancel-edit" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-h">
+      <div class="section-head">
+        <h2 id="list-h">Your credits</h2>
+        <span class="count-pill" id="credit-count">0</span>
+      </div>
+      <ul class="credit-list" id="credit-list"></ul>
+      <p class="empty" id="credits-empty">No credits yet. Add one above.</p>
+    </section>
+
+    <p class="status" id="app-status" role="status" aria-live="polite"></p>
+    <p class="privacy">Private by design: no account, no analytics and no network calls. Your credits stay on this device.</p>
+  </main>
+  <footer class="app-foot">
+    <span id="offline-status">Loading…</span>
+    <a id="app-version" href="../../whatsnew/">What’s new</a>
+  </footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="../../js/app.js" data-root="../../"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   var C = [
-  { version: 'v0.23.0', date: '2026-12-16', items: ['Kidney Food Check: new Raw ingredient group with 42 vegetables, fruits, meats, fish, eggs, tofu, rice and lentils, with official food-table values and English and Malay search.'] },
+  { version: 'v0.24.0', date: '2026-12-17', items: ['New: Credits Tracker. Add gift credits by hand with a label, amount and expiry date, sort by expiry, amount or days left, and see a total that leaves out expired credits. A warning on opening shows credits near their expiry. Everything stays on this device.'] },
   { version: 'v0.21.0', date: '2026-12-16', items: ['New: Kidney Food Check. Search Malaysian foods, drinks and snacks for Low, Medium and High marks per serving, with protein shown for people on dialysis and not on dialysis. All values come from official food tables and work offline.'] },
   { version: 'v0.20.1', date: '2026-12-16', items: ['Shorter intro line.'] },
   { version: 'v0.20.0', date: '2026-12-16', items: ['New: Kiro Haunted House. Build a friendly haunted house on an isometric floor with 15 spooky props, or make a random house. Your house stays on this device.'] },
@@ -35,7 +35,7 @@
     for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
     return 0;
   }
-  var Changelog = { list: C, current: 'v0.23.0', cmp: cmp };
+  var Changelog = { list: C, current: 'v0.24.0', cmp: cmp };
   if (typeof module !== 'undefined' && module.exports) module.exports = Changelog;
   else root.Changelog = Changelog;
 })(typeof window !== 'undefined' ? window : globalThis);
