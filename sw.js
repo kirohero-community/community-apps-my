@@ -1,6 +1,6 @@
 // The ONE service worker for the whole app.
 // Bump CACHE_VERSION whenever any file changes, so users get the new files.
-const CACHE_VERSION = 'v0.23.0';
+const CACHE_VERSION = 'v0.24.0';
 const CACHE_PREFIX = 'community-apps-my-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -93,7 +93,12 @@ const PRECACHE = [
   './apps/kidney-food-check/template.css',
   './apps/kidney-food-check/data.js',
   './apps/kidney-food-check/logic.js',
-  './apps/kidney-food-check/app.js'
+  './apps/kidney-food-check/app.js',
+  './apps/credits-tracker/',
+  './apps/credits-tracker/index.html',
+  './apps/credits-tracker/template.css',
+  './apps/credits-tracker/logic.js',
+  './apps/credits-tracker/app.js'
 ];
 
 self.addEventListener('install', (event) => {

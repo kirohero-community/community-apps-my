@@ -13,7 +13,7 @@ const SW = read('sw.js');
 const CACHE_VERSION = SW.match(/CACHE_VERSION = '([^']+)'/)[1];
 
 test('all apps are registered and My apps starts empty', () => {
-  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro', 'spend-tracker', 'cheer-cards', 'bill-split', 'event-contacts', 'kiro-haunted-house', 'kidney-food-check']);
+  assert.deepEqual(Menu.GAMES.map((g) => g.id), ['focus-timer', 'rewind-runner', 'kiro-glide', 'malaysia-holidays', 'brick-ideas', 'caffeinated-kiro', 'spend-tracker', 'cheer-cards', 'bill-split', 'event-contacts', 'kiro-haunted-house', 'kidney-food-check', 'credits-tracker']);
   assert.equal(Menu.GAMES[0].group, 'tools');
   assert.equal(Menu.GAMES[0].name, 'Focus Timer');
   assert.equal(Menu.GAMES[1].group, 'fun');
@@ -38,6 +38,8 @@ test('all apps are registered and My apps starts empty', () => {
   assert.equal(Menu.GAMES[10].name, 'Kiro Haunted House');
   assert.equal(Menu.GAMES[11].group, 'health');
   assert.equal(Menu.GAMES[11].name, 'Kidney Food Check');
+  assert.equal(Menu.GAMES[12].group, 'money');
+  assert.equal(Menu.GAMES[12].name, 'Credits Tracker');
   assert.deepEqual(Menu.DEFAULT_MINE, []);
   assert.deepEqual(Menu.mine(), []);
   assert.deepEqual(Menu.addGame('not-an-app'), []);
@@ -65,10 +67,10 @@ test('theme and storage keys belong to this app', () => {
 });
 
 test('What is new has the latest release and matches the shell version', () => {
-  assert.equal(CACHE_VERSION, 'v0.23.0');
+  assert.equal(CACHE_VERSION, 'v0.24.0');
   assert.equal(Changelog.current, CACHE_VERSION);
-  assert.equal(Changelog.list[0].version, 'v0.23.0');
-  assert.ok(Changelog.list[0].items.some((item) => /Kidney Food Check/.test(item)));
+  assert.equal(Changelog.list[0].version, 'v0.24.0');
+  assert.ok(Changelog.list[0].items.some((item) => /Credits Tracker/.test(item)));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.20.1' && rel.items.some((item) => /Shorter intro line/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.20.0' && rel.items.some((item) => /Kiro Haunted House/.test(item))));
   assert.ok(Changelog.list.some((rel) => rel.version === 'v0.19.0' && rel.items.some((item) => /Event Contacts/.test(item))));
