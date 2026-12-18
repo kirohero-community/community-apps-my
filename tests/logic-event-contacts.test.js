@@ -14,7 +14,8 @@ const person = (extra) => Object.assign({
   id: 'p1', eventId: 'e1', name: 'Ada Lovelace', role: 'Engineer', company: 'Analytical Ltd',
   email: 'ada@example.com', phone: '+60123456789', linkedin: 'linkedin.com/in/ada', website: 'ada.example',
   notes: 'Talked about testing and gardens', tags: ['Engineering', 'Gardens'],
-  followUpDate: '2026-12-20', followUpDone: false, createdAt: 100, updatedAt: 100
+  followUpDate: '2026-12-20', followUpDone: false, photos: { cardFront: '', cardBack: '', person: '' },
+  createdAt: 100, updatedAt: 100
 }, extra || {});
 
 test('follow-up state is pending today and ahead, overdue before today, done when marked', () => {
@@ -79,6 +80,9 @@ test('JSON export and import round trip all events and people', () => {
   assert.deepEqual(parsed.data, data);
   assert.equal(JSON.parse(text).app, 'event-contacts');
   assert.equal(JSON.parse(text).version, 1);
+  const withPhotos = L.normalizeData({ events: [event()], people: [person({ photos: { cardFront: 'a' } })] });
+  const restored = L.parseImport(L.exportJSON(withPhotos, '2026-12-15T10:00:00.000Z'));
+  assert.deepEqual(restored.data.people[0].photos, { cardFront: '', cardBack: '', person: '' });
 });
 
 test('bad backups are refused and invalid entries are skipped', () => {
@@ -111,10 +115,66 @@ test('the app shell is private, offline, IndexedDB-backed and versioned', () => 
   assert.match(app, /indexedDB\.open/);
   assert.equal(L.KEY, 'ca.event-contacts.settings.v1');
   assert.equal(L.DB_NAME, 'ca.event-contacts.db');
-  assert.match(sw, /CACHE_VERSION = 'v0\.24\.0'/);
+  assert.equal(L.DB_VERSION, 2);
+  assert.deepEqual(L.PHOTO_KINDS, ['cardFront', 'cardBack', 'person']);
+  assert.match(sw, /CACHE_VERSION = 'v0\.25\.0'/);
   assert.match(sw, /'\.\/apps\/event-contacts\/'/);
-  assert.match(changelog, /current: 'v0\.24\.0'/);
+  assert.match(changelog, /current: 'v0\.25\.0'/);
   assert.match(changelog, /New: Event Contacts/);
   assert.match(menu, /id: 'event-contacts', group: 'tools', name: 'Event Contacts'/);
+  assert.match(html, /Photos stay on this phone only\./);
+  assert.match(html, /id="person-photo-cardFront" type="file" accept="image\/\*" capture="environment"/);
+  assert.match(html, /id="person-photo-cardBack" type="file" accept="image\/\*" capture="environment"/);
+  assert.match(html, /id="person-photo-person" type="file" accept="image\/\*" capture="user"/);
+  assert.doesNotMatch(html + app, /getUserMedia/);
   assert.doesNotMatch(html + app, /\bplay\b/i);
+});
+
+test('photo kinds are the three optional slots and sizes shrink to the longest-side limit', () => {
+  assert.deepEqual(L.PHOTO_KINDS, ['cardFront', 'cardBack', 'person']);
+  assert.equal(L.photoLabel('cardFront'), 'Name card front');
+  assert.equal(L.photoLabel('cardBack'), 'Name card back');
+  assert.equal(L.photoLabel('person'), 'Person photo');
+  assert.equal(L.normalizePhotoKind('cardBack'), 'cardBack');
+  assert.equal(L.normalizePhotoKind('other'), '');
+  assert.equal(L.photoLabel('other'), 'Photo');
+  assert.deepEqual(L.photoSize(2000, 1000, L.MAX_PHOTO_SIDE), { w: 1000, h: 500 });
+  assert.deepEqual(L.photoSize(1000, 2000, L.MAX_PHOTO_SIDE), { w: 500, h: 1000 });
+  assert.deepEqual(L.photoSize(800, 600, L.MAX_PHOTO_SIDE), { w: 800, h: 600 });
+  assert.deepEqual(L.photoSize(0, 10, L.MAX_PHOTO_SIDE), { w: 0, h: 0 });
+});
+
+test('photo references are cleaned and the delete cascade returns every photo id', () => {
+  const withPhotos = L.normalizePerson(person({ photos: { cardFront: 'a', cardBack: 'b', person: 'c' } }));
+  assert.deepEqual(withPhotos.photos, { cardFront: 'a', cardBack: 'b', person: 'c' });
+  const bad = L.normalizePerson(person({ photos: { cardFront: { bad: true }, cardBack: 'b', extra: 'x' } }));
+  assert.deepEqual(bad.photos, { cardFront: '', cardBack: 'b', person: '' });
+  const old = L.normalizePerson(person({ photos: undefined }));
+  assert.deepEqual(old.photos, { cardFront: '', cardBack: '', person: '' });
+  const other = person({ id: 'p2', photos: { person: 'd' } });
+  const all = [withPhotos, other];
+  assert.deepEqual(L.photoIdsForPeople(all).sort(), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(L.photoIdsForPeople(all.filter((p) => p.id !== 'p1')), ['d']);
+  assert.deepEqual(L.photoIdsForPeople([person({ photos: { cardFront: 'same', cardBack: 'same' } })]), ['same']);
+});
+
+test('the version 2 upgrade adds photos and keeps old contacts', () => {
+  const stores = {
+    events: { rows: [{ id: 'e1' }] },
+    people: { rows: [{ id: 'p1', eventId: 'e1', name: 'Ada' }] }
+  };
+  const db = {
+    objectStoreNames: { contains: (name) => Object.prototype.hasOwnProperty.call(stores, name) },
+    createObjectStore(name, options) {
+      assert.equal(options.keyPath, 'id');
+      stores[name] = { rows: [] };
+      return stores[name];
+    }
+  };
+  L.upgradeDB(db);
+  L.upgradeDB(db);
+  assert.deepEqual(Object.keys(stores).sort(), ['events', 'people', 'photos']);
+  assert.deepEqual(stores.people.rows, [{ id: 'p1', eventId: 'e1', name: 'Ada' }]);
+  assert.deepEqual(stores.events.rows, [{ id: 'e1' }]);
+  assert.deepEqual(stores.photos.rows, []);
 });

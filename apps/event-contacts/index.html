@@ -108,7 +108,7 @@
         <input class="vh" id="import-json" type="file" accept=".json,application/json" aria-label="Import a JSON backup">
         <button class="btn danger" id="delete-all" type="button">Delete all data</button>
       </div>
-      <p class="note">Export before deleting. An import replaces the events and people on this device.</p>
+      <p class="note">Export before deleting. An import replaces the events and people on this device. Photos stay on this device and are not part of a JSON backup.</p>
     </section>
   </main>
 
@@ -171,12 +171,53 @@
       <label for="person-followup-date">Follow-up date</label>
       <input id="person-followup-date" name="followUpDate" type="date">
       <label class="check"><input id="person-follow-up-done" name="followUpDone" type="checkbox"> Mark follow-up done</label>
+      <fieldset class="photo-fields">
+        <legend>Photos</legend>
+        <p class="field-hint">Photos stay on this phone only.</p>
+        <div class="photo-field">
+          <span class="photo-field-label" id="photo-label-cardFront">Name card front</span>
+          <img class="photo-preview" id="photo-preview-cardFront" alt="" hidden>
+          <div class="photo-field-actions">
+            <label class="btn small file-btn" for="person-photo-cardFront">Choose photo</label>
+            <input class="vh" id="person-photo-cardFront" type="file" accept="image/*" capture="environment" aria-labelledby="photo-label-cardFront">
+            <button class="btn small danger-text" id="photo-remove-cardFront" type="button" data-dialog-remove-photo="cardFront" hidden>Remove</button>
+          </div>
+        </div>
+        <div class="photo-field">
+          <span class="photo-field-label" id="photo-label-cardBack">Name card back</span>
+          <img class="photo-preview" id="photo-preview-cardBack" alt="" hidden>
+          <div class="photo-field-actions">
+            <label class="btn small file-btn" for="person-photo-cardBack">Choose photo</label>
+            <input class="vh" id="person-photo-cardBack" type="file" accept="image/*" capture="environment" aria-labelledby="photo-label-cardBack">
+            <button class="btn small danger-text" id="photo-remove-cardBack" type="button" data-dialog-remove-photo="cardBack" hidden>Remove</button>
+          </div>
+        </div>
+        <div class="photo-field">
+          <span class="photo-field-label" id="photo-label-person">Person photo</span>
+          <img class="photo-preview" id="photo-preview-person" alt="" hidden>
+          <div class="photo-field-actions">
+            <label class="btn small file-btn" for="person-photo-person">Choose photo</label>
+            <input class="vh" id="person-photo-person" type="file" accept="image/*" capture="user" aria-labelledby="photo-label-person">
+            <button class="btn small danger-text" id="photo-remove-person" type="button" data-dialog-remove-photo="person" hidden>Remove</button>
+          </div>
+        </div>
+      </fieldset>
       <div class="dialog-actions">
         <button class="btn primary" id="save-person" type="submit">Save person</button>
         <button class="btn" id="cancel-person" type="button">Cancel</button>
       </div>
     </form>
   </dialog>
+
+  <dialog id="photo-viewer" aria-labelledby="photo-viewer-title">
+    <h2 id="photo-viewer-title">Photo</h2>
+    <img id="photo-viewer-img" alt="">
+    <div class="dialog-actions">
+      <button class="btn" id="close-photo-viewer" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <input class="vh" id="photo-picker" type="file" accept="image/*" capture="environment" aria-label="Choose a replacement photo">
 
   <footer class="app-foot">
     <span id="offline-status">Loading…</span>

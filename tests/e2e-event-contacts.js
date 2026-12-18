@@ -23,10 +23,18 @@ const stored = (page) => page.evaluate(() => new Promise((resolve, reject) => {
   const open = indexedDB.open('ca.event-contacts.db');
   open.onsuccess = () => {
     const db = open.result;
-    const tx = db.transaction(['events', 'people'], 'readonly');
+    const tx = db.transaction(['events', 'people', 'photos'], 'readonly');
     const events = tx.objectStore('events').getAll();
     const people = tx.objectStore('people').getAll();
-    tx.oncomplete = () => resolve({ events: events.result, people: people.result });
+    const photos = tx.objectStore('photos').getAll();
+    tx.oncomplete = () => resolve({
+      events: events.result,
+      people: people.result,
+      photos: photos.result.map((p) => ({
+        id: p.id, personId: p.personId, kind: p.kind, type: p.type,
+        width: p.width, height: p.height, size: p.blob ? p.blob.size : 0, isBlob: p.blob instanceof Blob
+      }))
+    });
     tx.onerror = () => reject(tx.error);
   };
   open.onerror = () => reject(open.error);
@@ -39,6 +47,8 @@ const dayOffset = (page, offset) => page.evaluate((n) => {
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
+  const photoPath = path.join(OUT, 'tiny.png');
+  fs.writeFileSync(photoPath, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAFgwJ/lK3W6wAAAABJRU5ErkJggg==', 'base64'));
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1',
     '--directory', path.dirname(ROOT)], { stdio: 'ignore' });
   process.on('exit', () => server.kill());
@@ -122,6 +132,42 @@ const dayOffset = (page, offset) => page.evaluate((n) => {
     'add person: contact details, notes, tags and follow-up are in IndexedDB');
   check((await page.textContent('.person-card')).includes('Overdue'), 'follow-up: yesterday shows Overdue');
 
+  await page.click('#events-list button[aria-label="Edit Ada Lovelace"]');
+  await page.setInputFiles('#person-photo-cardFront', photoPath);
+  await page.waitForFunction(() => {
+    const img = document.getElementById('photo-preview-cardFront');
+    return img && !img.hidden && /^data:image\/jpeg/.test(img.src);
+  });
+  await page.click('#save-person');
+  await page.waitForFunction(() => document.getElementById('app-status').textContent.includes('Person updated'));
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.photo-strip img');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  saved = await stored(page);
+  check(saved.photos.length === 1 && saved.photos[0].isBlob && saved.photos[0].size > 0 &&
+    saved.photos[0].type === 'image/jpeg' && saved.photos[0].width <= 1000 && saved.photos[0].height <= 1000 &&
+    saved.people.find((p) => p.name === 'Ada Lovelace').photos.cardFront === saved.photos[0].id,
+    'photo: a small card front is shrunk to JPEG, stored as a Blob and linked to the contact');
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click('#events-list button[aria-label="Remove Name card front for Ada Lovelace"]');
+  await page.waitForFunction(() => document.getElementById('app-status').textContent.includes('Photo removed'));
+  await page.waitForFunction(() => document.querySelectorAll('.photo-strip img').length === 0);
+  saved = await stored(page);
+  check(saved.photos.length === 0 && saved.people.find((p) => p.name === 'Ada Lovelace').photos.cardFront === '',
+    'photo: remove deletes the Blob and clears the contact reference');
+
+  await page.click('#events-list button[aria-label="Edit Ada Lovelace"]');
+  await page.setInputFiles('#person-photo-cardBack', photoPath);
+  await page.waitForFunction(() => {
+    const img = document.getElementById('photo-preview-cardBack');
+    return img && !img.hidden && /^data:image\/jpeg/.test(img.src);
+  });
+  await page.click('#save-person');
+  await page.waitForFunction(() => document.getElementById('app-status').textContent.includes('Person updated'));
+  await page.waitForFunction(() => document.querySelectorAll('.photo-strip img').length >= 1);
+
   await page.click('#tab-events');
   await page.click('#add-event');
   await page.fill('#event-name', 'Design Day');
@@ -196,8 +242,8 @@ const dayOffset = (page, offset) => page.evaluate((n) => {
   await page.waitForSelector('#tab-events');
   await page.waitForFunction(() => (document.getElementById('app-status') || { textContent: '' }).textContent.includes('Saved'), null, { timeout: 15000 });
   saved = await stored(page);
-  check(saved.events.length === 2 && saved.people.length === 2 && saved.people.find((p) => p.name === 'Ada Lovelace').followUpDone,
-    'reload: events, people, tags, notes and follow-up state survive');
+  check(saved.events.length === 2 && saved.people.length === 2 && saved.people.find((p) => p.name === 'Ada Lovelace').followUpDone &&
+    saved.photos.length === 1, 'reload: events, people, tags, notes, follow-up state and photos survive');
 
   await page.click('#tab-data');
   const [jsonDownload] = await Promise.all([
@@ -207,13 +253,15 @@ const dayOffset = (page, offset) => page.evaluate((n) => {
   const jsonPath = await jsonDownload.path();
   const backup = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   check(/event-contacts-.*\.json$/.test(jsonDownload.suggestedFilename()) && backup.app === 'event-contacts' &&
-    backup.events.length === 2 && backup.people.length === 2, 'export: JSON has every event and person');
+    backup.events.length === 2 && backup.people.length === 2 &&
+    backup.people.every((p) => p.photos && !p.photos.cardFront && !p.photos.cardBack && !p.photos.person),
+    'export: JSON has every event and person, with photo references left out');
 
   page.once('dialog', (dialog) => dialog.accept());
   await page.click('#delete-all');
   await page.waitForFunction(() => (document.getElementById('app-status') || { textContent: '' }).textContent.includes('deleted'));
   saved = await stored(page);
-  check(saved.events.length === 0 && saved.people.length === 0, 'delete all: confirm clears both stores');
+  check(saved.events.length === 0 && saved.people.length === 0 && saved.photos.length === 0, 'delete all: confirm clears events, people and photos');
 
   await page.setInputFiles('#import-json', jsonPath);
   await page.waitForFunction(() => (document.getElementById('app-status') || { textContent: '' }).textContent.includes('Backup imported'));
