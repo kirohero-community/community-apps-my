@@ -4,9 +4,13 @@
 
   var KEY = 'ca.event-contacts.settings.v1';
   var DB_NAME = 'ca.event-contacts.db';
-  var DB_VERSION = 1;
+  var DB_VERSION = 2;
   var MAX_EVENTS = 500;
   var MAX_PEOPLE = 5000;
+  var MAX_PHOTO_SIDE = 1000;
+  var JPEG_QUALITY = 0.7;
+  var PHOTO_KINDS = ['cardFront', 'cardBack', 'person'];
+  var PHOTO_LABELS = { cardFront: 'Name card front', cardBack: 'Name card back', person: 'Person photo' };
   var STATES = ['pending', 'overdue', 'done'];
 
   function cleanText(value, max) {
@@ -40,6 +44,89 @@
       out.push(tag);
     });
     return out;
+  }
+
+  function normalizePhotoKind(value) {
+    return PHOTO_KINDS.indexOf(value) >= 0 ? value : '';
+  }
+
+  function photoLabel(kind) {
+    return PHOTO_LABELS[normalizePhotoKind(kind)] || 'Photo';
+  }
+
+  function emptyPhotoRefs() {
+    return { cardFront: '', cardBack: '', person: '' };
+  }
+
+  function normalizePhotoRefs(raw) {
+    var out = emptyPhotoRefs();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    PHOTO_KINDS.forEach(function (kind) {
+      out[kind] = cleanText(raw[kind], 80);
+    });
+    return out;
+  }
+
+  // Longest side is capped at max; small photos are never enlarged.
+  function photoSize(width, height, max) {
+    var w = Math.floor(Number(width)), h = Math.floor(Number(height));
+    var limit = Math.max(1, Math.floor(Number(max) || MAX_PHOTO_SIDE));
+    if (!isFinite(w) || !isFinite(h) || w < 1 || h < 1) return { w: 0, h: 0 };
+    var scale = Math.min(1, limit / Math.max(w, h));
+    return { w: Math.max(1, Math.round(w * scale)), h: Math.max(1, Math.round(h * scale)) };
+  }
+
+  function normalizePhotoRecord(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var id = cleanText(raw.id, 80);
+    var personId = cleanText(raw.personId, 80);
+    var kind = normalizePhotoKind(raw.kind);
+    if (!id || !personId || !kind || !raw.blob) return null;
+    var width = Math.floor(Number(raw.width));
+    var height = Math.floor(Number(raw.height));
+    var created = Number(raw.createdAt);
+    return {
+      id: id,
+      personId: personId,
+      kind: kind,
+      blob: raw.blob,
+      type: cleanText(raw.type, 40) || 'image/jpeg',
+      width: isFinite(width) && width > 0 ? width : 0,
+      height: isFinite(height) && height > 0 ? height : 0,
+      createdAt: isFinite(created) && created >= 0 ? Math.floor(created) : 0
+    };
+  }
+
+  function personPhotoIds(person) {
+    var refs = normalizePhotoRefs(person && person.photos);
+    var seen = {}, out = [];
+    PHOTO_KINDS.forEach(function (kind) {
+      var id = refs[kind];
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      out.push(id);
+    });
+    return out;
+  }
+
+  function photoIdsForPeople(people) {
+    var seen = {}, out = [];
+    (Array.isArray(people) ? people : []).forEach(function (person) {
+      personPhotoIds(person).forEach(function (id) {
+        if (seen[id]) return;
+        seen[id] = true;
+        out.push(id);
+      });
+    });
+    return out;
+  }
+
+  // Version 2 adds the photos store. Existing stores are never cleared, so
+  // contacts saved by version 1 stay exactly as they are.
+  function upgradeDB(db) {
+    if (!db.objectStoreNames.contains('events')) db.createObjectStore('events', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('people')) db.createObjectStore('people', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
   }
 
   function normalizeEvent(raw) {
@@ -83,6 +170,7 @@
       tags: cleanTags(raw.tags),
       followUpDate: isDate(raw.followUpDate) ? raw.followUpDate : '',
       followUpDone: raw.followUpDone === true,
+      photos: normalizePhotoRefs(raw.photos),
       createdAt: isFinite(created) && created >= 0 ? Math.floor(created) : 0,
       updatedAt: isFinite(updated) && updated >= 0 ? Math.floor(updated) : 0
     };
@@ -185,7 +273,13 @@
       version: 1,
       exportedAt: typeof exportedAt === 'string' ? exportedAt : new Date().toISOString(),
       events: clean.events,
-      people: clean.people
+      // Photos live only in this browser's photo store; JSON backups keep the
+      // typed contact details and never point at photos that were not saved.
+      people: clean.people.map(function (person) {
+        var copy = Object.assign({}, person);
+        copy.photos = emptyPhotoRefs();
+        return copy;
+      })
     };
   }
 
@@ -225,11 +319,24 @@
     DB_VERSION: DB_VERSION,
     MAX_EVENTS: MAX_EVENTS,
     MAX_PEOPLE: MAX_PEOPLE,
+    MAX_PHOTO_SIDE: MAX_PHOTO_SIDE,
+    JPEG_QUALITY: JPEG_QUALITY,
+    PHOTO_KINDS: PHOTO_KINDS,
+    PHOTO_LABELS: PHOTO_LABELS,
     STATES: STATES,
     cleanText: cleanText,
     isDate: isDate,
     todayISO: todayISO,
     cleanTags: cleanTags,
+    normalizePhotoKind: normalizePhotoKind,
+    photoLabel: photoLabel,
+    emptyPhotoRefs: emptyPhotoRefs,
+    normalizePhotoRefs: normalizePhotoRefs,
+    photoSize: photoSize,
+    normalizePhotoRecord: normalizePhotoRecord,
+    personPhotoIds: personPhotoIds,
+    photoIdsForPeople: photoIdsForPeople,
+    upgradeDB: upgradeDB,
     normalizeEvent: normalizeEvent,
     normalizePerson: normalizePerson,
     normalizeData: normalizeData,
